@@ -5,16 +5,9 @@ import { DateTime } from 'luxon'
 import MessageSearch, { type HistoryFilters } from '#services/search/message_search'
 import SenderSettingsService from '#services/sender/sender_settings'
 import { historyFiltersValidator } from '#validators/history'
+import { csvCell } from '#services/search/csv'
 
 const PER_PAGE = 50
-
-/** Quote a CSV cell; a leading = + - @ is prefixed so spreadsheets don't run it as a formula. */
-function csvCell(value: unknown) {
-  if (value === null || value === undefined) return ''
-  let text = String(value)
-  if (/^[=+\-@\t\r]/.test(text) && !/^\+\d+$/.test(text)) text = `'${text}`
-  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
-}
 
 export default class HistoryController {
   async index({ inertia, auth }: HttpContext) {

@@ -1,0 +1,85 @@
+# Rendered by the nginx image at start: ${APP_DOMAIN} and ${S3_DOMAIN} come from .env.
+# cloudflared (or any TLS terminator) sends both domains to this port.
+
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  ''      close;
+}
+
+# Real client IP: cloudflared sets CF-Connecting-IP; trust it from the docker network only.
+real_ip_header CF-Connecting-IP;
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 192.168.0.0/16;
+
+server_tokens off;
+client_max_body_size 50m;
+
+upstream web        { server web:3333;        keepalive 16; }
+upstream centrifugo { server centrifugo:8000; keepalive 16; }
+upstream minio      { server minio:9000;      keepalive 16; }
+
+server {
+  listen 80;
+  server_name ${APP_DOMAIN};
+
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+  # Realtime websocket.
+  location /connection/ {
+    proxy_pass http://centrifugo;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 1h;
+  }
+
+  # Built, fingerprinted assets: cache for a year.
+  location /assets/ {
+    proxy_pass http://web;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_hide_header Cache-Control;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+  }
+
+  location / {
+    proxy_pass http://web;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Host $host;
+    # CSV export streams: send it as it is produced.
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+  }
+}
+
+# MinIO for presigned browser uploads/previews (MINIO_PUBLIC_URL=https://${S3_DOMAIN}).
+# The Host header must stay as signed, so MinIO gets its own domain, not a path.
+server {
+  listen 80;
+  server_name ${S3_DOMAIN};
+  client_max_body_size 100m;
+
+  location / {
+    proxy_pass http://minio;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_request_buffering off;
+  }
+}
+
+# Anything else (wrong Host) is dropped.
+server {
+  listen 80 default_server;
+  return 444;
+}

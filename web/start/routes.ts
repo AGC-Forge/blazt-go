@@ -10,9 +10,22 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
-import { authThrottle } from '#start/limiter'
+import db from '@adonisjs/lucid/services/db'
+import { apiThrottle, authThrottle, heavyThrottle, webhookThrottle } from '#start/limiter'
 
 router.on('/').renderInertia('home', {}).as('home')
+
+// Liveness for docker/nginx: the process answers and Postgres is reachable.
+router
+  .get('health', async ({ response }) => {
+    try {
+      await db.rawQuery('select 1')
+      return { ok: true }
+    } catch {
+      return response.serviceUnavailable({ ok: false })
+    }
+  })
+  .as('health')
 
 router
   .group(() => {
@@ -61,7 +74,10 @@ router
       .post('waha/:channelId', [controllers.webhooks.WahaWebhooks, 'handle'])
       .as('webhooks.waha')
     router.get('meta', [controllers.webhooks.MetaWebhooks, 'verify']).as('webhooks.meta.verify')
-    router.post('meta', [controllers.webhooks.MetaWebhooks, 'handle']).as('webhooks.meta')
+    router
+      .post('meta', [controllers.webhooks.MetaWebhooks, 'handle'])
+      .as('webhooks.meta')
+      .use(webhookThrottle)
   })
   .prefix('webhooks')
 
@@ -71,14 +87,20 @@ router
   .group(() => {
     router.get('app', [controllers.app.Dashboard, 'index']).as('app.index')
     router.get('app/devices', [controllers.app.Devices, 'index']).as('app.devices')
-    router.post('app/devices', [controllers.app.Devices, 'store']).as('devices.store')
+    router
+      .post('app/devices', [controllers.app.Devices, 'store'])
+      .as('devices.store')
+      .use(heavyThrottle)
     router.patch('app/devices/:id', [controllers.app.Devices, 'update']).as('devices.update')
     router.delete('app/devices/:id', [controllers.app.Devices, 'destroy']).as('devices.destroy')
     router.get('app/devices/:id/qr', [controllers.app.Devices, 'qr']).as('devices.qr')
     router
       .post('app/devices/:id/pairing-code', [controllers.app.Devices, 'pairingCode'])
       .as('devices.pairingCode')
-    router.post('app/devices/:id/sync', [controllers.app.Devices, 'sync']).as('devices.sync')
+    router
+      .post('app/devices/:id/sync', [controllers.app.Devices, 'sync'])
+      .as('devices.sync')
+      .use(heavyThrottle)
     router
       .post('app/devices/:id/reconnect', [controllers.app.Devices, 'reconnect'])
       .as('devices.reconnect')
@@ -88,7 +110,10 @@ router
     router.post('app/devices/:id/logout', [controllers.app.Devices, 'logout']).as('devices.logout')
     router.get('app/history', [controllers.app.History, 'index']).as('app.history')
     router.get('app/history/search', [controllers.app.History, 'search']).as('history.search')
-    router.get('app/history/export', [controllers.app.History, 'export']).as('history.export')
+    router
+      .get('app/history/export', [controllers.app.History, 'export'])
+      .as('history.export')
+      .use(heavyThrottle)
     router.get('app/settings', [controllers.app.Settings, 'index']).as('app.settings')
     router
       .put('app/settings/sender', [controllers.app.Settings, 'updateSender'])
@@ -99,7 +124,7 @@ router
       .group(() => {
         const S = controllers.app.Senders
         router.post('audience', [S, 'audience']).as('sender.audience')
-        router.post('campaigns', [S, 'store']).as('sender.store')
+        router.post('campaigns', [S, 'store']).as('sender.store').use(heavyThrottle)
         router.get('campaigns/:id/recipients', [S, 'recipients']).as('sender.recipients')
         router.post('campaigns/:id/pause', [S, 'pause']).as('sender.pause')
         router.post('campaigns/:id/resume', [S, 'resume']).as('sender.resume')
@@ -117,6 +142,7 @@ router
         router
           .post('imports', [controllers.app.Contacts, 'storeImport'])
           .as('contacts.imports.store')
+          .use(heavyThrottle)
         router
           .get('imports/:id', [controllers.app.Contacts, 'showImport'])
           .as('contacts.imports.show')
@@ -136,11 +162,17 @@ router
       .group(() => {
         router.get('/', [controllers.app.Validator, 'index']).as('validator.index')
         router.post('estimate', [controllers.app.Validator, 'estimate']).as('validator.estimate')
-        router.post('runs', [controllers.app.Validator, 'store']).as('validator.store')
+        router
+          .post('runs', [controllers.app.Validator, 'store'])
+          .as('validator.store')
+          .use(heavyThrottle)
         router
           .get('runs/:id/results', [controllers.app.Validator, 'results'])
           .as('validator.results')
-        router.get('runs/:id/export', [controllers.app.Validator, 'export']).as('validator.export')
+        router
+          .get('runs/:id/export', [controllers.app.Validator, 'export'])
+          .as('validator.export')
+          .use(heavyThrottle)
         router.post('runs/:id/cancel', [controllers.app.Validator, 'cancel']).as('validator.cancel')
         router.post('runs/:id/resume', [controllers.app.Validator, 'resume']).as('validator.resume')
         router
@@ -155,9 +187,12 @@ router
         const T = controllers.app.Templates
         router.get('/', [T, 'index']).as('templates.index')
         router.post('/', [T, 'store']).as('templates.store')
-        router.post('uploads', [T, 'createUpload']).as('templates.uploads.create')
+        router
+          .post('uploads', [T, 'createUpload'])
+          .as('templates.uploads.create')
+          .use(heavyThrottle)
         router.post('uploads/:id/complete', [T, 'completeUpload']).as('templates.uploads.complete')
-        router.post('waba/sync', [T, 'syncWaba']).as('templates.waba.sync')
+        router.post('waba/sync', [T, 'syncWaba']).as('templates.waba.sync').use(heavyThrottle)
         router.post('groups', [T, 'storeGroup']).as('templates.groups.store')
         router.patch('groups/:id', [T, 'updateGroup']).as('templates.groups.update')
         router.delete('groups/:id', [T, 'destroyGroup']).as('templates.groups.destroy')
@@ -172,7 +207,7 @@ router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])
       .as('realtime.subscribe')
   })
-  .use([middleware.auth(), middleware.verified(), middleware.maintenance()])
+  .use([middleware.auth(), middleware.verified(), middleware.maintenance(), apiThrottle])
 
 router
   .group(() => {

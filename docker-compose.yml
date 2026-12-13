@@ -294,13 +294,25 @@ services:
     <<: *app
     container_name: blazt-go-migrate
     restart: "no"
+    environment:
+      <<: *app-env
+      APP_ROLE: migrate
     command: ["node", "ace", "migration:run", "--force"]
 
   web:
     <<: *app
     container_name: blazt-go-web
+    environment:
+      <<: *app-env
+      APP_ROLE: web
     ports:
       - "127.0.0.1:${APP_PORT:-3333}:3333"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3333/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -308,6 +320,9 @@ services:
   scheduler:
     <<: *app
     container_name: blazt-go-scheduler
+    environment:
+      <<: *app-env
+      APP_ROLE: scheduler
     command: ["node", "ace", "scheduler:run"]
     depends_on:
       migrate:
@@ -316,6 +331,9 @@ services:
   worker-sender:
     <<: *app
     container_name: blazt-go-worker-sender
+    environment:
+      <<: *app-env
+      APP_ROLE: worker-sender
     command: ["node", "ace", "worker:run", "--queues=campaign.tick"]
     depends_on:
       migrate:
@@ -324,6 +342,9 @@ services:
   worker-default:
     <<: *app
     container_name: blazt-go-worker-default
+    environment:
+      <<: *app-env
+      APP_ROLE: worker-default
     command:
       [
         "node",
@@ -334,3 +355,91 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+  # --- Edge: nginx in front of web, Centrifugo and MinIO ------------------------
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: blazt-go-nginx
+    profiles: [app]
+    <<: [*restart, *logging]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      S3_DOMAIN: ${S3_DOMAIN:-s3.localhost}
+    volumes:
+      - ./docker/nginx/templates:/etc/nginx/templates:ro
+    ports:
+      - "127.0.0.1:${NGINX_PORT:-8088}:80"
+    networks: [blazt-go]
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # Cloudflare Tunnel: public HTTPS without opening ports (DEPLOY.md).
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: blazt-go-cloudflared
+    profiles: [tunnel]
+    <<: [*restart, *logging]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    networks: [blazt-go]
+    depends_on: [nginx]
+
+  # --- Backups (DEPLOY.md): docker compose --profile backup up -d ---------------
+  backup-postgres:
+    image: postgres:19-bookworm
+    container_name: blazt-go-backup-postgres
+    profiles: [backup]
+    <<: [*restart, *logging]
+    entrypoint: ["sh", "/scripts/postgres.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: ${DB_USER:-postgres}
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-Asia/Jakarta}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+    volumes:
+      - ./docker/backup:/scripts:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    networks: [blazt-go]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backup-minio:
+    image: rclone/rclone:1
+    container_name: blazt-go-backup-minio
+    profiles: [backup]
+    <<: [*restart, *logging]
+    entrypoint: ["sh", "/scripts/minio.sh"]
+    environment:
+      RCLONE_CONFIG_MINIO_TYPE: s3
+      RCLONE_CONFIG_MINIO_PROVIDER: Minio
+      RCLONE_CONFIG_MINIO_ENDPOINT: http://minio:9000
+      RCLONE_CONFIG_MINIO_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY}
+      RCLONE_CONFIG_MINIO_SECRET_ACCESS_KEY: ${MINIO_SECRET_KEY}
+      RCLONE_CONFIG_MINIO_REGION: ${MINIO_REGION:-eu-west-1}
+      TZ: ${TZ:-Asia/Jakarta}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+    volumes:
+      - ./docker/backup:/scripts:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    networks: [blazt-go]
+    depends_on: [minio]
+
+  # --- Logs: one web page for every container's logs (localhost / SSH tunnel) ----
+  logs:
+    image: amir20/dozzle:latest
+    container_name: blazt-go-logs
+    profiles: [ops]
+    <<: [*restart, *logging]
+    environment:
+      DOZZLE_FILTER: name=blazt-go
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "127.0.0.1:${LOGS_PORT:-8080}:8080"
+    networks: [blazt-go]
