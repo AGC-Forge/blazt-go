@@ -8,6 +8,8 @@ export const DEAD_LETTER_EXCHANGE = 'blazt.dlx'
 export const QUEUES = {
   /** One send to one recipient of a running campaign. */
   campaignTick: 'campaign.tick',
+  /** Parse an uploaded TXT/CSV or pasted list into contacts. */
+  contactImport: 'contact.import',
   /** Check whether phone numbers are registered on WhatsApp. */
   contactValidate: 'contact.validate',
   /** Inbound WAHA / Meta webhook events (status updates, STOP opt-out). */

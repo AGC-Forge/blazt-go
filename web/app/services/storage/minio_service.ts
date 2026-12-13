@@ -3,18 +3,35 @@ import { minioClient, minioInternal, minioPublic, MINIO_BUCKET } from '#config/m
 const PRESIGN_TTL_SECONDS = 7 * 24 * 60 * 60 // 7 days (S3 max)
 const UPLOAD_TTL_SECONDS = 15 * 60
 
+let bucketReady: Promise<void> | null = null
+
 /** Thin helper over the MinIO clients for the media pipeline. */
 export default class MinioService {
-  static async ensureBucket(): Promise<void> {
-    const exists = await minioClient.bucketExists(MINIO_BUCKET).catch(() => false)
-    if (!exists) await minioClient.makeBucket(MINIO_BUCKET, '')
+  /** Creates the app bucket on first use (once per process). */
+  static ensureBucket(): Promise<void> {
+    bucketReady ??= (async () => {
+      const exists = await minioClient.bucketExists(MINIO_BUCKET).catch(() => false)
+      if (!exists) await minioClient.makeBucket(MINIO_BUCKET, '')
+    })().catch((error) => {
+      bucketReady = null
+      throw error
+    })
+    return bucketReady
   }
 
   static async putBuffer(key: string, buffer: Buffer, contentType: string): Promise<string> {
+    await this.ensureBucket()
     await minioClient.putObject(MINIO_BUCKET, key, buffer, buffer.length, {
       'Content-Type': contentType,
     })
     return key
+  }
+
+  static async getBuffer(key: string): Promise<Buffer> {
+    const stream = await minioClient.getObject(MINIO_BUCKET, key)
+    const chunks: Buffer[] = []
+    for await (const chunk of stream) chunks.push(chunk as Buffer)
+    return Buffer.concat(chunks)
   }
 
   /** URL the browser uploads to directly (PUT). */

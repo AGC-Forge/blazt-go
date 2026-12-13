@@ -129,6 +129,7 @@ declare module 'vue' {
     CommandShortcut: typeof import('./components/ui/command/CommandShortcut.vue')['default']
     CommandSingleInput: typeof import('./components/CommandSingleInput.vue')['default']
     ConnectDeviceDialog: typeof import('./components/devices/ConnectDeviceDialog.vue')['default']
+    ContactDialog: typeof import('./components/contacts/ContactDialog.vue')['default']
     ContextMenu: typeof import('./components/ui/context-menu/ContextMenu.vue')['default']
     ContextMenuCheckboxItem: typeof import('./components/ui/context-menu/ContextMenuCheckboxItem.vue')['default']
     ContextMenuContent: typeof import('./components/ui/context-menu/ContextMenuContent.vue')['default']
@@ -199,10 +200,13 @@ declare module 'vue' {
     FieldTitle: typeof import('./components/ui/field/FieldTitle.vue')['default']
     Flash_toasts: typeof import('./components/flash_toasts.vue')['default']
     GlobalAlertDialog: typeof import('./components/GlobalAlertDialog.vue')['default']
+    GroupDialog: typeof import('./components/contacts/GroupDialog.vue')['default']
     Guest: typeof import('./layouts/guest.vue')['default']
     HoverCard: typeof import('./components/ui/hover-card/HoverCard.vue')['default']
     HoverCardContent: typeof import('./components/ui/hover-card/HoverCardContent.vue')['default']
     HoverCardTrigger: typeof import('./components/ui/hover-card/HoverCardTrigger.vue')['default']
+    ImportDialog: typeof import('./components/contacts/ImportDialog.vue')['default']
+    ImportProgress: typeof import('./components/contacts/ImportProgress.vue')['default']
     Input: typeof import('./components/ui/input/Input.vue')['default']
     InputGroup: typeof import('./components/ui/input-group/InputGroup.vue')['default']
     InputGroupAddon: typeof import('./components/ui/input-group/InputGroupAddon.vue')['default']
@@ -424,5 +428,6 @@ declare module 'vue' {
     TraceLine: typeof import('./components/ui/trace/TraceLine.vue')['default']
     TraceTitle: typeof import('./components/ui/trace/TraceTitle.vue')['default']
     VisuallyHidden: typeof import('./components/VisuallyHidden.vue')['default']
+    WaStatusBadge: typeof import('./components/contacts/WaStatusBadge.vue')['default']
   }
 }

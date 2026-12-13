@@ -126,6 +126,7 @@
     "cn": "^0.5.2",
     "edge.js": "^6.5.1",
     "embla-carousel-vue": "^8.6.0",
+    "libphonenumber-js": "^1.13.18",
     "luxon": "^3.7.2",
     "minio": "^8.0.7",
     "pg": "^8.23.1",

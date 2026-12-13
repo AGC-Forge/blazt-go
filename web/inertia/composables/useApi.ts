@@ -27,8 +27,10 @@ function getCookie(name: string): string | null {
 
 async function request<T>(url: string, method: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData
   if (method !== 'GET') {
-    headers['Content-Type'] = 'application/json'
+    // The browser sets the multipart boundary itself for FormData.
+    if (!isForm) headers['Content-Type'] = 'application/json'
     const xsrf = getCookie('XSRF-TOKEN')
     if (xsrf) headers['X-XSRF-TOKEN'] = xsrf
   }
@@ -37,7 +39,7 @@ async function request<T>(url: string, method: string, body?: unknown): Promise<
     method,
     headers,
     credentials: 'same-origin',
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
   })
 
   const text = await res.text()

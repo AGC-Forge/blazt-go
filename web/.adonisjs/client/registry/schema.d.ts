@@ -437,6 +437,136 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/tools_controller').default['index']>>>
     }
   }
+  'contacts.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/contacts'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['index']>>>
+    }
+  }
+  'contacts.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/contacts'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').contactValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').contactValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.bulk': {
+    methods: ["POST"]
+    pattern: '/app/tools/contacts/bulk'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').bulkContactValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').bulkContactValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['bulk']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['bulk']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['bulk']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.imports.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/contacts/imports'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').importValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').importValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeImport']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeImport']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeImport']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.imports.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/contacts/imports/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['showImport']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['showImport']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['showImport']>>>
+    }
+  }
+  'contacts.groups.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/contacts/groups'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').groupValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').groupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['storeGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.groups.update': {
+    methods: ["PATCH"]
+    pattern: '/app/tools/contacts/groups/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').groupValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').groupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['updateGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['updateGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['updateGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.groups.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/tools/contacts/groups/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroyGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroyGroup']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroyGroup']>>>
+    }
+  }
+  'contacts.update': {
+    methods: ["PATCH"]
+    pattern: '/app/tools/contacts/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/contact').contactValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/contact').contactValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'contacts.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/tools/contacts/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroy']>>>
+    }
+  }
   'realtime.token': {
     methods: ["GET","HEAD"]
     pattern: '/app/realtime/token'

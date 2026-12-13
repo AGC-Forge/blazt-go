@@ -50,6 +50,106 @@ export class ChannelSchema extends BaseModel {
   declare webhookSecret: string | null
 }
 
+export class ContactGroupMemberSchema extends BaseModel {
+  static $columns = ['contactId', 'createdAt', 'groupId'] as const
+  $columns = ContactGroupMemberSchema.$columns
+  @column()
+  declare contactId: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare groupId: string
+}
+
+export class ContactGroupSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'name', 'updatedAt', 'userId'] as const
+  $columns = ContactGroupSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class ContactImportSchema extends BaseModel {
+  static $columns = ['createdAt', 'createdCount', 'defaultCountry', 'duplicateCount', 'error', 'existingCount', 'fileKey', 'fileName', 'finishedAt', 'groupId', 'id', 'invalidCount', 'invalidSamples', 'processedRows', 'source', 'startedAt', 'status', 'totalRows', 'updatedAt', 'userId'] as const
+  $columns = ContactImportSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare createdCount: number
+  @column()
+  declare defaultCountry: string | null
+  @column()
+  declare duplicateCount: number
+  @column()
+  declare error: string | null
+  @column()
+  declare existingCount: number
+  @column()
+  declare fileKey: string | null
+  @column()
+  declare fileName: string | null
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column()
+  declare groupId: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare invalidCount: number
+  @column()
+  declare invalidSamples: any
+  @column()
+  declare processedRows: number
+  @column()
+  declare source: string
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare totalRows: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class ContactSchema extends BaseModel {
+  static $columns = ['checkedAt', 'countryCode', 'createdAt', 'id', 'name', 'optedOut', 'optedOutAt', 'phoneE164', 'updatedAt', 'userId', 'waStatus'] as const
+  $columns = ContactSchema.$columns
+  @column.dateTime()
+  declare checkedAt: DateTime | null
+  @column()
+  declare countryCode: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string | null
+  @column()
+  declare optedOut: boolean
+  @column.dateTime()
+  declare optedOutAt: DateTime | null
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+  @column()
+  declare waStatus: string
+}
+
 export class OauthProviderSchema extends BaseModel {
   static $columns = ['accessToken', 'createdAt', 'id', 'providerId', 'providerName', 'updatedAt', 'userId'] as const
   $columns = OauthProviderSchema.$columns

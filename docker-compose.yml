@@ -329,7 +329,7 @@ services:
         "node",
         "ace",
         "worker:run",
-        "--queues=contact.validate,webhook.inbound,search.index,media.cleanup",
+        "--queues=contact.import,contact.validate,webhook.inbound,search.index,media.cleanup",
       ]
     depends_on:
       migrate:

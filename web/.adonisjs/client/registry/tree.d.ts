@@ -52,6 +52,22 @@ export interface ApiDefinition {
     restart: typeof routes['devices.restart']
     logout: typeof routes['devices.logout']
   }
+  contacts: {
+    index: typeof routes['contacts.index']
+    store: typeof routes['contacts.store']
+    bulk: typeof routes['contacts.bulk']
+    imports: {
+      store: typeof routes['contacts.imports.store']
+      show: typeof routes['contacts.imports.show']
+    }
+    groups: {
+      store: typeof routes['contacts.groups.store']
+      update: typeof routes['contacts.groups.update']
+      destroy: typeof routes['contacts.groups.destroy']
+    }
+    update: typeof routes['contacts.update']
+    destroy: typeof routes['contacts.destroy']
+  }
   realtime: {
     token: typeof routes['realtime.token']
     subscribe: typeof routes['realtime.subscribe']

@@ -88,6 +88,29 @@ router
     router.get('app/sender', [controllers.app.Senders, 'index']).as('app.sender')
     router.get('app/tools', [controllers.app.Tools, 'index']).as('app.tools')
 
+    router
+      .group(() => {
+        router.get('/', [controllers.app.Contacts, 'index']).as('contacts.index')
+        router.post('/', [controllers.app.Contacts, 'store']).as('contacts.store')
+        router.post('bulk', [controllers.app.Contacts, 'bulk']).as('contacts.bulk')
+        router
+          .post('imports', [controllers.app.Contacts, 'storeImport'])
+          .as('contacts.imports.store')
+        router
+          .get('imports/:id', [controllers.app.Contacts, 'showImport'])
+          .as('contacts.imports.show')
+        router.post('groups', [controllers.app.Contacts, 'storeGroup']).as('contacts.groups.store')
+        router
+          .patch('groups/:id', [controllers.app.Contacts, 'updateGroup'])
+          .as('contacts.groups.update')
+        router
+          .delete('groups/:id', [controllers.app.Contacts, 'destroyGroup'])
+          .as('contacts.groups.destroy')
+        router.patch(':id', [controllers.app.Contacts, 'update']).as('contacts.update')
+        router.delete(':id', [controllers.app.Contacts, 'destroy']).as('contacts.destroy')
+      })
+      .prefix('app/tools/contacts')
+
     router.get('app/realtime/token', [controllers.app.Realtime, 'token']).as('realtime.token')
     router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])

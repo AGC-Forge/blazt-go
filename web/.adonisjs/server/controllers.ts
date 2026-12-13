@@ -8,6 +8,7 @@ export const controllers = {
     Admin: () => import('#controllers/admin/admin_controller'),
   },
   app: {
+    Contacts: () => import('#controllers/app/contacts_controller'),
     Dashboard: () => import('#controllers/app/dashboard_controller'),
     Devices: () => import('#controllers/app/devices_controller'),
     Profile: () => import('#controllers/app/profile_controller'),

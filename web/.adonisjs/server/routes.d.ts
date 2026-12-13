@@ -37,6 +37,16 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'contacts.index': { paramsTuple?: []; params?: {} }
+    'contacts.store': { paramsTuple?: []; params?: {} }
+    'contacts.bulk': { paramsTuple?: []; params?: {} }
+    'contacts.imports.store': { paramsTuple?: []; params?: {} }
+    'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.groups.store': { paramsTuple?: []; params?: {} }
+    'contacts.groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
@@ -59,6 +69,8 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'contacts.index': { paramsTuple?: []; params?: {} }
+    'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -80,6 +92,8 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'contacts.index': { paramsTuple?: []; params?: {} }
+    'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -98,13 +112,21 @@ export type ScannedRoutes = {
     'devices.reconnect': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.store': { paramsTuple?: []; params?: {} }
+    'contacts.bulk': { paramsTuple?: []; params?: {} }
+    'contacts.imports.store': { paramsTuple?: []; params?: {} }
+    'contacts.groups.store': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'devices.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {
