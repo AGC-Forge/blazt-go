@@ -11,6 +11,7 @@ declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
     'app/admin/index': ExtractProps<(typeof import('../../inertia/pages/app/admin/index.vue'))['default']>
     'app/devices/index': ExtractProps<(typeof import('../../inertia/pages/app/devices/index.vue'))['default']>
+    'app/history/index': ExtractProps<(typeof import('../../inertia/pages/app/history/index.vue'))['default']>
     'app/index': ExtractProps<(typeof import('../../inertia/pages/app/index.vue'))['default']>
     'app/profile/index': ExtractProps<(typeof import('../../inertia/pages/app/profile/index.vue'))['default']>
     'app/sender/index': ExtractProps<(typeof import('../../inertia/pages/app/sender/index.vue'))['default']>

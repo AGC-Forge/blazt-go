@@ -60,7 +60,7 @@ export function nextAllowedTime(settings: SenderSettings, now = DateTime.now()):
   return next
 }
 
-function dayKey(channelId: string, settings: SenderSettings, now = DateTime.now()) {
+export function dayKey(channelId: string, settings: SenderSettings, now = DateTime.now()) {
   return `sender:sent:${channelId}:${now.setZone(settings.timezone).toISODate()}`
 }
 

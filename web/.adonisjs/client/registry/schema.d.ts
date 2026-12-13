@@ -385,6 +385,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['logout']>>>
     }
   }
+  'app.history': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/history'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['index']>>>
+    }
+  }
+  'history.search': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/history/search'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/history').historyFiltersValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['search']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['search']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['search']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'history.export': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/history/export'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/history').historyFiltersValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['export']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['export']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/history_controller').default['export']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'app.settings': {
     methods: ["GET","HEAD"]
     pattern: '/app/settings'

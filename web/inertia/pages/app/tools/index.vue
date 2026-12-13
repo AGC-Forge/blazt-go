@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookUser, ChevronRight, LayoutTemplate, ShieldCheck } from '@lucide/vue'
+import { BookUser, ChevronRight, History, LayoutTemplate, ShieldCheck } from '@lucide/vue'
 import { Link } from '@adonisjs/inertia/vue'
 import MetaHead from '@/components/MetaHead.vue'
 
@@ -10,6 +10,7 @@ const tools = [
   { key: 'contacts', href: '/app/tools/contacts', icon: BookUser, ready: true },
   { key: 'validator', href: '/app/tools/validator', icon: ShieldCheck, ready: true },
   { key: 'templates', href: '/app/tools/templates', icon: LayoutTemplate, ready: true },
+  { key: 'history', href: '/app/history', icon: History, ready: true },
 ]
 </script>
 

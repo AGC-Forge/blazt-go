@@ -33,6 +33,9 @@ export type ScannedRoutes = {
     'devices.reconnect': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'app.history': { paramsTuple?: []; params?: {} }
+    'history.search': { paramsTuple?: []; params?: {} }
+    'history.export': { paramsTuple?: []; params?: {} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'settings.sender': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
@@ -93,6 +96,9 @@ export type ScannedRoutes = {
     'app.index': { paramsTuple?: []; params?: {} }
     'app.devices': { paramsTuple?: []; params?: {} }
     'devices.qr': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'app.history': { paramsTuple?: []; params?: {} }
+    'history.search': { paramsTuple?: []; params?: {} }
+    'history.export': { paramsTuple?: []; params?: {} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
@@ -121,6 +127,9 @@ export type ScannedRoutes = {
     'app.index': { paramsTuple?: []; params?: {} }
     'app.devices': { paramsTuple?: []; params?: {} }
     'devices.qr': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'app.history': { paramsTuple?: []; params?: {} }
+    'history.search': { paramsTuple?: []; params?: {} }
+    'history.export': { paramsTuple?: []; params?: {} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }

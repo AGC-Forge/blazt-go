@@ -4,6 +4,7 @@ import { errors as lucidErrors } from '@adonisjs/lucid'
 import Campaign from '#models/campaign'
 import Channel from '#models/channel'
 import CampaignService, { CampaignError, nextAllowedTime } from '#services/sender/campaign_service'
+import MessageSearch from '#services/search/message_search'
 import SenderSettingsService from '#services/sender/sender_settings'
 import { audienceValidator, recipientsValidator, runCampaignValidator } from '#validators/campaign'
 
@@ -124,6 +125,7 @@ export default class SendersController {
     const campaign = await this.#find(ctx)
     if (!campaign.isFinished) await CampaignService.stop(campaign)
     await campaign.delete()
+    await MessageSearch.removeCampaign(campaign.id)
     return ctx.response.noContent()
   }
 

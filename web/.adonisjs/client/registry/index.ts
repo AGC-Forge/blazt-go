@@ -182,6 +182,24 @@ const routes = {
     tokens: [[0,"app"],[0,"devices"],[1,"id"],[0,"logout"]],
     types: placeholder as Registry['devices.logout']['types'],
   },
+  'app.history': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/history',
+    tokens: [[0,"app"],[0,"history"]],
+    types: placeholder as Registry['app.history']['types'],
+  },
+  'history.search': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/history/search',
+    tokens: [[0,"app"],[0,"history"],[0,"search"]],
+    types: placeholder as Registry['history.search']['types'],
+  },
+  'history.export': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/history/export',
+    tokens: [[0,"app"],[0,"history"],[0,"export"]],
+    types: placeholder as Registry['history.export']['types'],
+  },
   'app.settings': {
     methods: ["GET","HEAD"],
     pattern: '/app/settings',

@@ -83,6 +83,9 @@ router
       .post('app/devices/:id/restart', [controllers.app.Devices, 'restart'])
       .as('devices.restart')
     router.post('app/devices/:id/logout', [controllers.app.Devices, 'logout']).as('devices.logout')
+    router.get('app/history', [controllers.app.History, 'index']).as('app.history')
+    router.get('app/history/search', [controllers.app.History, 'search']).as('history.search')
+    router.get('app/history/export', [controllers.app.History, 'export']).as('history.export')
     router.get('app/settings', [controllers.app.Settings, 'index']).as('app.settings')
     router
       .put('app/settings/sender', [controllers.app.Settings, 'updateSender'])

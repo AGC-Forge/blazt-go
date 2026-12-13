@@ -30,7 +30,7 @@ export class CampaignContactGroupSchema extends BaseModel {
 }
 
 export class CampaignRecipientSchema extends BaseModel {
-  static $columns = ['attempt', 'campaignId', 'channelId', 'contactId', 'createdAt', 'deliveredAt', 'error', 'id', 'message', 'name', 'nextAttemptAt', 'phoneE164', 'providerMessageId', 'readAt', 'sentAt', 'status', 'templateId', 'userId'] as const
+  static $columns = ['attempt', 'campaignId', 'channelId', 'contactId', 'createdAt', 'deliveredAt', 'error', 'id', 'message', 'name', 'nextAttemptAt', 'phoneE164', 'providerMessageId', 'readAt', 'sentAt', 'status', 'templateId', 'updatedAt', 'userId'] as const
   $columns = CampaignRecipientSchema.$columns
   @column()
   declare attempt: number
@@ -66,6 +66,8 @@ export class CampaignRecipientSchema extends BaseModel {
   declare status: string
   @column()
   declare templateId: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
   @column()
   declare userId: string
 }

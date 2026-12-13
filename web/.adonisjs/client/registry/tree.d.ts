@@ -36,6 +36,7 @@ export interface ApiDefinition {
   app: {
     index: typeof routes['app.index']
     devices: typeof routes['app.devices']
+    history: typeof routes['app.history']
     settings: typeof routes['app.settings']
     profile: typeof routes['app.profile']
     sender: typeof routes['app.sender']
@@ -51,6 +52,10 @@ export interface ApiDefinition {
     reconnect: typeof routes['devices.reconnect']
     restart: typeof routes['devices.restart']
     logout: typeof routes['devices.logout']
+  }
+  history: {
+    search: typeof routes['history.search']
+    export: typeof routes['history.export']
   }
   settings: {
     sender: typeof routes['settings.sender']
