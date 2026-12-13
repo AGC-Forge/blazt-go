@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Data } from '@generated/data'
-import { House, LogOut, Smartphone, User, Send, Settings, Settings2 } from '@lucide/vue'
+import { House, LogOut, Smartphone, User, Send, Settings, Settings2, Shield } from '@lucide/vue'
 import { router, usePage } from '@inertiajs/vue3'
 import { urlFor } from '~/client'
 import { Link } from '@adonisjs/inertia/vue'
@@ -10,7 +10,8 @@ import ThemeToggle from '~/components/ThemeToggle.vue'
 const page = usePage<Data.SharedProps>()
 const auth = useAuthStore()
 
-const user = computed(() => page.props?.user)
+const { user, isAdmin, roleName, hasRole } = useAuth()
+
 watch(user, (value) => auth.setUser(value), { immediate: true })
 
 const navItems = [
@@ -23,10 +24,12 @@ const navItems = [
 
 // Otomatis mendeteksi tab aktif berdasarkan URL Inertia saat ini
 const activeTab = computed(() => {
-  const currentPath = page.url.split('?')[0]
-  const matched = navItems.find(
-    (item) => currentPath === item.href || currentPath.startsWith(`${item.href}/`)
-  )
+  const currentPath = page.url.split('?')[0] || '/app'
+  // Pilih href terpanjang yang cocok: "/app" juga prefix dari "/app/devices",
+  // jadi tanpa ini Dashboard selalu menang.
+  const matched = navItems
+    .filter((item) => currentPath === item.href || currentPath.startsWith(`${item.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]
   return matched ? matched.value : 'dashboard'
 })
 
@@ -65,9 +68,19 @@ const rightItems = navItems.slice(3, 5)
               <DropdownMenuContent class="w-56" align="end">
                 <DropdownMenuLabel>{{ user?.fullName }}</DropdownMenuLabel>
                 <DropdownMenuItem as-child class="cursor-pointer">
-                  <Link href="/profile">
+                  <Link href="/app/profile">
                     <User class="mr-2 h-4 w-4" />
                     Profile
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  v-if="user?.role?.name === 'admin'"
+                  as-child
+                  class="cursor-pointer"
+                >
+                  <Link href="/app/admin">
+                    <Shield class="mr-2 h-4 w-4" />
+                    Admin
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -86,12 +99,12 @@ const rightItems = navItems.slice(3, 5)
 
         <div class="hidden md:flex items-center justify-center pb-3">
           <Tabs :model-value="activeTab">
-            <TabsList class="bg-muted/70 p-1">
+            <TabsList class="bg-muted/70 px-2 rounded-lg shadow-sm py-1">
               <TabsTrigger
                 v-for="item in navItems"
                 :key="item.value"
                 :value="item.value"
-                class="gap-2 px-3 cursor-pointer transition-all data-active:bg-[#25D366] data-active:text-zinc-950 data-active:font-semibold data-active:shadow-sm data-active:hover:text-zinc-950 dark:data-active:border-transparent dark:data-active:bg-[#25D366] dark:data-active:text-zinc-950 dark:data-active:hover:text-zinc-950"
+                class="gap-2 px-3 cursor-pointer transition-all data-active:bg-[#25D366] data-active:text-white data-active:font-semibold data-active:shadow-sm data-active:hover:text-white dark:data-active:border-transparent dark:data-active:bg-green-700 dark:data-active:text-white dark:data-active:hover:text-white"
                 @click="router.visit(item.href)"
               >
                 <component :is="item.icon" class="h-4 w-4" />
@@ -146,7 +159,9 @@ const rightItems = navItems.slice(3, 5)
           </div>
           <span
             class="font-semibold"
-            :class="activeTab === 'sender' ? 'text-green-700 dark:text-[#25D366]' : 'text-foreground'"
+            :class="
+              activeTab === 'sender' ? 'text-green-700 dark:text-[#25D366]' : 'text-foreground'
+            "
           >
             Sender
           </span>

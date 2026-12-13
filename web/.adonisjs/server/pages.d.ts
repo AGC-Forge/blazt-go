@@ -9,7 +9,13 @@ type ExtractProps<T> = Omit<
 
 declare module '@adonisjs/inertia/types' {
   export interface InertiaPages {
+    'app/admin/index': ExtractProps<(typeof import('../../inertia/pages/app/admin/index.vue'))['default']>
+    'app/devices/index': ExtractProps<(typeof import('../../inertia/pages/app/devices/index.vue'))['default']>
     'app/index': ExtractProps<(typeof import('../../inertia/pages/app/index.vue'))['default']>
+    'app/profile/index': ExtractProps<(typeof import('../../inertia/pages/app/profile/index.vue'))['default']>
+    'app/sender/index': ExtractProps<(typeof import('../../inertia/pages/app/sender/index.vue'))['default']>
+    'app/settings/index': ExtractProps<(typeof import('../../inertia/pages/app/settings/index.vue'))['default']>
+    'app/tools/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/index.vue'))['default']>
     'auth/forgot-password': ExtractProps<(typeof import('../../inertia/pages/auth/forgot-password.vue'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.vue'))['default']>
     'auth/reset-password': ExtractProps<(typeof import('../../inertia/pages/auth/reset-password.vue'))['default']>
@@ -18,10 +24,5 @@ declare module '@adonisjs/inertia/types' {
     'errors/not_found': ExtractProps<(typeof import('../../inertia/pages/errors/not_found.vue'))['default']>
     'errors/server_error': ExtractProps<(typeof import('../../inertia/pages/errors/server_error.vue'))['default']>
     'home': ExtractProps<(typeof import('../../inertia/pages/home.vue'))['default']>
-    'app/devices': ExtractProps<(typeof import('../../inertia/pages/app/devices.vue'))['default']>
-    'app/sender': ExtractProps<(typeof import('../../inertia/pages/app/sender.vue'))['default']>
-    'app/tools': ExtractProps<(typeof import('../../inertia/pages/app/tools.vue'))['default']>
-    'app/settings': ExtractProps<(typeof import('../../inertia/pages/app/settings.vue'))['default']>
-    'app/profile': ExtractProps<(typeof import('../../inertia/pages/app/profile.vue'))['default']>
   }
 }

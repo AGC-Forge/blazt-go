@@ -96,4 +96,8 @@ export default class WahaSessionService {
   static requestPasskeyConfirmation(channel: Channel) {
     return wahaClient.requestPasskeyConfirmation(channel.wahaSessionName!)
   }
+
+  static checkRegisteredNumber(channel: Channel, phoneNumber: string) {
+    return wahaClient.checkRegisteredNumber(channel.wahaSessionName!, phoneNumber)
+  }
 }

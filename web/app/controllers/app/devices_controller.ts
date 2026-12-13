@@ -2,6 +2,6 @@ import type { HttpContext } from '@adonisjs/core/http'
 
 export default class DevicesController {
   async index({ inertia }: HttpContext) {
-    return inertia.render('app/devices', {})
+    return inertia.render('app/devices/index', {})
   }
 }

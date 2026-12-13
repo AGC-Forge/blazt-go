@@ -4,13 +4,16 @@
  */
 
 export const controllers = {
+  admin: {
+    Admin: () => import('#controllers/admin/admin_controller'),
+  },
   app: {
     Dashboard: () => import('#controllers/app/dashboard_controller'),
     Devices: () => import('#controllers/app/devices_controller'),
-    Senders: () => import('#controllers/app/senders_controller'),
-    Tools: () => import('#controllers/app/tools_controller'),
-    Settings: () => import('#controllers/app/settings_controller'),
     Profile: () => import('#controllers/app/profile_controller'),
+    Senders: () => import('#controllers/app/senders_controller'),
+    Settings: () => import('#controllers/app/settings_controller'),
+    Tools: () => import('#controllers/app/tools_controller'),
   },
   Auth: () => import('#controllers/auth_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),

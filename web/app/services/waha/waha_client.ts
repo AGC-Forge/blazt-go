@@ -216,6 +216,14 @@ class WahaClient {
       return null
     }
   }
+
+  /** Check phone number is registered in WhatsApp */
+  async checkRegisteredNumber(session: string, phoneNumber: string) {
+    return this.#request(
+      'GET',
+      `/api/contacts/check-exists?phone=${phoneNumber}&session=${session}`
+    )
+  }
 }
 
 export default new WahaClient()
