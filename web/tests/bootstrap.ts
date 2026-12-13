@@ -7,15 +7,13 @@ import testUtils from '@adonisjs/core/services/test_utils'
 import { browserClient } from '@japa/browser-client'
 import { authBrowserClient } from '@adonisjs/auth/plugins/browser_client'
 import { sessionBrowserClient } from '@adonisjs/session/plugins/browser_client'
+import pg from 'pg'
+import env from '#start/env'
 
 /**
  * This file is imported by the "bin/test.ts" entrypoint file
  */
 
-/**
- * Configure Japa plugins in the plugins array.
- * Learn more - https://japa.dev/docs/runner-config#plugins-optional
- */
 export const plugins: Config['plugins'] = [
   assert(),
   pluginAdonisJS(app),
@@ -25,22 +23,35 @@ export const plugins: Config['plugins'] = [
   authBrowserClient(app),
 ]
 
-/**
- * Configure lifecycle function to run before and after all the
- * tests.
- *
- * The setup functions are executed before all the tests
- * The teardown functions are executed after all the tests
- */
+/** Creates the test database on first run; refuses to run against the dev database. */
+async function ensureTestDatabase() {
+  const name = env.get('DB_DATABASE')
+  if (!/test/i.test(name)) {
+    throw new Error(
+      `Refusing to run tests against database "${name}": its name must contain "test"`
+    )
+  }
+  const client = new pg.Client({
+    host: env.get('DB_HOST'),
+    port: env.get('DB_PORT'),
+    user: env.get('DB_USER'),
+    password: env.get('DB_PASSWORD'),
+    database: 'postgres',
+  })
+  await client.connect()
+  try {
+    const found = await client.query('select 1 from pg_database where datname = $1', [name])
+    if (!found.rowCount) await client.query(`create database "${name.replace(/"/g, '')}"`)
+  } finally {
+    await client.end()
+  }
+}
+
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
-  setup: [() => testUtils.db().migrate()],
+  setup: [ensureTestDatabase, () => testUtils.db().migrate()],
   teardown: [],
 }
 
-/**
- * Configure suites by tapping into the test suite instance.
- * Learn more - https://japa.dev/docs/test-suites#lifecycle-hooks
- */
 export const configureSuite: Config['configureSuite'] = (suite) => {
   if (['browser', 'functional', 'e2e'].includes(suite.name)) {
     return suite.setup(() => testUtils.httpServer().start())

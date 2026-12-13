@@ -6,18 +6,30 @@
 export const controllers = {
   admin: {
     Admin: () => import('#controllers/admin/admin_controller'),
+    AppSettings: () => import('#controllers/admin/app_settings_controller'),
+    AuditLogs: () => import('#controllers/admin/audit_logs_controller'),
+    System: () => import('#controllers/admin/system_controller'),
+    Users: () => import('#controllers/admin/users_controller'),
   },
   app: {
+    Contacts: () => import('#controllers/app/contacts_controller'),
     Dashboard: () => import('#controllers/app/dashboard_controller'),
     Devices: () => import('#controllers/app/devices_controller'),
+    History: () => import('#controllers/app/history_controller'),
     Profile: () => import('#controllers/app/profile_controller'),
     Realtime: () => import('#controllers/app/realtime_controller'),
     Senders: () => import('#controllers/app/senders_controller'),
     Settings: () => import('#controllers/app/settings_controller'),
+    Templates: () => import('#controllers/app/templates_controller'),
     Tools: () => import('#controllers/app/tools_controller'),
+    Validator: () => import('#controllers/app/validator_controller'),
   },
   Auth: () => import('#controllers/auth_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   OAuths: () => import('#controllers/o_auths_controller'),
   Session: () => import('#controllers/session_controller'),
+  webhooks: {
+    MetaWebhooks: () => import('#controllers/webhooks/meta_webhooks_controller'),
+    WahaWebhooks: () => import('#controllers/webhooks/waha_webhooks_controller'),
+  },
 }

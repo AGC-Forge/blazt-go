@@ -12,6 +12,20 @@
 
 process.env.NODE_ENV = 'test'
 
+/**
+ * Tests never touch development data: their own Postgres database (created on
+ * first run), Redis db, RabbitMQ vhost and HTTP port, and an in-memory limiter.
+ * Values set here win over the .env files.
+ */
+process.env.DB_DATABASE = process.env.TEST_DB_DATABASE || 'blazt_go_test'
+process.env.REDIS_DB = process.env.TEST_REDIS_DB || '7'
+process.env.RABBITMQ_VHOST = process.env.TEST_RABBITMQ_VHOST || 'blazt_test_suite'
+process.env.PORT = process.env.TEST_PORT || '3339'
+process.env.HOST = '127.0.0.1'
+process.env.LIMITER_STORE = 'memory'
+process.env.SESSION_DRIVER = 'memory'
+process.env.LOG_LEVEL = process.env.TEST_LOG_LEVEL || 'warn'
+
 import 'reflect-metadata'
 import { Ignitor, prettyPrintError } from '@adonisjs/core/ignitor'
 import { configure, processCLIArgs, run } from '@japa/runner'

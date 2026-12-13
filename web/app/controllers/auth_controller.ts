@@ -1,3 +1,4 @@
+import AuditService from '#services/admin/audit_service'
 import User from '#models/user'
 import {
   decryptAuthToken,
@@ -47,7 +48,8 @@ export default class AuthController {
     return inertia.render('auth/reset-password', { token: params.token, email: payload.email })
   }
 
-  async updatePassword({ request, response, session }: HttpContext) {
+  async updatePassword(ctx: HttpContext) {
+    const { request, response, session } = ctx
     const { token, password } = await request.validateUsing(resetPasswordValidator)
     const payload = decryptAuthToken(token)
     const user = payload ? await User.find(payload.userId) : null
@@ -65,6 +67,9 @@ export default class AuthController {
 
     user.password = password
     await user.save()
+    await AuditService.log(ctx, 'auth.password_reset', {
+      actor: { id: user.id, email: user.email },
+    })
     session.flash('success', 'Your password has been updated. You can now log in.')
     return response.redirect().toRoute('session.create')
   }

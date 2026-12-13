@@ -15,6 +15,7 @@ declare global {
   const Icon: typeof import('../node_modules/.pnpm/@iconify+vue@5.0.6_vue@3.5.47_typescript@6.0.3_/node_modules/@iconify/vue/dist/offline.mjs').Icon
   const InfiniteScroll: typeof import('@inertiajs/vue3').InfiniteScroll
   const MAX_UPLOAD_BYTES: typeof import('./composables/useUpload').MAX_UPLOAD_BYTES
+  const VARIABLES: typeof import('./lib/message_render').VARIABLES
   const WhenVisible: typeof import('@inertiajs/vue3').WhenVisible
   const acceptHMRUpdate: typeof import('pinia').acceptHMRUpdate
   const addCollection: typeof import('../node_modules/.pnpm/@iconify+vue@5.0.6_vue@3.5.47_typescript@6.0.3_/node_modules/@iconify/vue/dist/offline.mjs').addCollection
@@ -56,6 +57,7 @@ declare global {
   const effectScope: typeof import('vue').effectScope
   const extendRef: typeof import('@vueuse/core').extendRef
   const extractKeyFromMinioUrl: typeof import('./composables/useUpload').extractKeyFromMinioUrl
+  const fillVariables: typeof import('./lib/message_render').fillVariables
   const getActivePinia: typeof import('pinia').getActivePinia
   const getCurrentInstance: typeof import('vue').getCurrentInstance
   const getCurrentScope: typeof import('vue').getCurrentScope
@@ -71,6 +73,7 @@ declare global {
   const isReadonly: typeof import('vue').isReadonly
   const isRef: typeof import('vue').isRef
   const isShallow: typeof import('vue').isShallow
+  const lintMessage: typeof import('./lib/message_render').lintMessage
   const logicAnd: typeof import('@vueuse/math').logicAnd
   const logicNot: typeof import('@vueuse/math').logicNot
   const logicOr: typeof import('@vueuse/math').logicOr
@@ -120,6 +123,7 @@ declare global {
   const refManualReset: typeof import('@vueuse/core').refManualReset
   const refThrottled: typeof import('@vueuse/core').refThrottled
   const refWithControl: typeof import('@vueuse/core').refWithControl
+  const renderMessage: typeof import('./lib/message_render').renderMessage
   const resolveComponent: typeof import('vue').resolveComponent
   const router: typeof import('@inertiajs/vue3').router
   const setActivePinia: typeof import('pinia').setActivePinia
@@ -127,11 +131,13 @@ declare global {
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
+  const spin: typeof import('./lib/message_render').spin
   const storeToRefs: typeof import('pinia').storeToRefs
   const syncRef: typeof import('@vueuse/core').syncRef
   const syncRefs: typeof import('@vueuse/core').syncRefs
   const throttledRef: typeof import('@vueuse/core').throttledRef
   const throttledWatch: typeof import('@vueuse/core').throttledWatch
+  const timeAgo: typeof import('./lib/time').timeAgo
   const toRaw: typeof import('vue').toRaw
   const toReactive: typeof import('@vueuse/core').toReactive
   const toRef: typeof import('vue').toRef
@@ -387,6 +393,9 @@ declare global {
   // @ts-ignore
   export type { UploadedMedia, MinioValidationResult, DeleteFileResult } from './composables/useUpload'
   import('./composables/useUpload')
+  // @ts-ignore
+  export type { RenderVars } from './lib/message_render'
+  import('./lib/message_render')
 }
 
 // for vue template auto import
@@ -401,6 +410,7 @@ declare module 'vue' {
     readonly Icon: UnwrapRef<typeof import('../node_modules/.pnpm/@iconify+vue@5.0.6_vue@3.5.47_typescript@6.0.3_/node_modules/@iconify/vue/dist/offline.mjs')['Icon']>
     readonly InfiniteScroll: UnwrapRef<typeof import('@inertiajs/vue3')['InfiniteScroll']>
     readonly MAX_UPLOAD_BYTES: UnwrapRef<typeof import('./composables/useUpload')['MAX_UPLOAD_BYTES']>
+    readonly VARIABLES: UnwrapRef<typeof import('./lib/message_render')['VARIABLES']>
     readonly WhenVisible: UnwrapRef<typeof import('@inertiajs/vue3')['WhenVisible']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly addCollection: UnwrapRef<typeof import('../node_modules/.pnpm/@iconify+vue@5.0.6_vue@3.5.47_typescript@6.0.3_/node_modules/@iconify/vue/dist/offline.mjs')['addCollection']>
@@ -442,6 +452,7 @@ declare module 'vue' {
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly extractKeyFromMinioUrl: UnwrapRef<typeof import('./composables/useUpload')['extractKeyFromMinioUrl']>
+    readonly fillVariables: UnwrapRef<typeof import('./lib/message_render')['fillVariables']>
     readonly getActivePinia: UnwrapRef<typeof import('pinia')['getActivePinia']>
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
@@ -457,6 +468,7 @@ declare module 'vue' {
     readonly isReadonly: UnwrapRef<typeof import('vue')['isReadonly']>
     readonly isRef: UnwrapRef<typeof import('vue')['isRef']>
     readonly isShallow: UnwrapRef<typeof import('vue')['isShallow']>
+    readonly lintMessage: UnwrapRef<typeof import('./lib/message_render')['lintMessage']>
     readonly logicAnd: UnwrapRef<typeof import('@vueuse/math')['logicAnd']>
     readonly logicNot: UnwrapRef<typeof import('@vueuse/math')['logicNot']>
     readonly logicOr: UnwrapRef<typeof import('@vueuse/math')['logicOr']>
@@ -506,6 +518,7 @@ declare module 'vue' {
     readonly refManualReset: UnwrapRef<typeof import('@vueuse/core')['refManualReset']>
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
+    readonly renderMessage: UnwrapRef<typeof import('./lib/message_render')['renderMessage']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly router: UnwrapRef<typeof import('@inertiajs/vue3')['router']>
     readonly setActivePinia: UnwrapRef<typeof import('pinia')['setActivePinia']>
@@ -513,11 +526,13 @@ declare module 'vue' {
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
+    readonly spin: UnwrapRef<typeof import('./lib/message_render')['spin']>
     readonly storeToRefs: UnwrapRef<typeof import('pinia')['storeToRefs']>
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
     readonly throttledRef: UnwrapRef<typeof import('@vueuse/core')['throttledRef']>
     readonly throttledWatch: UnwrapRef<typeof import('@vueuse/core')['throttledWatch']>
+    readonly timeAgo: UnwrapRef<typeof import('./lib/time')['timeAgo']>
     readonly toRaw: UnwrapRef<typeof import('vue')['toRaw']>
     readonly toReactive: UnwrapRef<typeof import('@vueuse/core')['toReactive']>
     readonly toRef: UnwrapRef<typeof import('vue')['toRef']>

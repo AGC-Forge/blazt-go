@@ -1,6 +1,18 @@
 import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/core/http'
 
+function isPrivateAddress(address: string) {
+  const ip = address.replace(/^::ffff:/, '')
+  return (
+    ip === '::1' ||
+    /^127\./.test(ip) ||
+    /^10\./.test(ip) ||
+    /^192\.168\./.test(ip) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(ip) ||
+    /^f[cd][0-9a-f]{2}:/i.test(ip)
+  )
+}
+
 /**
  * The configuration settings used by the HTTP server
  */
@@ -10,6 +22,13 @@ export const http = defineConfig({
    * Useful to correlate logs and debug a request flow.
    */
   generateRequestId: true,
+
+  /**
+   * Behind nginx (and cloudflared) the client IP comes from X-Forwarded-For.
+   * Trust it only when the request arrives from a private address (the docker
+   * network or localhost), so rate limits and audit logs see the real client.
+   */
+  trustProxy: (address: string) => isPrivateAddress(address),
 
   /**
    * Allow HTTP method spoofing via the "_method" form/query parameter.

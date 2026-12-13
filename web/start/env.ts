@@ -18,6 +18,8 @@ export default await Env.create(new URL('../', import.meta.url), {
   NODE_ENV: Env.schema.enum(['development', 'production', 'test'] as const),
   PORT: Env.schema.number(),
   HOST: Env.schema.string({ format: 'host' }),
+  APP_ROLE: Env.schema.string.optional(),
+  LOG_FILE: Env.schema.string.optional(),
   LOG_LEVEL: Env.schema.string(),
 
   // App
@@ -52,6 +54,8 @@ export default await Env.create(new URL('../', import.meta.url), {
   REDIS_HOST: Env.schema.string({ format: 'host' }),
   REDIS_PORT: Env.schema.number(),
   REDIS_PASSWORD: Env.schema.string.optional(),
+  // Logical database; a test run uses another one so it never shares the campaign schedule.
+  REDIS_DB: Env.schema.number.optional(),
 
   // RabbitMQ (job queue)
   RABBITMQ_HOST: Env.schema.string({ format: 'host' }),
@@ -106,4 +110,6 @@ export default await Env.create(new URL('../', import.meta.url), {
   META_APP_SECRET: Env.schema.string.optional(),
   META_WEBHOOK_VERIFY_TOKEN: Env.schema.string.optional(),
   META_GRAPH_API_VERSION: Env.schema.string.optional(),
+  // Graph API origin; only changed to point tests at a mock.
+  META_GRAPH_URL: Env.schema.string.optional({ format: 'url', tld: false }),
 })

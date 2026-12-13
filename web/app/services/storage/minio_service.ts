@@ -3,18 +3,35 @@ import { minioClient, minioInternal, minioPublic, MINIO_BUCKET } from '#config/m
 const PRESIGN_TTL_SECONDS = 7 * 24 * 60 * 60 // 7 days (S3 max)
 const UPLOAD_TTL_SECONDS = 15 * 60
 
+let bucketReady: Promise<void> | null = null
+
 /** Thin helper over the MinIO clients for the media pipeline. */
 export default class MinioService {
-  static async ensureBucket(): Promise<void> {
-    const exists = await minioClient.bucketExists(MINIO_BUCKET).catch(() => false)
-    if (!exists) await minioClient.makeBucket(MINIO_BUCKET, '')
+  /** Creates the app bucket on first use (once per process). */
+  static ensureBucket(): Promise<void> {
+    bucketReady ??= (async () => {
+      const exists = await minioClient.bucketExists(MINIO_BUCKET).catch(() => false)
+      if (!exists) await minioClient.makeBucket(MINIO_BUCKET, '')
+    })().catch((error) => {
+      bucketReady = null
+      throw error
+    })
+    return bucketReady
   }
 
   static async putBuffer(key: string, buffer: Buffer, contentType: string): Promise<string> {
+    await this.ensureBucket()
     await minioClient.putObject(MINIO_BUCKET, key, buffer, buffer.length, {
       'Content-Type': contentType,
     })
     return key
+  }
+
+  static async getBuffer(key: string): Promise<Buffer> {
+    const stream = await minioClient.getObject(MINIO_BUCKET, key)
+    const chunks: Buffer[] = []
+    for await (const chunk of stream) chunks.push(chunk as Buffer)
+    return Buffer.concat(chunks)
   }
 
   /** URL the browser uploads to directly (PUT). */
@@ -34,6 +51,16 @@ export default class MinioService {
 
   static async deleteObject(key: string): Promise<void> {
     await minioClient.removeObject(MINIO_BUCKET, key)
+  }
+
+  /** Size and type of an object, or null when it does not exist. */
+  static async stat(key: string): Promise<{ size: number; contentType: string | null } | null> {
+    try {
+      const stat = await minioClient.statObject(MINIO_BUCKET, key)
+      return { size: stat.size, contentType: stat.metaData?.['content-type'] ?? null }
+    } catch {
+      return null
+    }
   }
 
   static async objectExists(key: string): Promise<boolean> {

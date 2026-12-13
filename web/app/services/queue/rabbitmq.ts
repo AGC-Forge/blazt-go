@@ -128,6 +128,28 @@ class RabbitMQ {
     else await this.ready()
   }
 
+  /** Messages waiting and consumers per queue (and its dead-letter queue), for the admin page. */
+  async queueStats() {
+    if (!this.#connection) throw new Error('not connected')
+    const channel = await this.#connection.createChannel()
+    try {
+      const stats = []
+      for (const queue of ALL_QUEUES) {
+        const main = await channel.checkQueue(queue)
+        const dlq = await channel.checkQueue(deadLetterQueue(queue))
+        stats.push({
+          queue,
+          messages: main.messageCount,
+          consumers: main.consumerCount,
+          dead: dlq.messageCount,
+        })
+      }
+      return stats
+    } finally {
+      await channel.close().catch(() => {})
+    }
+  }
+
   async close(): Promise<void> {
     this.#closing = true
     await this.#connection?.close().catch(() => {})

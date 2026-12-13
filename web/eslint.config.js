@@ -25,5 +25,11 @@ export default configApp(
       'prettier/prettier': ['error', { endOfLine: 'auto' }],
       'vue/no-lone-template': 'off',
     },
+  },
+  {
+    // Tests read best with `(await call()).status`.
+    name: 'tests overrides',
+    files: ['tests/**/*.ts'],
+    rules: { '@unicorn/no-await-expression-member': 'off' },
   }
 )

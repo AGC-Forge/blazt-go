@@ -1,4 +1,4 @@
-import { Centrifuge, type Subscription } from 'centrifuge'
+import { Centrifuge, type ServerPublicationContext, type Subscription } from 'centrifuge'
 import { usePage } from '@inertiajs/vue3'
 import { api } from '~/composables/useApi'
 
@@ -50,6 +50,19 @@ export function useRealtime() {
     return sub
   }
 
+  /**
+   * Listen to the user's personal channel (`user:#{id}`). Centrifugo subscribes
+   * it server-side, so no subscription token is needed. Returns a stop function.
+   */
+  function onPersonal(handler: (data: any) => void): () => void {
+    const client = ensure()
+    const listener = (ctx: ServerPublicationContext) => {
+      if (ctx.channel.startsWith('user:#')) handler(ctx.data)
+    }
+    client.on('publication', listener)
+    return () => client.removeListener('publication', listener)
+  }
+
   function unsubscribe(channel: string) {
     const sub = centrifuge?.getSubscription(channel)
     if (sub) {
@@ -63,5 +76,5 @@ export function useRealtime() {
     centrifuge = null
   }
 
-  return { subscribe, unsubscribe, disconnect }
+  return { subscribe, onPersonal, unsubscribe, disconnect }
 }

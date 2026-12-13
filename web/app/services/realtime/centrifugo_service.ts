@@ -80,6 +80,24 @@ class CentrifugoService {
     return signJwt({ sub: userId, channel, iat: now, exp: now + SUB_TTL_SECONDS }, this.#secret())
   }
 
+  /** Node info (version, clients); throws when Centrifugo does not answer. */
+  async info(): Promise<{ version: string; clients: number; nodes: number }> {
+    const res = await fetch(`${this.#apiUrl()}/api/info`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-API-Key': env.get('CENTRIFUGO_API_KEY') },
+      body: '{}',
+      signal: AbortSignal.timeout(3000),
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const body = (await res.json()) as any
+    const nodes = body?.result?.nodes ?? []
+    return {
+      version: nodes[0]?.version ?? '?',
+      clients: nodes.reduce((n: number, node: any) => n + Number(node.num_clients ?? 0), 0),
+      nodes: nodes.length,
+    }
+  }
+
   // --- publish ------------------------------------------------------------
   async publish(channel: string, data: unknown): Promise<void> {
     try {

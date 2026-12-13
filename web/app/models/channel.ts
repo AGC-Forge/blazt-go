@@ -1,23 +1,35 @@
 import { ChannelSchema } from '#database/schema'
-import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
-import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
+import { belongsTo, scope } from '@adonisjs/lucid/orm'
+import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import encryption from '@adonisjs/core/services/encryption'
 import User from '#models/user'
-import type { MediaItem } from '#services/storage/media_helpers'
+import type { ChannelStatus, ChannelType } from '#services/messaging/constants'
 
-export type FirstReplyContentType = 'text' | 'image' | 'video' | 'document' | 'hybrid'
-
-/** Auto first-reply config persisted in `channels.settings.firstReply`. */
-export type FirstReplyConfig = {
-  enabled: boolean
-  contentType: FirstReplyContentType
-  body?: string | null
-  mediaItems?: MediaItem[]
-}
-
+/**
+ * A WhatsApp device: a WAHA session or a Meta WhatsApp Cloud API number.
+ * Removed devices are soft deleted (`deleted_at`) so stats can count them.
+ */
 export default class Channel extends ChannelSchema {
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
+
+  /** Devices that are not removed. */
+  static active = scope((query) => {
+    query.whereNull('deleted_at')
+  })
+
+  /** Devices owned by a user. */
+  static ownedBy = scope((query, userId: string) => {
+    query.where('user_id', userId)
+  })
+
+  get channelType() {
+    return this.type as ChannelType
+  }
+
+  get channelStatus() {
+    return this.status as ChannelStatus
+  }
 
   get isWaha() {
     return this.type === 'whatsapp_waha'
@@ -31,25 +43,8 @@ export default class Channel extends ChannelSchema {
     return this.status === 'connected'
   }
 
-  get isConnecting() {
-    return this.status === 'connecting'
-  }
-
-  get isDisconnected() {
-    return this.status === 'disconnected'
-  }
-
-  get isFailed() {
-    return this.status === 'failed'
-  }
-
-  @hasMany(() => User)
-  declare users: HasMany<typeof User>
-
-  /** Parsed auto first-reply config (null when unset). */
-  get firstReplyConfig(): FirstReplyConfig | null {
-    const settings = this.settings as Record<string, unknown> | null
-    return (settings?.firstReply as FirstReplyConfig | undefined) ?? null
+  get isRemoved() {
+    return this.deletedAt !== null
   }
 
   /** Read a provider credential, decrypting it. Returns null if absent/invalid. */

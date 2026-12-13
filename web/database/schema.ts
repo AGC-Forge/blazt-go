@@ -7,19 +7,183 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AppSettingSchema extends BaseModel {
+  static $columns = ['key', 'updatedAt', 'updatedBy', 'value'] as const
+  $columns = AppSettingSchema.$columns
+  @column({ isPrimary: true })
+  declare key: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare updatedBy: string | null
+  @column()
+  declare value: any
+}
+
+export class AuditLogSchema extends BaseModel {
+  static $columns = ['action', 'actorEmail', 'actorId', 'createdAt', 'id', 'impersonatorId', 'ip', 'meta', 'subjectId', 'subjectLabel', 'subjectType', 'userAgent'] as const
+  $columns = AuditLogSchema.$columns
+  @column()
+  declare action: string
+  @column()
+  declare actorEmail: string | null
+  @column()
+  declare actorId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column()
+  declare impersonatorId: string | null
+  @column()
+  declare ip: string | null
+  @column()
+  declare meta: any
+  @column()
+  declare subjectId: string | null
+  @column()
+  declare subjectLabel: string | null
+  @column()
+  declare subjectType: string | null
+  @column()
+  declare userAgent: string | null
+}
+
+export class CampaignChannelSchema extends BaseModel {
+  static $columns = ['campaignId', 'channelId', 'lastUsedAt', 'sentCount'] as const
+  $columns = CampaignChannelSchema.$columns
+  @column({ isPrimary: true })
+  declare campaignId: string
+  @column()
+  declare channelId: string
+  @column.dateTime()
+  declare lastUsedAt: DateTime | null
+  @column()
+  declare sentCount: number
+}
+
+export class CampaignContactGroupSchema extends BaseModel {
+  static $columns = ['campaignId', 'groupId'] as const
+  $columns = CampaignContactGroupSchema.$columns
+  @column({ isPrimary: true })
+  declare campaignId: string
+  @column()
+  declare groupId: string
+}
+
+export class CampaignRecipientSchema extends BaseModel {
+  static $columns = ['attempt', 'campaignId', 'channelId', 'contactId', 'createdAt', 'deliveredAt', 'error', 'id', 'message', 'name', 'nextAttemptAt', 'phoneE164', 'providerMessageId', 'readAt', 'sentAt', 'status', 'templateId', 'updatedAt', 'userId'] as const
+  $columns = CampaignRecipientSchema.$columns
+  @column()
+  declare attempt: number
+  @column()
+  declare campaignId: string
+  @column()
+  declare channelId: string | null
+  @column()
+  declare contactId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare deliveredAt: DateTime | null
+  @column()
+  declare error: string | null
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column()
+  declare message: string | null
+  @column()
+  declare name: string | null
+  @column.dateTime()
+  declare nextAttemptAt: DateTime | null
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column()
+  declare providerMessageId: string | null
+  @column.dateTime()
+  declare readAt: DateTime | null
+  @column.dateTime()
+  declare sentAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare templateId: string | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare userId: string
+}
+
+export class CampaignSchema extends BaseModel {
+  static $columns = ['consecutiveFailures', 'createdAt', 'deliveredCount', 'failedCount', 'finishedAt', 'id', 'name', 'nextSendAt', 'pauseReason', 'readCount', 'sentCount', 'settings', 'skippedCount', 'startedAt', 'status', 'templateGroupId', 'total', 'updatedAt', 'userId'] as const
+  $columns = CampaignSchema.$columns
+  @column()
+  declare consecutiveFailures: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare deliveredCount: number
+  @column()
+  declare failedCount: number
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime()
+  declare nextSendAt: DateTime | null
+  @column()
+  declare pauseReason: string | null
+  @column()
+  declare readCount: number
+  @column()
+  declare sentCount: number
+  @column()
+  declare settings: any
+  @column()
+  declare skippedCount: number
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare templateGroupId: string | null
+  @column()
+  declare total: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
 export class ChannelSchema extends BaseModel {
-  static $columns = ['createdAt', 'credentials', 'externalId', 'id', 'name', 'settings', 'status', 'type', 'updatedAt', 'userId', 'wahaSessionName', 'webhookSecret'] as const
+  static $columns = ['connectMethod', 'connectedAt', 'createdAt', 'credentials', 'deletedAt', 'displayName', 'externalId', 'id', 'lastError', 'lastSeenAt', 'name', 'phoneNumber', 'settings', 'status', 'type', 'updatedAt', 'userId', 'wahaSessionName', 'webhookSecret'] as const
   $columns = ChannelSchema.$columns
+  @column()
+  declare connectMethod: string | null
+  @column.dateTime()
+  declare connectedAt: DateTime | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
   declare credentials: any
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare displayName: string | null
   @column()
   declare externalId: string | null
   @column({ isPrimary: true })
   declare id: string
   @column()
+  declare lastError: string | null
+  @column.dateTime()
+  declare lastSeenAt: DateTime | null
+  @column()
   declare name: string
+  @column()
+  declare phoneNumber: string | null
   @column()
   declare settings: any
   @column()
@@ -34,6 +198,162 @@ export class ChannelSchema extends BaseModel {
   declare wahaSessionName: string | null
   @column()
   declare webhookSecret: string | null
+}
+
+export class ContactGroupMemberSchema extends BaseModel {
+  static $columns = ['contactId', 'createdAt', 'groupId'] as const
+  $columns = ContactGroupMemberSchema.$columns
+  @column()
+  declare contactId: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare groupId: string
+}
+
+export class ContactGroupSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'name', 'updatedAt', 'userId'] as const
+  $columns = ContactGroupSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class ContactImportSchema extends BaseModel {
+  static $columns = ['createdAt', 'createdCount', 'defaultCountry', 'duplicateCount', 'error', 'existingCount', 'fileKey', 'fileName', 'finishedAt', 'groupId', 'id', 'invalidCount', 'invalidSamples', 'processedRows', 'source', 'startedAt', 'status', 'totalRows', 'updatedAt', 'userId'] as const
+  $columns = ContactImportSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare createdCount: number
+  @column()
+  declare defaultCountry: string | null
+  @column()
+  declare duplicateCount: number
+  @column()
+  declare error: string | null
+  @column()
+  declare existingCount: number
+  @column()
+  declare fileKey: string | null
+  @column()
+  declare fileName: string | null
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column()
+  declare groupId: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare invalidCount: number
+  @column()
+  declare invalidSamples: any
+  @column()
+  declare processedRows: number
+  @column()
+  declare source: string
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare totalRows: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class ContactSchema extends BaseModel {
+  static $columns = ['checkedAt', 'countryCode', 'createdAt', 'id', 'name', 'optedOut', 'optedOutAt', 'phoneE164', 'updatedAt', 'userId', 'waStatus'] as const
+  $columns = ContactSchema.$columns
+  @column.dateTime()
+  declare checkedAt: DateTime | null
+  @column()
+  declare countryCode: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string | null
+  @column()
+  declare optedOut: boolean
+  @column.dateTime()
+  declare optedOutAt: DateTime | null
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+  @column()
+  declare waStatus: string
+}
+
+export class MediaFileSchema extends BaseModel {
+  static $columns = ['bucket', 'createdAt', 'id', 'kind', 'mime', 'objectKey', 'originalName', 'size', 'status', 'updatedAt', 'userId'] as const
+  $columns = MediaFileSchema.$columns
+  @column()
+  declare bucket: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare kind: string
+  @column()
+  declare mime: string
+  @column()
+  declare objectKey: string
+  @column()
+  declare originalName: string | null
+  @column()
+  declare size: bigint | number
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class MessageTemplateSchema extends BaseModel {
+  static $columns = ['body', 'createdAt', 'groupId', 'id', 'mediaFileId', 'name', 'poll', 'type', 'updatedAt', 'userId', 'wabaParams', 'wabaTemplateId'] as const
+  $columns = MessageTemplateSchema.$columns
+  @column()
+  declare body: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare groupId: string
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare mediaFileId: string | null
+  @column()
+  declare name: string
+  @column()
+  declare poll: any | null
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+  @column()
+  declare wabaParams: any | null
+  @column()
+  declare wabaTemplateId: string | null
 }
 
 export class OauthProviderSchema extends BaseModel {
@@ -72,8 +392,38 @@ export class RoleSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
+export class TemplateGroupSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'name', 'updatedAt', 'userId'] as const
+  $columns = TemplateGroupSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class UserSettingSchema extends BaseModel {
+  static $columns = ['createdAt', 'sender', 'updatedAt', 'userId'] as const
+  $columns = UserSettingSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare sender: any
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare userId: string
+}
+
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'emailVerifiedAt', 'fullName', 'id', 'isActive', 'lastLoginAt', 'password', 'roleId', 'status', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'emailVerifiedAt', 'fullName', 'id', 'isActive', 'lastLoginAt', 'password', 'quota', 'roleId', 'status', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -92,9 +442,98 @@ export class UserSchema extends BaseModel {
   @column({ serializeAs: null })
   declare password: string
   @column()
+  declare quota: any | null
+  @column()
   declare roleId: string | null
   @column()
   declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class ValidationResultSchema extends BaseModel {
+  static $columns = ['checkedAt', 'contactId', 'error', 'id', 'phoneE164', 'runId', 'status'] as const
+  $columns = ValidationResultSchema.$columns
+  @column.dateTime()
+  declare checkedAt: DateTime | null
+  @column()
+  declare contactId: string | null
+  @column()
+  declare error: string | null
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column()
+  declare runId: string
+  @column()
+  declare status: string
+}
+
+export class ValidationRunSchema extends BaseModel {
+  static $columns = ['activeCount', 'channelId', 'createdAt', 'delayMs', 'error', 'errorCount', 'finishedAt', 'id', 'inactiveCount', 'invalidCount', 'mode', 'processed', 'scope', 'startedAt', 'status', 'total', 'updatedAt', 'userId'] as const
+  $columns = ValidationRunSchema.$columns
+  @column()
+  declare activeCount: number
+  @column()
+  declare channelId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare delayMs: number
+  @column()
+  declare error: string | null
+  @column()
+  declare errorCount: number
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare inactiveCount: number
+  @column()
+  declare invalidCount: number
+  @column()
+  declare mode: string
+  @column()
+  declare processed: number
+  @column()
+  declare scope: any
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare total: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class WabaTemplateSchema extends BaseModel {
+  static $columns = ['category', 'channelId', 'components', 'createdAt', 'id', 'language', 'metaId', 'name', 'status', 'syncedAt', 'updatedAt'] as const
+  $columns = WabaTemplateSchema.$columns
+  @column()
+  declare category: string | null
+  @column()
+  declare channelId: string
+  @column()
+  declare components: any
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare language: string
+  @column()
+  declare metaId: string
+  @column()
+  declare name: string
+  @column()
+  declare status: string
+  @column.dateTime()
+  declare syncedAt: DateTime
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }
