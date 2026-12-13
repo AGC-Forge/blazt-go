@@ -146,6 +146,8 @@ declare module 'vue' {
     ContextMenuSubContent: typeof import('./components/ui/context-menu/ContextMenuSubContent.vue')['default']
     ContextMenuSubTrigger: typeof import('./components/ui/context-menu/ContextMenuSubTrigger.vue')['default']
     ContextMenuTrigger: typeof import('./components/ui/context-menu/ContextMenuTrigger.vue')['default']
+    CountryFlag: typeof import('./components/CountryFlag.vue')['default']
+    CountrySelect: typeof import('./components/CountrySelect.vue')['default']
     DatePicker: typeof import('./components/DatePicker.vue')['default']
     Default: typeof import('./layouts/default.vue')['default']
     DeviceCard: typeof import('./components/devices/DeviceCard.vue')['default']

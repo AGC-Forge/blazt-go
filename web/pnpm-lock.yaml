@@ -146,6 +146,9 @@ importers:
       vue-sonner:
         specifier: ^2.0.9
         version: 2.1.0
+      vue3-flag-icons:
+        specifier: ^0.1.8
+        version: 0.1.8(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@adonisjs/assembler':
         specifier: ^8.6.0
@@ -2805,6 +2808,9 @@ packages:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
     engines: {node: '>=10'}
 
+  flag-icons@7.8.0:
+    resolution: {integrity: sha512-L0rpufvED300v7VkecumqIHAy9/tSKOzOIkg1QLkuhx+lZ2hCvmZwxAzdPO6pug4bXpYp0Eo0sWU/ztEk/CYhw==}
+
   flat-cache@6.1.23:
     resolution: {integrity: sha512-f++BY9pTk+983xK1FLzlLpmM0i0z+jHmx3QESGkURMXujQZz1k5wzwX6hjnQ8goaD0B+sYnDK1yZ6MTyZfUaqA==}
 
@@ -4753,6 +4759,11 @@ packages:
     hasBin: true
     peerDependencies:
       typescript: '>=5.0.0'
+
+  vue3-flag-icons@0.1.8:
+    resolution: {integrity: sha512-4tg6Azuu8JWJTjfFZDotiCOgdixrIjNXuW49+YPFztDg9o0tg4c6Te1n6fomX3c5XBDsicu15zMF27NvG6nBUg==}
+    peerDependencies:
+      vue: ^3.5.0
 
   vue@3.5.47:
     resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
@@ -7293,6 +7304,8 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
+  flag-icons@7.8.0: {}
+
   flat-cache@6.1.23:
     dependencies:
       cacheable: 2.5.0
@@ -9193,6 +9206,11 @@ snapshots:
       '@volar/typescript': 2.4.33(typescript@6.0.3)
       '@vue/language-core': 3.4.1
       typescript: 6.0.3
+
+  vue3-flag-icons@0.1.8(vue@3.5.47(typescript@6.0.3)):
+    dependencies:
+      flag-icons: 7.8.0
+      vue: 3.5.47(typescript@6.0.3)
 
   vue@3.5.47(typescript@5.9.3):
     dependencies:

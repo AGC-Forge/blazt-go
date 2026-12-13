@@ -3,6 +3,7 @@ import { FileText, Upload } from '@lucide/vue'
 import { api, type ApiError } from '~/composables/useApi'
 import type { ContactGroup, ContactImport } from './types'
 import { countryOptions } from './countries'
+import CountrySelect from '~/components/CountrySelect.vue'
 import ImportProgress from './ImportProgress.vue'
 
 const props = defineProps<{
@@ -119,8 +120,8 @@ async function submit() {
           <TabsContent value="text" class="pt-2">
             <Textarea
               v-model="text"
-              rows="8"
-              class="font-mono text-sm"
+              :rows="8"
+              class="font-mono text-sm max-h-37.5 overflow-y-auto resize-none"
               :placeholder="t('contacts.import.text_placeholder')"
             />
             <p class="mt-1 text-xs text-muted-foreground">
@@ -148,11 +149,7 @@ async function submit() {
           </Field>
           <Field>
             <FieldLabel for="import-country">{{ t('contacts.import.default_country') }}</FieldLabel>
-            <NativeSelect id="import-country" v-model="country">
-              <NativeSelectOption v-for="o in options" :key="o.code" :value="o.code">
-                {{ o.label }}
-              </NativeSelectOption>
-            </NativeSelect>
+            <CountrySelect id="import-country" v-model="country" :options="options" />
           </Field>
         </div>
         <p class="text-xs text-muted-foreground">{{ t('contacts.import.format_help') }}</p>
