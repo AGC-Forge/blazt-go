@@ -46,6 +46,9 @@ router
 router
   .group(() => {
     router.post('logout', [controllers.Session, 'destroy'])
+    router
+      .post('impersonate/stop', [controllers.admin.Users, 'stopImpersonating'])
+      .as('impersonate.stop')
     router.get('verify-email', [controllers.Auth, 'verificationNotice']).as('email.notice')
     router.post('verify-email/resend', [controllers.Auth, 'resendVerification']).as('email.resend')
   })
@@ -169,11 +172,23 @@ router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])
       .as('realtime.subscribe')
   })
-  .use([middleware.auth(), middleware.verified()])
+  .use([middleware.auth(), middleware.verified(), middleware.maintenance()])
 
 router
   .group(() => {
     router.get('/', [controllers.admin.Admin, 'index']).as('admin.index')
+    router.get('users', [controllers.admin.Users, 'index']).as('admin.users')
+    router.get('users/list', [controllers.admin.Users, 'list']).as('admin.users.list')
+    router.patch('users/:id', [controllers.admin.Users, 'update']).as('admin.users.update')
+    router
+      .post('users/:id/impersonate', [controllers.admin.Users, 'impersonate'])
+      .as('admin.users.impersonate')
+    router.get('audit-logs', [controllers.admin.AuditLogs, 'index']).as('admin.audit')
+    router.get('audit-logs/list', [controllers.admin.AuditLogs, 'list']).as('admin.audit.list')
+    router.get('settings', [controllers.admin.AppSettings, 'index']).as('admin.settings')
+    router.put('settings', [controllers.admin.AppSettings, 'update']).as('admin.settings.update')
+    router.get('system', [controllers.admin.System, 'index']).as('admin.system')
+    router.get('system/status', [controllers.admin.System, 'status']).as('admin.system.status')
   })
   .prefix('app/admin')
   .use([middleware.auth(), middleware.verified(), middleware.admin()])

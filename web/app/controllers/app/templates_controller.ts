@@ -7,6 +7,7 @@ import MessageTemplate from '#models/message_template'
 import TemplateGroup from '#models/template_group'
 import MediaService, { MEDIA_RULES, MediaError } from '#services/templates/media_service'
 import TemplateService, { TemplateError } from '#services/templates/template_service'
+import AuditService from '#services/admin/audit_service'
 import {
   syncWabaValidator,
   templateGroupValidator,
@@ -93,7 +94,11 @@ export default class TemplatesController {
   }
 
   async destroyGroup(ctx: HttpContext) {
-    await TemplateService.removeGroup(await this.#group(ctx))
+    const group = await this.#group(ctx)
+    await TemplateService.removeGroup(group)
+    await AuditService.log(ctx, 'template_group.deleted', {
+      subject: { type: 'template_group', id: group.id, label: group.name },
+    })
     return ctx.response.noContent()
   }
 
@@ -127,7 +132,12 @@ export default class TemplatesController {
   }
 
   async destroy(ctx: HttpContext) {
-    await TemplateService.remove(await this.#template(ctx))
+    const template = await this.#template(ctx)
+    await TemplateService.remove(template)
+    await AuditService.log(ctx, 'template.deleted', {
+      subject: { type: 'template', id: template.id, label: template.name },
+      meta: { type: template.type },
+    })
     return ctx.response.noContent()
   }
 

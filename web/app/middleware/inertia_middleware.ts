@@ -24,12 +24,15 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       }) ?? 'light'
 
     const user = auth?.user
+    const impersonator = session?.get('impersonator_label') as
+      { email: string; name: string | null } | undefined
 
     return {
       errors: ctx.inertia.always(this.getValidationErrors(ctx)),
       flash: ctx.inertia.always({ error, success }),
       user: ctx.inertia.always(user ? UserTransformer.transform(user) : undefined),
       isAdmin: ctx.inertia.always(user?.isAdmin ?? false),
+      impersonator: ctx.inertia.always(user && impersonator ? impersonator : null),
       centrifugoUrl: ctx.inertia.always(env.get('CENTRIFUGO_WS_URL')),
       locale: ctx.inertia.always(locale),
       translations: ctx.inertia.always(translations),

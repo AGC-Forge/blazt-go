@@ -1,3 +1,5 @@
+import QuotaService from '#services/admin/quota_service'
+import i18nManager from '@adonisjs/i18n/services/main'
 import { DateTime } from 'luxon'
 import logger from '@adonisjs/core/services/logger'
 import db from '@adonisjs/lucid/services/db'
@@ -84,10 +86,31 @@ export default class ContactImportService {
       const invalid: { line: number; value: string }[] = []
       let batch: UpsertRow[] = []
 
+      // Admin quota: new contacts beyond it are not saved and the import stops.
+      let room = await QuotaService.remaining(record.userId, 'contacts')
+      let quotaHit = false
       const flush = async () => {
         if (!batch.length) return
-        const rows = batch
+        let rows = batch
         batch = []
+        if (Number.isFinite(room)) {
+          const knownRows = await db
+            .from('contacts')
+            .where('user_id', record.userId)
+            .whereIn(
+              'phone_e164',
+              rows.map((r) => r.phoneE164)
+            )
+            .select('phone_e164')
+          const known = new Set(knownRows.map((r) => r.phone_e164 as string))
+          const fresh = rows.filter((r) => !known.has(r.phoneE164))
+          if (fresh.length > room) {
+            const allowed = new Set(fresh.slice(0, room).map((r) => r.phoneE164))
+            rows = rows.filter((r) => known.has(r.phoneE164) || allowed.has(r.phoneE164))
+            quotaHit = true
+          }
+          room -= Math.min(room, fresh.length)
+        }
         await db.transaction(async (trx) => {
           const result = await ContactService.upsert(record.userId, rows, trx)
           if (record.groupId) await ContactService.addToGroups([record.groupId], result.ids, trx)
@@ -97,6 +120,7 @@ export default class ContactImportService {
       }
 
       for (const [i, line] of lines.entries()) {
+        if (quotaHit) break
         const parsed = parseLine(line)
         if (parsed === null) continue
         record.processedRows++
@@ -129,6 +153,16 @@ export default class ContactImportService {
         }
       }
       await flush()
+
+      if (quotaHit) {
+        const { contacts } = await QuotaService.limitsFor(record.userId)
+        return await this.fail(
+          record,
+          i18nManager
+            .locale(i18nManager.defaultLocale)
+            .t('messages.quota.contacts_import', { limit: contacts, created: record.createdCount })
+        )
+      }
 
       record.merge({
         status: 'completed',

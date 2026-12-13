@@ -5,6 +5,7 @@ import Campaign from '#models/campaign'
 import Channel from '#models/channel'
 import CampaignService, { CampaignError, nextAllowedTime } from '#services/sender/campaign_service'
 import MessageSearch from '#services/search/message_search'
+import AuditService from '#services/admin/audit_service'
 import SenderSettingsService from '#services/sender/sender_settings'
 import { audienceValidator, recipientsValidator, runCampaignValidator } from '#validators/campaign'
 
@@ -88,17 +89,22 @@ export default class SendersController {
     return { ...audience, nextStartAt: nextAllowedTime(settings)?.toISO() ?? null }
   }
 
-  async store({ request, auth, response, i18n }: HttpContext) {
+  async store(ctx: HttpContext) {
+    const { request, auth, response, i18n } = ctx
     const input = await request.validateUsing(runCampaignValidator)
     try {
       const campaign = await CampaignService.run(auth.getUserOrFail().id, input)
+      await AuditService.log(ctx, 'campaign.started', {
+        subject: { type: 'campaign', id: campaign.id, label: campaign.name },
+        meta: { total: campaign.total, devices: input.channelIds.length },
+      })
       const names = await this.#channelNames([campaign.id])
       return response.created({
         campaign: CampaignService.toJson(campaign, { devices: names[campaign.id] ?? [] }),
       })
     } catch (error) {
       if (error instanceof CampaignError) {
-        const message = i18n.t(`messages.sender.errors.${error.code}`, {}, error.code)
+        const message = i18n.t(`messages.sender.errors.${error.code}`, error.params, error.code)
         return response.unprocessableEntity({
           code: error.code,
           message,
@@ -110,15 +116,15 @@ export default class SendersController {
   }
 
   async pause(ctx: HttpContext) {
-    return this.#control(ctx, (c) => CampaignService.pause(c))
+    return this.#control(ctx, 'paused', (c) => CampaignService.pause(c))
   }
 
   async resume(ctx: HttpContext) {
-    return this.#control(ctx, (c) => CampaignService.resume(c))
+    return this.#control(ctx, 'resumed', (c) => CampaignService.resume(c))
   }
 
   async stop(ctx: HttpContext) {
-    return this.#control(ctx, (c) => CampaignService.stop(c))
+    return this.#control(ctx, 'stopped', (c) => CampaignService.stop(c))
   }
 
   async destroy(ctx: HttpContext) {
@@ -126,6 +132,9 @@ export default class SendersController {
     if (!campaign.isFinished) await CampaignService.stop(campaign)
     await campaign.delete()
     await MessageSearch.removeCampaign(campaign.id)
+    await AuditService.log(ctx, 'campaign.deleted', {
+      subject: { type: 'campaign', id: campaign.id, label: campaign.name },
+    })
     return ctx.response.noContent()
   }
 
@@ -180,8 +189,15 @@ export default class SendersController {
     }
   }
 
-  async #control(ctx: HttpContext, action: (campaign: Campaign) => Promise<Campaign>) {
+  async #control(
+    ctx: HttpContext,
+    verb: string,
+    action: (campaign: Campaign) => Promise<Campaign>
+  ) {
     const campaign = await action(await this.#find(ctx))
+    await AuditService.log(ctx, `campaign.${verb}`, {
+      subject: { type: 'campaign', id: campaign.id, label: campaign.name },
+    })
     const names = await this.#channelNames([campaign.id])
     return { campaign: CampaignService.toJson(campaign, { devices: names[campaign.id] ?? [] }) }
   }

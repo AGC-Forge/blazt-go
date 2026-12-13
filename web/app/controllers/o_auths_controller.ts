@@ -1,3 +1,5 @@
+import AuditService from '#services/admin/audit_service'
+import AppSettingsService from '#services/admin/app_settings'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 import encryption from '@adonisjs/core/services/encryption'
@@ -19,7 +21,8 @@ export default class OAuthsController {
     return ally.use(params.provider).redirect()
   }
 
-  async callback({ params, ally, auth, response, session }: HttpContext) {
+  async callback(ctx: HttpContext) {
+    const { params, ally, auth, response, session, i18n } = ctx
     if (!isAllowedProvider(params.provider)) {
       return response.notFound('Unknown OAuth provider')
     }
@@ -50,7 +53,15 @@ export default class OAuthsController {
         .first()
 
       if (existingLink) {
+        if (existingLink.user.isSuspended) {
+          session.flash(
+            'error',
+            i18n.t('messages.auth.suspended', {}, 'This account is suspended.')
+          )
+          return response.redirect('/login')
+        }
         await auth.use('web').login(existingLink.user)
+        await AuditService.log(ctx, 'auth.login', { meta: { provider } })
         return response.redirect().toRoute('app.index')
       }
 
@@ -74,6 +85,19 @@ export default class OAuthsController {
       // 2) Existing local account → link (email sudah verified, aman).
       //    Kalau belum ada → buat user baru.
       let user = await User.findBy('email', email)
+
+      if (user?.isSuspended) {
+        session.flash('error', i18n.t('messages.auth.suspended', {}, 'This account is suspended.'))
+        return response.redirect('/login')
+      }
+      const { registrationOpen } = await AppSettingsService.get()
+      if (!user && !registrationOpen) {
+        session.flash(
+          'error',
+          i18n.t('messages.auth.registration_closed', {}, 'Registration is closed.')
+        )
+        return response.redirect('/login')
+      }
 
       if (user) {
         // Sudah login sebagai user lain? Tolak agar tidak terjadi account takeover via session.
@@ -103,6 +127,7 @@ export default class OAuthsController {
       })
 
       await auth.use('web').login(user)
+      await AuditService.log(ctx, 'auth.login', { meta: { provider } })
       session.flash('success', `Signed in with ${provider}.`)
       return response.redirect().toRoute('app.index')
     } catch (error) {

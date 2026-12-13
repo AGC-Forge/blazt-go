@@ -22,6 +22,9 @@ export interface ApiDefinition {
     redirect: typeof routes['oauth.redirect']
     callback: typeof routes['oauth.callback']
   }
+  impersonate: {
+    stop: typeof routes['impersonate.stop']
+  }
   email: {
     notice: typeof routes['email.notice']
     resend: typeof routes['email.resend']
@@ -121,5 +124,19 @@ export interface ApiDefinition {
   }
   admin: {
     index: typeof routes['admin.index']
+    users: typeof routes['admin.users'] & {
+      list: typeof routes['admin.users.list']
+      update: typeof routes['admin.users.update']
+      impersonate: typeof routes['admin.users.impersonate']
+    }
+    audit: typeof routes['admin.audit'] & {
+      list: typeof routes['admin.audit.list']
+    }
+    settings: typeof routes['admin.settings'] & {
+      update: typeof routes['admin.settings.update']
+    }
+    system: typeof routes['admin.system'] & {
+      status: typeof routes['admin.system.status']
+    }
   }
 }

@@ -38,6 +38,7 @@ const props = defineProps<{
   sender: SenderSettings
   defaults: SenderSettings
   timezones: string[]
+  minIntervalSeconds: number
 }>()
 const { t } = useTrans()
 
@@ -116,6 +117,7 @@ async function save() {
               <Input v-model.number="form.intervalMax" type="number" min="1" class="w-24" />
               <span class="text-sm text-muted-foreground">{{ t('sender.run.seconds') }}</span>
             </div>
+            <FieldDescription>{{ t('settings.pacing.interval_floor', { min: minIntervalSeconds }) }}</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>{{ t('settings.pacing.rest') }}</FieldLabel>

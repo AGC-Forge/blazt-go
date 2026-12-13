@@ -432,7 +432,10 @@ export default class ValidationService {
 
   /** Deletes runs (and their results) finished more than 7 days ago. */
   static async cleanup() {
-    const cutoff = DateTime.now().minus({ days: RESULT_RETENTION_DAYS }).toSQL()
+    const { default: AppSettingsService } = await import('#services/admin/app_settings')
+    const { validationRetentionDays } = await AppSettingsService.get()
+    const days = validationRetentionDays || RESULT_RETENTION_DAYS
+    const cutoff = DateTime.now().minus({ days }).toSQL()
     const deleted = await db
       .from('validation_runs')
       .whereIn('status', ['completed', 'cancelled', 'failed'])

@@ -80,6 +80,12 @@ const routes = {
     tokens: [[0,"logout"]],
     types: placeholder as Registry['session.destroy']['types'],
   },
+  'impersonate.stop': {
+    methods: ["POST"],
+    pattern: '/impersonate/stop',
+    tokens: [[0,"impersonate"],[0,"stop"]],
+    types: placeholder as Registry['impersonate.stop']['types'],
+  },
   'email.notice': {
     methods: ["GET","HEAD"],
     pattern: '/verify-email',
@@ -469,6 +475,66 @@ const routes = {
     pattern: '/app/admin',
     tokens: [[0,"app"],[0,"admin"]],
     types: placeholder as Registry['admin.index']['types'],
+  },
+  'admin.users': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/users',
+    tokens: [[0,"app"],[0,"admin"],[0,"users"]],
+    types: placeholder as Registry['admin.users']['types'],
+  },
+  'admin.users.list': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/users/list',
+    tokens: [[0,"app"],[0,"admin"],[0,"users"],[0,"list"]],
+    types: placeholder as Registry['admin.users.list']['types'],
+  },
+  'admin.users.update': {
+    methods: ["PATCH"],
+    pattern: '/app/admin/users/:id',
+    tokens: [[0,"app"],[0,"admin"],[0,"users"],[1,"id"]],
+    types: placeholder as Registry['admin.users.update']['types'],
+  },
+  'admin.users.impersonate': {
+    methods: ["POST"],
+    pattern: '/app/admin/users/:id/impersonate',
+    tokens: [[0,"app"],[0,"admin"],[0,"users"],[1,"id"],[0,"impersonate"]],
+    types: placeholder as Registry['admin.users.impersonate']['types'],
+  },
+  'admin.audit': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/audit-logs',
+    tokens: [[0,"app"],[0,"admin"],[0,"audit-logs"]],
+    types: placeholder as Registry['admin.audit']['types'],
+  },
+  'admin.audit.list': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/audit-logs/list',
+    tokens: [[0,"app"],[0,"admin"],[0,"audit-logs"],[0,"list"]],
+    types: placeholder as Registry['admin.audit.list']['types'],
+  },
+  'admin.settings': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/settings',
+    tokens: [[0,"app"],[0,"admin"],[0,"settings"]],
+    types: placeholder as Registry['admin.settings']['types'],
+  },
+  'admin.settings.update': {
+    methods: ["PUT"],
+    pattern: '/app/admin/settings',
+    tokens: [[0,"app"],[0,"admin"],[0,"settings"]],
+    types: placeholder as Registry['admin.settings.update']['types'],
+  },
+  'admin.system': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/system',
+    tokens: [[0,"app"],[0,"admin"],[0,"system"]],
+    types: placeholder as Registry['admin.system']['types'],
+  },
+  'admin.system.status': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin/system/status',
+    tokens: [[0,"app"],[0,"admin"],[0,"system"],[0,"status"]],
+    types: placeholder as Registry['admin.system.status']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

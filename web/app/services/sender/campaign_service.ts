@@ -9,11 +9,14 @@ import centrifugo from '#services/realtime/centrifugo_service'
 import CampaignSchedule from '#services/sender/campaign_schedule'
 import MessageSender, { SendError, templateTypesFor } from '#services/sender/message_sender'
 import SenderSettingsService, { type SenderSettings } from '#services/sender/sender_settings'
+import AppSettingsService from '#services/admin/app_settings'
+import QuotaService from '#services/admin/quota_service'
 
 export class CampaignError extends Error {
   constructor(
     public code: string,
-    public field?: string
+    public field?: string,
+    public params: Record<string, string | number> = {}
   ) {
     super(code)
     this.name = 'CampaignError'
@@ -151,6 +154,22 @@ export default class CampaignService {
     if (input.intervalMin) settings.intervalMin = input.intervalMin
     if (input.intervalMax) settings.intervalMax = input.intervalMax
     if (settings.intervalMax < settings.intervalMin) settings.intervalMax = settings.intervalMin
+
+    // Admin floor for the pause between messages.
+    const { minIntervalSeconds } = await AppSettingsService.get()
+    if (settings.intervalMin < minIntervalSeconds) {
+      throw new CampaignError('interval_too_low', 'intervalMin', { min: minIntervalSeconds })
+    }
+
+    const limits = await QuotaService.limitsFor(userId)
+    if (!limits.unlimited && limits.activeCampaigns) {
+      const { activeCampaigns } = await QuotaService.usage(userId)
+      if (activeCampaigns >= limits.activeCampaigns) {
+        throw new CampaignError('quota_active_campaigns', undefined, {
+          limit: limits.activeCampaigns,
+        })
+      }
+    }
 
     const channels = await Channel.query()
       .where('user_id', userId)
@@ -329,6 +348,19 @@ export default class CampaignService {
       return null
     }
 
+    // Per-user daily quota (admin setting), across all devices and campaigns.
+    const limits = await QuotaService.limitsFor(campaign.userId)
+    if (!limits.unlimited && limits.messagesPerDay) {
+      const sentByUser = Number(
+        (await redis.get(QuotaService.dayKey(campaign.userId, settings.timezone))) ?? 0
+      )
+      if (sentByUser >= limits.messagesPerDay) {
+        await this.#note(campaign, 'user_daily_quota')
+        const tomorrow = DateTime.now().setZone(settings.timezone).plus({ days: 1 }).startOf('day')
+        return Math.max(60_000, tomorrow.toMillis() - Date.now())
+      }
+    }
+
     // --- device ---
     const channels = await campaign
       .related('channels')
@@ -461,10 +493,13 @@ export default class CampaignService {
         .where({ campaign_id: campaign.id, channel_id: channel.id })
         .update({ sent_count: db.raw('sent_count + 1'), last_used_at: now })
       const key = dayKey(channel.id, settings)
+      const userKey = QuotaService.dayKey(campaign.userId, settings.timezone)
       await redis
         .multi()
         .incr(key)
         .expire(key, 2 * 86_400)
+        .incr(userKey)
+        .expire(userKey, 2 * 86_400)
         .exec()
       await this.#bump(campaign, { sent_count: 1 }, { consecutive_failures: 0, pause_reason: null })
       await campaign.refresh()

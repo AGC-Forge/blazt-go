@@ -7,6 +7,48 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AppSettingSchema extends BaseModel {
+  static $columns = ['key', 'updatedAt', 'updatedBy', 'value'] as const
+  $columns = AppSettingSchema.$columns
+  @column({ isPrimary: true })
+  declare key: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime
+  @column()
+  declare updatedBy: string | null
+  @column()
+  declare value: any
+}
+
+export class AuditLogSchema extends BaseModel {
+  static $columns = ['action', 'actorEmail', 'actorId', 'createdAt', 'id', 'impersonatorId', 'ip', 'meta', 'subjectId', 'subjectLabel', 'subjectType', 'userAgent'] as const
+  $columns = AuditLogSchema.$columns
+  @column()
+  declare action: string
+  @column()
+  declare actorEmail: string | null
+  @column()
+  declare actorId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column()
+  declare impersonatorId: string | null
+  @column()
+  declare ip: string | null
+  @column()
+  declare meta: any
+  @column()
+  declare subjectId: string | null
+  @column()
+  declare subjectLabel: string | null
+  @column()
+  declare subjectType: string | null
+  @column()
+  declare userAgent: string | null
+}
+
 export class CampaignChannelSchema extends BaseModel {
   static $columns = ['campaignId', 'channelId', 'lastUsedAt', 'sentCount'] as const
   $columns = CampaignChannelSchema.$columns
@@ -381,7 +423,7 @@ export class UserSettingSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'emailVerifiedAt', 'fullName', 'id', 'isActive', 'lastLoginAt', 'password', 'roleId', 'status', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'emailVerifiedAt', 'fullName', 'id', 'isActive', 'lastLoginAt', 'password', 'quota', 'roleId', 'status', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -399,6 +441,8 @@ export class UserSchema extends BaseModel {
   declare lastLoginAt: DateTime | null
   @column({ serializeAs: null })
   declare password: string
+  @column()
+  declare quota: any | null
   @column()
   declare roleId: string | null
   @column()

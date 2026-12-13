@@ -1,6 +1,7 @@
 import app from '@adonisjs/core/services/app'
 import { type HttpContext, ExceptionHandler } from '@adonisjs/core/http'
 import type { StatusPageRange, StatusPageRenderer } from '@adonisjs/core/types/http'
+import { QuotaError } from '#services/admin/quota_service'
 
 export default class HttpExceptionHandler extends ExceptionHandler {
   /**
@@ -30,6 +31,19 @@ export default class HttpExceptionHandler extends ExceptionHandler {
    * response to the client
    */
   async handle(error: unknown, ctx: HttpContext) {
+    // A quota set by the admin was reached: a translated 422 the page can show.
+    if (error instanceof QuotaError) {
+      const message = ctx.i18n.t(
+        `messages.quota.${error.key}`,
+        { limit: error.limit },
+        error.message
+      )
+      if (ctx.request.header('x-inertia')) {
+        ctx.session.flash('error', message)
+        return ctx.response.redirect('back')
+      }
+      return ctx.response.unprocessableEntity({ code: error.message, message })
+    }
     return super.handle(error, ctx)
   }
 

@@ -206,6 +206,7 @@ declare module 'vue' {
     HoverCard: typeof import('./components/ui/hover-card/HoverCard.vue')['default']
     HoverCardContent: typeof import('./components/ui/hover-card/HoverCardContent.vue')['default']
     HoverCardTrigger: typeof import('./components/ui/hover-card/HoverCardTrigger.vue')['default']
+    ImpersonationBanner: typeof import('./components/ImpersonationBanner.vue')['default']
     ImportDialog: typeof import('./components/contacts/ImportDialog.vue')['default']
     ImportProgress: typeof import('./components/contacts/ImportProgress.vue')['default']
     Input: typeof import('./components/ui/input/Input.vue')['default']

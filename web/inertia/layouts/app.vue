@@ -6,6 +6,7 @@ import { urlFor } from '~/client'
 import { Link } from '@adonisjs/inertia/vue'
 import FlashToasts from '~/components/flash_toasts.vue'
 import GlobalAlertDialog from '~/components/GlobalAlertDialog.vue'
+import ImpersonationBanner from '~/components/ImpersonationBanner.vue'
 import ThemeToggle from '~/components/ThemeToggle.vue'
 
 const page = usePage<Data.SharedProps>()
@@ -125,6 +126,7 @@ const rightItems = navItems.slice(3, 5)
 
     <FlashToasts />
     <GlobalAlertDialog />
+    <ImpersonationBanner />
 
     <nav
       aria-label="Bottom Navigation"

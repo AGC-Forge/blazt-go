@@ -50,6 +50,8 @@ export default class SchedulerRun extends BaseCommand {
       } catch (error) {
         this.logger.error(`scheduler tick failed: ${(error as Error).message}`)
       }
+      // Heartbeat for the admin System page.
+      redis.set('scheduler:heartbeat', String(Date.now()), 'EX', 60).catch(() => {})
       // Ask a worker to push changed messages to Typesense; at most one job waits at a time.
       if (typesense.enabled && Date.now() - lastSearchSync > SEARCH_SYNC_MS) {
         lastSearchSync = Date.now()

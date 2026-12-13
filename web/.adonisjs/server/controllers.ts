@@ -6,6 +6,10 @@
 export const controllers = {
   admin: {
     Admin: () => import('#controllers/admin/admin_controller'),
+    AppSettings: () => import('#controllers/admin/app_settings_controller'),
+    AuditLogs: () => import('#controllers/admin/audit_logs_controller'),
+    System: () => import('#controllers/admin/system_controller'),
+    Users: () => import('#controllers/admin/users_controller'),
   },
   app: {
     Contacts: () => import('#controllers/app/contacts_controller'),

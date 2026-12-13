@@ -2,6 +2,8 @@ import type { HttpContext } from '@adonisjs/core/http'
 import Channel from '#models/channel'
 import DeviceService, { DeviceError } from '#services/devices/device_service'
 import DeviceTransformer from '#transformers/device_transformer'
+import AuditService from '#services/admin/audit_service'
+import QuotaService from '#services/admin/quota_service'
 import {
   createMetaDeviceValidator,
   createWahaDeviceValidator,
@@ -35,6 +37,7 @@ export default class DevicesController {
   async store(ctx: HttpContext) {
     const { request, auth, response } = ctx
     const user = auth.getUserOrFail()
+    await QuotaService.assert(user, 'devices')
     return this.#handle(ctx, async () => {
       const channel =
         request.input('type') === 'whatsapp_meta'
@@ -46,6 +49,10 @@ export default class DevicesController {
               user.id,
               await request.validateUsing(createWahaDeviceValidator)
             )
+      await AuditService.log(ctx, 'device.created', {
+        subject: { type: 'device', id: channel.id, label: channel.name },
+        meta: { type: channel.type },
+      })
       return response.created({ device: await DeviceService.toJson(channel) })
     })
   }
@@ -86,26 +93,47 @@ export default class DevicesController {
     const channel = await this.#find(ctx)
     return this.#handle(ctx, async () => ({
       device: await DeviceService.toJson(await DeviceService.reconnect(channel)),
-    }))
+    })).then(async (result) => {
+      if (result && 'device' in result)
+        await AuditService.log(ctx, 'device.reconnect', {
+          subject: { type: 'device', id: channel.id, label: channel.name },
+        })
+      return result
+    })
   }
 
   async restart(ctx: HttpContext) {
     const channel = await this.#find(ctx)
     return this.#handle(ctx, async () => ({
       device: await DeviceService.toJson(await DeviceService.restart(channel)),
-    }))
+    })).then(async (result) => {
+      if (result && 'device' in result)
+        await AuditService.log(ctx, 'device.restart', {
+          subject: { type: 'device', id: channel.id, label: channel.name },
+        })
+      return result
+    })
   }
 
   async logout(ctx: HttpContext) {
     const channel = await this.#find(ctx)
     return this.#handle(ctx, async () => ({
       device: await DeviceService.toJson(await DeviceService.logout(channel)),
-    }))
+    })).then(async (result) => {
+      if (result && 'device' in result)
+        await AuditService.log(ctx, 'device.logout', {
+          subject: { type: 'device', id: channel.id, label: channel.name },
+        })
+      return result
+    })
   }
 
   async destroy(ctx: HttpContext) {
     const channel = await this.#find(ctx)
     await DeviceService.remove(channel)
+    await AuditService.log(ctx, 'device.removed', {
+      subject: { type: 'device', id: channel.id, label: channel.name },
+    })
     return ctx.response.noContent()
   }
 

@@ -3,12 +3,17 @@ import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import { DbAccessTokensProvider, type AccessToken } from '@adonisjs/auth/access_tokens'
-import { belongsTo, hasMany } from '@adonisjs/lucid/orm'
+import { belongsTo, column, hasMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import Role, { type RoleName } from '#models/role'
 import OauthProvider from '#models/oauth_provider'
+import type { Quota } from '#services/admin/app_settings'
 
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
+  /** Per-user quota override; a missing field uses the global default. */
+  @column({ prepare: (value: Partial<Quota> | null) => (value ? JSON.stringify(value) : null) })
+  declare quota: Partial<Quota> | null
+
   @belongsTo(() => Role)
   declare role: BelongsTo<typeof Role>
 
@@ -26,6 +31,10 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
 
   get isAdmin() {
     return this.role?.name === 'admin'
+  }
+
+  get isSuspended() {
+    return this.status === 'suspended'
   }
 
   get isUser() {

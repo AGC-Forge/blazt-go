@@ -9,6 +9,8 @@ import ContactGroup from '#models/contact_group'
 import ContactImport from '#models/contact_import'
 import ContactService, { ContactError } from '#services/contacts/contact_service'
 import ContactImportService from '#services/contacts/contact_import_service'
+import AuditService from '#services/admin/audit_service'
+import QuotaService, { QuotaError } from '#services/admin/quota_service'
 import {
   bulkContactValidator,
   contactListValidator,
@@ -119,6 +121,7 @@ export default class ContactsController {
   async store({ request, auth, response, i18n }: HttpContext) {
     const user = auth.getUserOrFail()
     const input = await request.validateUsing(contactValidator)
+    await QuotaService.assert(user, 'contacts')
     try {
       const { contact, existing } = await ContactService.addOne(user.id, input)
       const groupIds = await this.#groupIdsOf(contact.id)
@@ -149,7 +152,8 @@ export default class ContactsController {
   }
 
   /** Delete / group / opt-out many contacts at once (ids from the current page selection). */
-  async bulk({ request, auth }: HttpContext) {
+  async bulk(ctx: HttpContext) {
+    const { request, auth } = ctx
     const user = auth.getUserOrFail()
     const { action, ids, groupId } = await request.validateUsing(bulkContactValidator)
     const rows = await Contact.query().where('user_id', user.id).whereIn('id', ids).select('id')
@@ -159,6 +163,7 @@ export default class ContactsController {
     switch (action) {
       case 'delete':
         await Contact.query().whereIn('id', owned).delete()
+        await AuditService.log(ctx, 'contacts.bulk_deleted', { meta: { count: owned.length } })
         break
       case 'add_to_group':
         await ContactService.addToGroups(groupIds, owned)
@@ -206,17 +211,26 @@ export default class ContactsController {
   }
 
   /** Deletes the group only; its contacts stay. */
-  async destroyGroup({ auth, params, response }: HttpContext) {
+  async destroyGroup(ctx: HttpContext) {
+    const { auth, params, response } = ctx
     const group = await this.#findGroup(auth.getUserOrFail().id, params.id)
     await group.delete()
+    await AuditService.log(ctx, 'contact_group.deleted', {
+      subject: { type: 'contact_group', id: group.id, label: group.name },
+    })
     return response.noContent()
   }
 
   // --- imports --------------------------------------------------------------
 
-  async storeImport({ request, auth, response, i18n }: HttpContext) {
+  async storeImport(ctx: HttpContext) {
+    const { request, auth, response, i18n } = ctx
     const user = auth.getUserOrFail()
     const input = await request.validateUsing(importValidator)
+    if (!user.isAdmin && (await QuotaService.remaining(user.id, 'contacts')) <= 0) {
+      const limits = await QuotaService.limits(user)
+      throw new QuotaError('contacts', limits.contacts)
+    }
 
     let content: Buffer
     let fileName: string | null = null
@@ -241,6 +255,10 @@ export default class ContactsController {
       fileName,
       groupId: input.groupId,
       defaultCountry: input.defaultCountry,
+    })
+    await AuditService.log(ctx, 'contacts.imported', {
+      subject: { type: 'contact_import', id: record.id, label: fileName ?? source },
+      meta: { source, groupId: input.groupId ?? null },
     })
     return response.accepted({ import: ContactImportService.toJson(record) })
   }
