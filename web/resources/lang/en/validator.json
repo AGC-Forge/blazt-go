@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "fields": {
+      "fullName": "full name",
+      "email": "email",
+      "password": "password",
+      "passwordConfirmation": "password confirmation",
+      "token": "token",
+      "role": "role"
+    },
+    "messages": {
+      "required": "The {field} field is required",
+      "string": "The {field} field must be text",
+      "number": "The {field} field must be a number",
+      "email": "The {field} field must be a valid email address",
+      "minLength": "The {field} field must have at least {min} characters",
+      "maxLength": "The {field} field must not be greater than {max} characters",
+      "confirmed": "The password confirmation does not match the {originalField}",
+      "enum": "The selected {field} is invalid",
+      "database.unique": "The {field} has already been taken"
+    }
+  }
+}

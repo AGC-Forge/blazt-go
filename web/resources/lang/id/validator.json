@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "fields": {
+      "fullName": "nama lengkap",
+      "email": "email",
+      "password": "kata sandi",
+      "passwordConfirmation": "konfirmasi kata sandi",
+      "token": "token",
+      "role": "peran"
+    },
+    "messages": {
+      "required": "Kolom {field} wajib diisi",
+      "string": "Kolom {field} harus berupa teks",
+      "number": "Kolom {field} harus berupa angka",
+      "email": "Kolom {field} harus berisi alamat email yang valid",
+      "minLength": "Kolom {field} minimal {min} karakter",
+      "maxLength": "Kolom {field} maksimal {max} karakter",
+      "confirmed": "Konfirmasi kata sandi tidak sama dengan {originalField}",
+      "enum": "Pilihan {field} tidak valid",
+      "database.unique": "Kolom {field} sudah terdaftar, gunakan yang lain"
+    }
+  }
+}

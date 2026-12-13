@@ -1,0 +1,43 @@
+/* eslint-disable prettier/prettier */
+import type { routes } from './index.ts'
+
+export interface ApiDefinition {
+  drive: {
+    fs: {
+      serve: typeof routes['drive.fs.serve']
+    }
+  }
+  home: typeof routes['home']
+  newAccount: {
+    create: typeof routes['new_account.create']
+    store: typeof routes['new_account.store']
+  }
+  session: {
+    create: typeof routes['session.create']
+    store: typeof routes['session.store']
+    destroy: typeof routes['session.destroy']
+  }
+  password: {
+    forgot: typeof routes['password.forgot']
+    email: typeof routes['password.email']
+    reset: typeof routes['password.reset']
+    update: typeof routes['password.update']
+  }
+  oauth: {
+    redirect: typeof routes['oauth.redirect']
+    callback: typeof routes['oauth.callback']
+  }
+  email: {
+    notice: typeof routes['email.notice']
+    resend: typeof routes['email.resend']
+    verify: typeof routes['email.verify']
+  }
+  app: {
+    index: typeof routes['app.index']
+    devices: typeof routes['app.devices']
+    settings: typeof routes['app.settings']
+    profile: typeof routes['app.profile']
+    sender: typeof routes['app.sender']
+    tools: typeof routes['app.tools']
+  }
+}

@@ -1,0 +1,9 @@
+allowBuilds:
+  '@swc/core': true
+  protobufjs: true
+permissions:
+  '@tanstack/vue-table':
+    skills: [getting-started, migrate-v8-to-v9, table-state]
+skills:
+  dirs:
+    - .claude/skills
