@@ -47,6 +47,15 @@ export type ScannedRoutes = {
     'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.index': { paramsTuple?: []; params?: {} }
+    'validator.estimate': { paramsTuple?: []; params?: {} }
+    'validator.store': { paramsTuple?: []; params?: {} }
+    'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.cancel': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.saveActive': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
@@ -71,6 +80,9 @@ export type ScannedRoutes = {
     'app.tools': { paramsTuple?: []; params?: {} }
     'contacts.index': { paramsTuple?: []; params?: {} }
     'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.index': { paramsTuple?: []; params?: {} }
+    'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -94,6 +106,9 @@ export type ScannedRoutes = {
     'app.tools': { paramsTuple?: []; params?: {} }
     'contacts.index': { paramsTuple?: []; params?: {} }
     'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.index': { paramsTuple?: []; params?: {} }
+    'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -116,6 +131,11 @@ export type ScannedRoutes = {
     'contacts.bulk': { paramsTuple?: []; params?: {} }
     'contacts.imports.store': { paramsTuple?: []; params?: {} }
     'contacts.groups.store': { paramsTuple?: []; params?: {} }
+    'validator.estimate': { paramsTuple?: []; params?: {} }
+    'validator.store': { paramsTuple?: []; params?: {} }
+    'validator.cancel': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.saveActive': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
@@ -127,6 +147,7 @@ export type ScannedRoutes = {
     'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'validator.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

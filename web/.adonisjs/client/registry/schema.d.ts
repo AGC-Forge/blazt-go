@@ -567,6 +567,123 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/contacts_controller').default['destroy']>>>
     }
   }
+  'validator.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/validator'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['index']>>>
+    }
+  }
+  'validator.estimate': {
+    methods: ["POST"]
+    pattern: '/app/tools/validator/estimate'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/validator').estimateValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/validator').estimateValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['estimate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['estimate']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['estimate']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/validator/runs'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/validator').startValidationValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/validator').startValidationValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.results': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/validator/runs/:id/results'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/validator').resultsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['results']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['results']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['results']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.export': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/validator/runs/:id/export'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/validator').exportValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['export']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['export']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['export']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.cancel': {
+    methods: ["POST"]
+    pattern: '/app/tools/validator/runs/:id/cancel'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['cancel']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['cancel']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['cancel']>>>
+    }
+  }
+  'validator.resume': {
+    methods: ["POST"]
+    pattern: '/app/tools/validator/runs/:id/resume'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/validator').resumeValidationValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/validator').resumeValidationValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['resume']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['resume']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['resume']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.saveActive': {
+    methods: ["POST"]
+    pattern: '/app/tools/validator/runs/:id/save-active'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/validator').saveActiveValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/validator').saveActiveValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['saveActive']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['saveActive']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['saveActive']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'validator.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/tools/validator/runs/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['destroy']>>>
+    }
+  }
   'realtime.token': {
     methods: ["GET","HEAD"]
     pattern: '/app/realtime/token'

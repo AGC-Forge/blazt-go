@@ -111,6 +111,24 @@ router
       })
       .prefix('app/tools/contacts')
 
+    router
+      .group(() => {
+        router.get('/', [controllers.app.Validator, 'index']).as('validator.index')
+        router.post('estimate', [controllers.app.Validator, 'estimate']).as('validator.estimate')
+        router.post('runs', [controllers.app.Validator, 'store']).as('validator.store')
+        router
+          .get('runs/:id/results', [controllers.app.Validator, 'results'])
+          .as('validator.results')
+        router.get('runs/:id/export', [controllers.app.Validator, 'export']).as('validator.export')
+        router.post('runs/:id/cancel', [controllers.app.Validator, 'cancel']).as('validator.cancel')
+        router.post('runs/:id/resume', [controllers.app.Validator, 'resume']).as('validator.resume')
+        router
+          .post('runs/:id/save-active', [controllers.app.Validator, 'saveActive'])
+          .as('validator.saveActive')
+        router.delete('runs/:id', [controllers.app.Validator, 'destroy']).as('validator.destroy')
+      })
+      .prefix('app/tools/validator')
+
     router.get('app/realtime/token', [controllers.app.Realtime, 'token']).as('realtime.token')
     router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])

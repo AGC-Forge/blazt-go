@@ -332,6 +332,8 @@ declare module 'vue' {
     ResizableHandle: typeof import('./components/ui/resizable/ResizableHandle.vue')['default']
     ResizablePanel: typeof import('./components/ui/resizable/ResizablePanel.vue')['default']
     ResizablePanelGroup: typeof import('./components/ui/resizable/ResizablePanelGroup.vue')['default']
+    ResultsDialog: typeof import('./components/validator/ResultsDialog.vue')['default']
+    RunCard: typeof import('./components/validator/RunCard.vue')['default']
     ScrollArea: typeof import('./components/ui/scroll-area/ScrollArea.vue')['default']
     ScrollBar: typeof import('./components/ui/scroll-area/ScrollBar.vue')['default']
     Section: typeof import('./components/section.vue')['default']

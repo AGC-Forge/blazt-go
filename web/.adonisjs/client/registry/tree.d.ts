@@ -68,6 +68,17 @@ export interface ApiDefinition {
     update: typeof routes['contacts.update']
     destroy: typeof routes['contacts.destroy']
   }
+  validator: {
+    index: typeof routes['validator.index']
+    estimate: typeof routes['validator.estimate']
+    store: typeof routes['validator.store']
+    results: typeof routes['validator.results']
+    export: typeof routes['validator.export']
+    cancel: typeof routes['validator.cancel']
+    resume: typeof routes['validator.resume']
+    saveActive: typeof routes['validator.saveActive']
+    destroy: typeof routes['validator.destroy']
+  }
   realtime: {
     token: typeof routes['realtime.token']
     subscribe: typeof routes['realtime.subscribe']

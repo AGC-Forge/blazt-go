@@ -3,6 +3,7 @@ import type { CommandOptions } from '@adonisjs/core/types/ace'
 
 const TICK_MS = 1000
 const DEVICE_HEARTBEAT_MS = 60_000
+const CLEANUP_MS = 60 * 60_000
 
 /**
  * Turns due entries of the Redis campaign schedule into `campaign.tick` jobs.
@@ -18,11 +19,13 @@ export default class SchedulerRun extends BaseCommand {
     const { default: CampaignSchedule } = await import('#services/sender/campaign_schedule')
     const { QUEUES } = await import('#services/queue/queues')
     const { default: DeviceService } = await import('#services/devices/device_service')
+    const { default: ValidationService } = await import('#services/validator/validation_service')
 
     await rabbitmq.ready()
     let stopped = false
     let timer: NodeJS.Timeout | undefined
     let lastHeartbeat = 0
+    let lastCleanup = 0
 
     const loop = async () => {
       if (stopped) return
@@ -44,6 +47,11 @@ export default class SchedulerRun extends BaseCommand {
       if (Date.now() - lastHeartbeat > DEVICE_HEARTBEAT_MS) {
         lastHeartbeat = Date.now()
         DeviceService.syncAllWaha().catch(() => {})
+      }
+      // Hourly: drop validation results older than 7 days.
+      if (Date.now() - lastCleanup > CLEANUP_MS) {
+        lastCleanup = Date.now()
+        ValidationService.cleanup().catch(() => {})
       }
       timer = setTimeout(loop, TICK_MS)
     }

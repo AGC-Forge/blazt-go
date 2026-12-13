@@ -212,3 +212,63 @@ export class UserSchema extends BaseModel {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }
+
+export class ValidationResultSchema extends BaseModel {
+  static $columns = ['checkedAt', 'contactId', 'error', 'id', 'phoneE164', 'runId', 'status'] as const
+  $columns = ValidationResultSchema.$columns
+  @column.dateTime()
+  declare checkedAt: DateTime | null
+  @column()
+  declare contactId: string | null
+  @column()
+  declare error: string | null
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column()
+  declare runId: string
+  @column()
+  declare status: string
+}
+
+export class ValidationRunSchema extends BaseModel {
+  static $columns = ['activeCount', 'channelId', 'createdAt', 'delayMs', 'error', 'errorCount', 'finishedAt', 'id', 'inactiveCount', 'invalidCount', 'mode', 'processed', 'scope', 'startedAt', 'status', 'total', 'updatedAt', 'userId'] as const
+  $columns = ValidationRunSchema.$columns
+  @column()
+  declare activeCount: number
+  @column()
+  declare channelId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare delayMs: number
+  @column()
+  declare error: string | null
+  @column()
+  declare errorCount: number
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare inactiveCount: number
+  @column()
+  declare invalidCount: number
+  @column()
+  declare mode: string
+  @column()
+  declare processed: number
+  @column()
+  declare scope: any
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare total: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}

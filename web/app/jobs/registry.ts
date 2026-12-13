@@ -2,6 +2,7 @@ import type { JobHandler } from '#services/queue/rabbitmq'
 import type { QueueName } from '#services/queue/queues'
 import webhookInbound from '#jobs/webhook_inbound'
 import contactImport from '#jobs/contact_import'
+import contactValidate from '#jobs/contact_validate'
 
 /**
  * Queue -> handler. Filled in as each phase lands (campaign.tick in Phase 5,
@@ -10,6 +11,7 @@ import contactImport from '#jobs/contact_import'
 export const jobHandlers: Partial<Record<QueueName, JobHandler>> = {
   'webhook.inbound': webhookInbound,
   'contact.import': contactImport,
+  'contact.validate': contactValidate,
 }
 
 /** Messages a worker may hold unacked per queue (sends run one at a time per worker). */

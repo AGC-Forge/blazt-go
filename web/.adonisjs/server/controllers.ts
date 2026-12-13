@@ -16,6 +16,7 @@ export const controllers = {
     Senders: () => import('#controllers/app/senders_controller'),
     Settings: () => import('#controllers/app/settings_controller'),
     Tools: () => import('#controllers/app/tools_controller'),
+    Validator: () => import('#controllers/app/validator_controller'),
   },
   Auth: () => import('#controllers/auth_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),

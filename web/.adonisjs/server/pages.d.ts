@@ -17,6 +17,7 @@ declare module '@adonisjs/inertia/types' {
     'app/settings/index': ExtractProps<(typeof import('../../inertia/pages/app/settings/index.vue'))['default']>
     'app/tools/contacts/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/contacts/index.vue'))['default']>
     'app/tools/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/index.vue'))['default']>
+    'app/tools/validator/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/validator/index.vue'))['default']>
     'auth/forgot-password': ExtractProps<(typeof import('../../inertia/pages/auth/forgot-password.vue'))['default']>
     'auth/login': ExtractProps<(typeof import('../../inertia/pages/auth/login.vue'))['default']>
     'auth/reset-password': ExtractProps<(typeof import('../../inertia/pages/auth/reset-password.vue'))['default']>
