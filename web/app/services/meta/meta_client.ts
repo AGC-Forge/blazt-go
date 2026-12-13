@@ -64,6 +64,31 @@ class MetaClient {
     )
   }
 
+  /** Sends an approved template message; returns Meta's message id. */
+  async sendTemplate(
+    token: string,
+    phoneNumberId: string,
+    to: string,
+    template: { name: string; language: string; components: unknown[] }
+  ) {
+    const res = await this.#request<{ messages?: { id: string }[] }>(
+      token,
+      'POST',
+      `/${encodeURIComponent(phoneNumberId)}/messages`,
+      {
+        messaging_product: 'whatsapp',
+        to,
+        type: 'template',
+        template: {
+          name: template.name,
+          language: { code: template.language },
+          components: template.components,
+        },
+      }
+    )
+    return res.messages?.[0]?.id ?? null
+  }
+
   /** Every message template of a WhatsApp Business Account (follows paging). */
   async listTemplates(token: string, wabaId: string) {
     const templates: MetaTemplate[] = []

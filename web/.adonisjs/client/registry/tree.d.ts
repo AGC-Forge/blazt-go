@@ -52,6 +52,18 @@ export interface ApiDefinition {
     restart: typeof routes['devices.restart']
     logout: typeof routes['devices.logout']
   }
+  settings: {
+    sender: typeof routes['settings.sender']
+  }
+  sender: {
+    audience: typeof routes['sender.audience']
+    store: typeof routes['sender.store']
+    recipients: typeof routes['sender.recipients']
+    pause: typeof routes['sender.pause']
+    resume: typeof routes['sender.resume']
+    stop: typeof routes['sender.stop']
+    destroy: typeof routes['sender.destroy']
+  }
   contacts: {
     index: typeof routes['contacts.index']
     store: typeof routes['contacts.store']

@@ -52,6 +52,8 @@ export default await Env.create(new URL('../', import.meta.url), {
   REDIS_HOST: Env.schema.string({ format: 'host' }),
   REDIS_PORT: Env.schema.number(),
   REDIS_PASSWORD: Env.schema.string.optional(),
+  // Logical database; a test run uses another one so it never shares the campaign schedule.
+  REDIS_DB: Env.schema.number.optional(),
 
   // RabbitMQ (job queue)
   RABBITMQ_HOST: Env.schema.string({ format: 'host' }),

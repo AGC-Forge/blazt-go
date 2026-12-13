@@ -398,6 +398,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/settings_controller').default['index']>>>
     }
   }
+  'settings.sender': {
+    methods: ["PUT"]
+    pattern: '/app/settings/sender'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#services/sender/sender_settings').senderSettingsValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#services/sender/sender_settings').senderSettingsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/settings_controller').default['updateSender']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/settings_controller').default['updateSender']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/settings_controller').default['updateSender']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'app.profile': {
     methods: ["GET","HEAD"]
     pattern: '/app/profile'
@@ -422,6 +435,97 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['index']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['index']>>>
+    }
+  }
+  'sender.audience': {
+    methods: ["POST"]
+    pattern: '/app/sender/audience'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/campaign').audienceValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/campaign').audienceValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['audience']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['audience']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['audience']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'sender.store': {
+    methods: ["POST"]
+    pattern: '/app/sender/campaigns'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/campaign').runCampaignValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/campaign').runCampaignValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'sender.recipients': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/sender/campaigns/:id/recipients'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/campaign').recipientsValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['recipients']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['recipients']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['recipients']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'sender.pause': {
+    methods: ["POST"]
+    pattern: '/app/sender/campaigns/:id/pause'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['pause']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['pause']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['pause']>>>
+    }
+  }
+  'sender.resume': {
+    methods: ["POST"]
+    pattern: '/app/sender/campaigns/:id/resume'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['resume']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['resume']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['resume']>>>
+    }
+  }
+  'sender.stop': {
+    methods: ["POST"]
+    pattern: '/app/sender/campaigns/:id/stop'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['stop']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['stop']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['stop']>>>
+    }
+  }
+  'sender.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/sender/campaigns/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/senders_controller').default['destroy']>>>
     }
   }
   'app.tools': {

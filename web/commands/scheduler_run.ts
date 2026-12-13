@@ -21,6 +21,7 @@ export default class SchedulerRun extends BaseCommand {
     const { default: DeviceService } = await import('#services/devices/device_service')
     const { default: ValidationService } = await import('#services/validator/validation_service')
     const { default: MediaService } = await import('#services/templates/media_service')
+    const { default: CampaignService } = await import('#services/sender/campaign_service')
 
     await rabbitmq.ready()
     let stopped = false
@@ -48,6 +49,9 @@ export default class SchedulerRun extends BaseCommand {
       if (Date.now() - lastHeartbeat > DEVICE_HEARTBEAT_MS) {
         lastHeartbeat = Date.now()
         DeviceService.syncAllWaha().catch(() => {})
+        CampaignService.maintain().catch((error) =>
+          this.logger.error(`campaign maintenance failed: ${(error as Error).message}`)
+        )
       }
       // Hourly: drop old validation results, sweep unused/undeleted media.
       if (Date.now() - lastCleanup > CLEANUP_MS) {

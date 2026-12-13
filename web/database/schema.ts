@@ -7,6 +7,112 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class CampaignChannelSchema extends BaseModel {
+  static $columns = ['campaignId', 'channelId', 'lastUsedAt', 'sentCount'] as const
+  $columns = CampaignChannelSchema.$columns
+  @column({ isPrimary: true })
+  declare campaignId: string
+  @column()
+  declare channelId: string
+  @column.dateTime()
+  declare lastUsedAt: DateTime | null
+  @column()
+  declare sentCount: number
+}
+
+export class CampaignContactGroupSchema extends BaseModel {
+  static $columns = ['campaignId', 'groupId'] as const
+  $columns = CampaignContactGroupSchema.$columns
+  @column({ isPrimary: true })
+  declare campaignId: string
+  @column()
+  declare groupId: string
+}
+
+export class CampaignRecipientSchema extends BaseModel {
+  static $columns = ['attempt', 'campaignId', 'channelId', 'contactId', 'createdAt', 'deliveredAt', 'error', 'id', 'message', 'name', 'nextAttemptAt', 'phoneE164', 'providerMessageId', 'readAt', 'sentAt', 'status', 'templateId', 'userId'] as const
+  $columns = CampaignRecipientSchema.$columns
+  @column()
+  declare attempt: number
+  @column()
+  declare campaignId: string
+  @column()
+  declare channelId: string | null
+  @column()
+  declare contactId: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime()
+  declare deliveredAt: DateTime | null
+  @column()
+  declare error: string | null
+  @column({ isPrimary: true })
+  declare id: bigint | number
+  @column()
+  declare message: string | null
+  @column()
+  declare name: string | null
+  @column.dateTime()
+  declare nextAttemptAt: DateTime | null
+  @column({ columnName: 'phone_e164' })
+  declare phoneE164: string
+  @column()
+  declare providerMessageId: string | null
+  @column.dateTime()
+  declare readAt: DateTime | null
+  @column.dateTime()
+  declare sentAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare templateId: string | null
+  @column()
+  declare userId: string
+}
+
+export class CampaignSchema extends BaseModel {
+  static $columns = ['consecutiveFailures', 'createdAt', 'deliveredCount', 'failedCount', 'finishedAt', 'id', 'name', 'nextSendAt', 'pauseReason', 'readCount', 'sentCount', 'settings', 'skippedCount', 'startedAt', 'status', 'templateGroupId', 'total', 'updatedAt', 'userId'] as const
+  $columns = CampaignSchema.$columns
+  @column()
+  declare consecutiveFailures: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare deliveredCount: number
+  @column()
+  declare failedCount: number
+  @column.dateTime()
+  declare finishedAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime()
+  declare nextSendAt: DateTime | null
+  @column()
+  declare pauseReason: string | null
+  @column()
+  declare readCount: number
+  @column()
+  declare sentCount: number
+  @column()
+  declare settings: any
+  @column()
+  declare skippedCount: number
+  @column.dateTime()
+  declare startedAt: DateTime | null
+  @column()
+  declare status: string
+  @column()
+  declare templateGroupId: string | null
+  @column()
+  declare total: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
 export class ChannelSchema extends BaseModel {
   static $columns = ['connectMethod', 'connectedAt', 'createdAt', 'credentials', 'deletedAt', 'displayName', 'externalId', 'id', 'lastError', 'lastSeenAt', 'name', 'phoneNumber', 'settings', 'status', 'type', 'updatedAt', 'userId', 'wahaSessionName', 'webhookSecret'] as const
   $columns = ChannelSchema.$columns
@@ -256,6 +362,19 @@ export class TemplateGroupSchema extends BaseModel {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
   @column()
+  declare userId: string
+}
+
+export class UserSettingSchema extends BaseModel {
+  static $columns = ['createdAt', 'sender', 'updatedAt', 'userId'] as const
+  $columns = UserSettingSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare sender: any
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column({ isPrimary: true })
   declare userId: string
 }
 

@@ -188,6 +188,12 @@ const routes = {
     tokens: [[0,"app"],[0,"settings"]],
     types: placeholder as Registry['app.settings']['types'],
   },
+  'settings.sender': {
+    methods: ["PUT"],
+    pattern: '/app/settings/sender',
+    tokens: [[0,"app"],[0,"settings"],[0,"sender"]],
+    types: placeholder as Registry['settings.sender']['types'],
+  },
   'app.profile': {
     methods: ["GET","HEAD"],
     pattern: '/app/profile',
@@ -199,6 +205,48 @@ const routes = {
     pattern: '/app/sender',
     tokens: [[0,"app"],[0,"sender"]],
     types: placeholder as Registry['app.sender']['types'],
+  },
+  'sender.audience': {
+    methods: ["POST"],
+    pattern: '/app/sender/audience',
+    tokens: [[0,"app"],[0,"sender"],[0,"audience"]],
+    types: placeholder as Registry['sender.audience']['types'],
+  },
+  'sender.store': {
+    methods: ["POST"],
+    pattern: '/app/sender/campaigns',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"]],
+    types: placeholder as Registry['sender.store']['types'],
+  },
+  'sender.recipients': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/sender/campaigns/:id/recipients',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"],[1,"id"],[0,"recipients"]],
+    types: placeholder as Registry['sender.recipients']['types'],
+  },
+  'sender.pause': {
+    methods: ["POST"],
+    pattern: '/app/sender/campaigns/:id/pause',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"],[1,"id"],[0,"pause"]],
+    types: placeholder as Registry['sender.pause']['types'],
+  },
+  'sender.resume': {
+    methods: ["POST"],
+    pattern: '/app/sender/campaigns/:id/resume',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"],[1,"id"],[0,"resume"]],
+    types: placeholder as Registry['sender.resume']['types'],
+  },
+  'sender.stop': {
+    methods: ["POST"],
+    pattern: '/app/sender/campaigns/:id/stop',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"],[1,"id"],[0,"stop"]],
+    types: placeholder as Registry['sender.stop']['types'],
+  },
+  'sender.destroy': {
+    methods: ["DELETE"],
+    pattern: '/app/sender/campaigns/:id',
+    tokens: [[0,"app"],[0,"sender"],[0,"campaigns"],[1,"id"]],
+    types: placeholder as Registry['sender.destroy']['types'],
   },
   'app.tools': {
     methods: ["GET","HEAD"],

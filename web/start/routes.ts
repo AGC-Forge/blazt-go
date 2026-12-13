@@ -84,8 +84,23 @@ router
       .as('devices.restart')
     router.post('app/devices/:id/logout', [controllers.app.Devices, 'logout']).as('devices.logout')
     router.get('app/settings', [controllers.app.Settings, 'index']).as('app.settings')
+    router
+      .put('app/settings/sender', [controllers.app.Settings, 'updateSender'])
+      .as('settings.sender')
     router.get('app/profile', [controllers.app.Profile, 'index']).as('app.profile')
     router.get('app/sender', [controllers.app.Senders, 'index']).as('app.sender')
+    router
+      .group(() => {
+        const S = controllers.app.Senders
+        router.post('audience', [S, 'audience']).as('sender.audience')
+        router.post('campaigns', [S, 'store']).as('sender.store')
+        router.get('campaigns/:id/recipients', [S, 'recipients']).as('sender.recipients')
+        router.post('campaigns/:id/pause', [S, 'pause']).as('sender.pause')
+        router.post('campaigns/:id/resume', [S, 'resume']).as('sender.resume')
+        router.post('campaigns/:id/stop', [S, 'stop']).as('sender.stop')
+        router.delete('campaigns/:id', [S, 'destroy']).as('sender.destroy')
+      })
+      .prefix('app/sender')
     router.get('app/tools', [controllers.app.Tools, 'index']).as('app.tools')
 
     router

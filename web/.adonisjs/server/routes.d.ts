@@ -34,8 +34,16 @@ export type ScannedRoutes = {
     'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.settings': { paramsTuple?: []; params?: {} }
+    'settings.sender': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
+    'sender.audience': { paramsTuple?: []; params?: {} }
+    'sender.store': { paramsTuple?: []; params?: {} }
+    'sender.recipients': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.pause': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.stop': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.tools': { paramsTuple?: []; params?: {} }
     'contacts.index': { paramsTuple?: []; params?: {} }
     'contacts.store': { paramsTuple?: []; params?: {} }
@@ -88,6 +96,7 @@ export type ScannedRoutes = {
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
+    'sender.recipients': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.tools': { paramsTuple?: []; params?: {} }
     'contacts.index': { paramsTuple?: []; params?: {} }
     'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -115,6 +124,7 @@ export type ScannedRoutes = {
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
+    'sender.recipients': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.tools': { paramsTuple?: []; params?: {} }
     'contacts.index': { paramsTuple?: []; params?: {} }
     'contacts.imports.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -140,6 +150,11 @@ export type ScannedRoutes = {
     'devices.reconnect': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.audience': { paramsTuple?: []; params?: {} }
+    'sender.store': { paramsTuple?: []; params?: {} }
+    'sender.pause': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.stop': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.store': { paramsTuple?: []; params?: {} }
     'contacts.bulk': { paramsTuple?: []; params?: {} }
     'contacts.imports.store': { paramsTuple?: []; params?: {} }
@@ -166,11 +181,15 @@ export type ScannedRoutes = {
   }
   DELETE: {
     'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'sender.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  PUT: {
+    'settings.sender': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

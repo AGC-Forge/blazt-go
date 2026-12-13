@@ -242,6 +242,26 @@ class WahaClient {
     })
   }
 
+  async sendPoll(
+    session: string,
+    chatId: string,
+    poll: { name: string; options: string[]; multipleAnswers: boolean }
+  ) {
+    return this.#request('POST', '/api/sendPoll', { session, chatId, poll })
+  }
+
+  async startTyping(session: string, chatId: string) {
+    return this.#request('POST', '/api/startTyping', { session, chatId })
+  }
+
+  async stopTyping(session: string, chatId: string) {
+    return this.#request('POST', '/api/stopTyping', { session, chatId })
+  }
+
+  async sendSeen(session: string, chatId: string) {
+    return this.#request('POST', '/api/sendSeen', { session, chatId })
+  }
+
   /** Best-effort auto-reject of an incoming call (GOWS engine). */
   async rejectCall(session: string, callId: string) {
     try {

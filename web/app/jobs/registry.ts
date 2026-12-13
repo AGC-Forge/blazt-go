@@ -4,6 +4,7 @@ import webhookInbound from '#jobs/webhook_inbound'
 import contactImport from '#jobs/contact_import'
 import contactValidate from '#jobs/contact_validate'
 import mediaCleanup from '#jobs/media_cleanup'
+import campaignTick from '#jobs/campaign_tick'
 
 /**
  * Queue -> handler. Filled in as each phase lands (campaign.tick in Phase 5,
@@ -14,6 +15,7 @@ export const jobHandlers: Partial<Record<QueueName, JobHandler>> = {
   'contact.import': contactImport,
   'contact.validate': contactValidate,
   'media.cleanup': mediaCleanup,
+  'campaign.tick': campaignTick,
 }
 
 /** Messages a worker may hold unacked per queue (sends run one at a time per worker). */
