@@ -156,6 +156,8 @@ export default class ValidationService {
       await record.save()
       return record
     })
+    // Load the columns the database filled in (processed, counters, created_at).
+    await run.refresh()
     await this.#enqueue(run)
     await this.publish(run)
     return run

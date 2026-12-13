@@ -33,7 +33,7 @@ const statusClass = computed(
           <p class="truncate text-sm font-medium">
             {{ t(`validator.mode.${run.mode}`) }}
             <span class="text-muted-foreground"
-              >· {{ run.total.toLocaleString() }} {{ t('validator.numbers') }}</span
+              >· {{ (run.total ?? 0).toLocaleString() }} {{ t('validator.numbers') }}</span
             >
           </p>
           <p class="truncate text-xs text-muted-foreground">
@@ -49,17 +49,17 @@ const statusClass = computed(
       <div class="flex flex-col gap-1">
         <Progress :model-value="percent" />
         <div class="flex justify-between text-xs text-muted-foreground tabular-nums">
-          <span>{{ run.processed.toLocaleString() }} / {{ run.total.toLocaleString() }}</span>
+          <span>{{ (run.processed ?? 0).toLocaleString() }} / {{ (run.total ?? 0).toLocaleString() }}</span>
           <span>{{ percent }}%</span>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs tabular-nums">
         <span class="text-emerald-600 dark:text-emerald-400"
-          >{{ t('validator.result.active') }}: {{ run.activeCount.toLocaleString() }}</span
+          >{{ t('validator.result.active') }}: {{ (run.activeCount ?? 0).toLocaleString() }}</span
         >
         <span class="text-red-600 dark:text-red-400"
-          >{{ t('validator.result.inactive') }}: {{ run.inactiveCount.toLocaleString() }}</span
+          >{{ t('validator.result.inactive') }}: {{ (run.inactiveCount ?? 0).toLocaleString() }}</span
         >
         <span v-if="run.errorCount" class="text-amber-600 dark:text-amber-400"
           >{{ t('validator.result.error') }}: {{ run.errorCount }}</span
