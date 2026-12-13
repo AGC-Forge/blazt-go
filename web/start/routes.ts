@@ -11,9 +11,16 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import db from '@adonisjs/lucid/services/db'
+import AppSettingsService from '#services/admin/app_settings'
 import { apiThrottle, authThrottle, heavyThrottle, webhookThrottle } from '#start/limiter'
 
-router.on('/').renderInertia('home', {}).as('home')
+// Landing page (SSR). The sign-up button follows the admin's registration switch.
+router
+  .get('/', async ({ inertia }) => {
+    const { registrationOpen } = await AppSettingsService.get()
+    return inertia.render('home', { registrationOpen })
+  })
+  .as('home')
 
 // Liveness for docker/nginx: the process answers and Postgres is reachable.
 router
