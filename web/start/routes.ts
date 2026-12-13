@@ -51,12 +51,38 @@ router
   })
   .use(middleware.auth())
 
+// Provider webhooks: no session, verified by signature, CSRF-exempt (config/shield.ts).
+router
+  .group(() => {
+    router
+      .post('waha/:channelId', [controllers.webhooks.WahaWebhooks, 'handle'])
+      .as('webhooks.waha')
+    router.get('meta', [controllers.webhooks.MetaWebhooks, 'verify']).as('webhooks.meta.verify')
+    router.post('meta', [controllers.webhooks.MetaWebhooks, 'handle']).as('webhooks.meta')
+  })
+  .prefix('webhooks')
+
 router.get('verify-email/:token', [controllers.Auth, 'verifyEmail']).as('email.verify')
 
 router
   .group(() => {
     router.get('app', [controllers.app.Dashboard, 'index']).as('app.index')
     router.get('app/devices', [controllers.app.Devices, 'index']).as('app.devices')
+    router.post('app/devices', [controllers.app.Devices, 'store']).as('devices.store')
+    router.patch('app/devices/:id', [controllers.app.Devices, 'update']).as('devices.update')
+    router.delete('app/devices/:id', [controllers.app.Devices, 'destroy']).as('devices.destroy')
+    router.get('app/devices/:id/qr', [controllers.app.Devices, 'qr']).as('devices.qr')
+    router
+      .post('app/devices/:id/pairing-code', [controllers.app.Devices, 'pairingCode'])
+      .as('devices.pairingCode')
+    router.post('app/devices/:id/sync', [controllers.app.Devices, 'sync']).as('devices.sync')
+    router
+      .post('app/devices/:id/reconnect', [controllers.app.Devices, 'reconnect'])
+      .as('devices.reconnect')
+    router
+      .post('app/devices/:id/restart', [controllers.app.Devices, 'restart'])
+      .as('devices.restart')
+    router.post('app/devices/:id/logout', [controllers.app.Devices, 'logout']).as('devices.logout')
     router.get('app/settings', [controllers.app.Settings, 'index']).as('app.settings')
     router.get('app/profile', [controllers.app.Profile, 'index']).as('app.profile')
     router.get('app/sender', [controllers.app.Senders, 'index']).as('app.sender')

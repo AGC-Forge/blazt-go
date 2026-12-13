@@ -1,11 +1,14 @@
 import type { JobHandler } from '#services/queue/rabbitmq'
 import type { QueueName } from '#services/queue/queues'
+import webhookInbound from '#jobs/webhook_inbound'
 
 /**
  * Queue -> handler. Filled in as each phase lands (campaign.tick in Phase 5,
  * contact.validate in Phase 3, ...). A worker skips queues with no handler yet.
  */
-export const jobHandlers: Partial<Record<QueueName, JobHandler>> = {}
+export const jobHandlers: Partial<Record<QueueName, JobHandler>> = {
+  'webhook.inbound': webhookInbound,
+}
 
 /** Messages a worker may hold unacked per queue (sends run one at a time per worker). */
 export const queuePrefetch: Partial<Record<QueueName, number>> = {

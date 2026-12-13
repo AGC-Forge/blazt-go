@@ -20,4 +20,8 @@ export const controllers = {
   NewAccount: () => import('#controllers/new_account_controller'),
   OAuths: () => import('#controllers/o_auths_controller'),
   Session: () => import('#controllers/session_controller'),
+  webhooks: {
+    MetaWebhooks: () => import('#controllers/webhooks/meta_webhooks_controller'),
+    WahaWebhooks: () => import('#controllers/webhooks/waha_webhooks_controller'),
+  },
 }

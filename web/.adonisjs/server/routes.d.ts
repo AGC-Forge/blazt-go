@@ -18,9 +18,21 @@ export type ScannedRoutes = {
     'session.destroy': { paramsTuple?: []; params?: {} }
     'email.notice': { paramsTuple?: []; params?: {} }
     'email.resend': { paramsTuple?: []; params?: {} }
+    'webhooks.waha': { paramsTuple: [ParamValue]; params: {'channelId': ParamValue} }
+    'webhooks.meta.verify': { paramsTuple?: []; params?: {} }
+    'webhooks.meta': { paramsTuple?: []; params?: {} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'app.index': { paramsTuple?: []; params?: {} }
     'app.devices': { paramsTuple?: []; params?: {} }
+    'devices.store': { paramsTuple?: []; params?: {} }
+    'devices.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.qr': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.pairingCode': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.sync': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.reconnect': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
@@ -38,9 +50,11 @@ export type ScannedRoutes = {
     'oauth.redirect': { paramsTuple: [ParamValue]; params: {'provider': ParamValue} }
     'oauth.callback': { paramsTuple: [ParamValue]; params: {'provider': ParamValue} }
     'email.notice': { paramsTuple?: []; params?: {} }
+    'webhooks.meta.verify': { paramsTuple?: []; params?: {} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'app.index': { paramsTuple?: []; params?: {} }
     'app.devices': { paramsTuple?: []; params?: {} }
+    'devices.qr': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
@@ -57,9 +71,11 @@ export type ScannedRoutes = {
     'oauth.redirect': { paramsTuple: [ParamValue]; params: {'provider': ParamValue} }
     'oauth.callback': { paramsTuple: [ParamValue]; params: {'provider': ParamValue} }
     'email.notice': { paramsTuple?: []; params?: {} }
+    'webhooks.meta.verify': { paramsTuple?: []; params?: {} }
     'email.verify': { paramsTuple: [ParamValue]; params: {'token': ParamValue} }
     'app.index': { paramsTuple?: []; params?: {} }
     'app.devices': { paramsTuple?: []; params?: {} }
+    'devices.qr': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'app.settings': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
@@ -74,7 +90,21 @@ export type ScannedRoutes = {
     'password.update': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'email.resend': { paramsTuple?: []; params?: {} }
+    'webhooks.waha': { paramsTuple: [ParamValue]; params: {'channelId': ParamValue} }
+    'webhooks.meta': { paramsTuple?: []; params?: {} }
+    'devices.store': { paramsTuple?: []; params?: {} }
+    'devices.pairingCode': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.sync': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.reconnect': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.restart': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'devices.logout': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
+  }
+  PATCH: {
+    'devices.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  DELETE: {
+    'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

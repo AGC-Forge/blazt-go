@@ -8,18 +8,32 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class ChannelSchema extends BaseModel {
-  static $columns = ['createdAt', 'credentials', 'externalId', 'id', 'name', 'settings', 'status', 'type', 'updatedAt', 'userId', 'wahaSessionName', 'webhookSecret'] as const
+  static $columns = ['connectMethod', 'connectedAt', 'createdAt', 'credentials', 'deletedAt', 'displayName', 'externalId', 'id', 'lastError', 'lastSeenAt', 'name', 'phoneNumber', 'settings', 'status', 'type', 'updatedAt', 'userId', 'wahaSessionName', 'webhookSecret'] as const
   $columns = ChannelSchema.$columns
+  @column()
+  declare connectMethod: string | null
+  @column.dateTime()
+  declare connectedAt: DateTime | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
   declare credentials: any
+  @column.dateTime()
+  declare deletedAt: DateTime | null
+  @column()
+  declare displayName: string | null
   @column()
   declare externalId: string | null
   @column({ isPrimary: true })
   declare id: string
   @column()
+  declare lastError: string | null
+  @column.dateTime()
+  declare lastSeenAt: DateTime | null
+  @column()
   declare name: string
+  @column()
+  declare phoneNumber: string | null
   @column()
   declare settings: any
   @column()

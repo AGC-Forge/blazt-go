@@ -27,6 +27,12 @@ export interface ApiDefinition {
     resend: typeof routes['email.resend']
     verify: typeof routes['email.verify']
   }
+  webhooks: {
+    waha: typeof routes['webhooks.waha']
+    meta: typeof routes['webhooks.meta'] & {
+      verify: typeof routes['webhooks.meta.verify']
+    }
+  }
   app: {
     index: typeof routes['app.index']
     devices: typeof routes['app.devices']
@@ -34,6 +40,17 @@ export interface ApiDefinition {
     profile: typeof routes['app.profile']
     sender: typeof routes['app.sender']
     tools: typeof routes['app.tools']
+  }
+  devices: {
+    store: typeof routes['devices.store']
+    update: typeof routes['devices.update']
+    destroy: typeof routes['devices.destroy']
+    qr: typeof routes['devices.qr']
+    pairingCode: typeof routes['devices.pairingCode']
+    sync: typeof routes['devices.sync']
+    reconnect: typeof routes['devices.reconnect']
+    restart: typeof routes['devices.restart']
+    logout: typeof routes['devices.logout']
   }
   realtime: {
     token: typeof routes['realtime.token']

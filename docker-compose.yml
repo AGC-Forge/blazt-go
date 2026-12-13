@@ -188,6 +188,9 @@ services:
     image: devlikeapro/waha:gows
     container_name: blazt-go-waha-gows
     <<: [*restart, *logging]
+    # Lets WAHA post webhooks to a dev server running on the host (WAHA_WEBHOOK_BASE_URL).
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     environment:
       WAHA_WORKER_ID: waha-worker-1
       GODEBUG: "netdns=go"

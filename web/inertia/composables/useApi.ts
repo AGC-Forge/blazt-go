@@ -5,10 +5,18 @@
  */
 export class ApiError extends Error {
   status: number
-  constructor(status: number, message: string) {
+  /** Field errors from a 422 validation response, keyed by field name. */
+  fields: Record<string, string>
+  data: any
+  constructor(status: number, message: string, data: any = null) {
     super(message)
     this.status = status
     this.name = 'ApiError'
+    this.data = data
+    this.fields = {}
+    for (const e of data?.errors ?? []) {
+      if (e?.field && !this.fields[e.field]) this.fields[e.field] = e.message
+    }
   }
 }
 
@@ -35,7 +43,8 @@ async function request<T>(url: string, method: string, body?: unknown): Promise<
   const text = await res.text()
   const data = text ? JSON.parse(text) : null
   if (!res.ok) {
-    throw new ApiError(res.status, (data && data.message) || res.statusText)
+    const message = data?.message || data?.errors?.[0]?.message || res.statusText
+    throw new ApiError(res.status, message, data)
   }
   return data as T
 }
@@ -44,6 +53,7 @@ export const api = {
   get: <T = any>(url: string) => request<T>(url, 'GET'),
   post: <T = any>(url: string, body?: unknown) => request<T>(url, 'POST', body),
   put: <T = any>(url: string, body?: unknown) => request<T>(url, 'PUT', body),
+  patch: <T = any>(url: string, body?: unknown) => request<T>(url, 'PATCH', body),
   del: <T = any>(url: string) => request<T>(url, 'DELETE'),
 }
 

@@ -190,6 +190,45 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth_controller').default['resendVerification']>>>
     }
   }
+  'webhooks.waha': {
+    methods: ["POST"]
+    pattern: '/webhooks/waha/:channelId'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { channelId: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/webhooks/waha_webhooks_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/webhooks/waha_webhooks_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/webhooks/waha_webhooks_controller').default['handle']>>>
+    }
+  }
+  'webhooks.meta.verify': {
+    methods: ["GET","HEAD"]
+    pattern: '/webhooks/meta'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['verify']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['verify']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['verify']>>>
+    }
+  }
+  'webhooks.meta': {
+    methods: ["POST"]
+    pattern: '/webhooks/meta'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['handle']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['handle']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/webhooks/meta_webhooks_controller').default['handle']>>>
+    }
+  }
   'email.verify': {
     methods: ["GET","HEAD"]
     pattern: '/verify-email/:token'
@@ -227,6 +266,123 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['index']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['index']>>>
+    }
+  }
+  'devices.store': {
+    methods: ["POST"]
+    pattern: '/app/devices'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/device').createMetaDeviceValidator)>|InferInput<(typeof import('#validators/device').createWahaDeviceValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/device').createMetaDeviceValidator)>|InferInput<(typeof import('#validators/device').createWahaDeviceValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'devices.update': {
+    methods: ["PATCH"]
+    pattern: '/app/devices/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/device').renameDeviceValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/device').renameDeviceValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'devices.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/devices/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['destroy']>>>
+    }
+  }
+  'devices.qr': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/devices/:id/qr'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['qr']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['qr']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['qr']>>>
+    }
+  }
+  'devices.pairingCode': {
+    methods: ["POST"]
+    pattern: '/app/devices/:id/pairing-code'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/device').pairingCodeValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/device').pairingCodeValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['pairingCode']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['pairingCode']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['pairingCode']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'devices.sync': {
+    methods: ["POST"]
+    pattern: '/app/devices/:id/sync'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['sync']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['sync']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['sync']>>>
+    }
+  }
+  'devices.reconnect': {
+    methods: ["POST"]
+    pattern: '/app/devices/:id/reconnect'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['reconnect']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['reconnect']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['reconnect']>>>
+    }
+  }
+  'devices.restart': {
+    methods: ["POST"]
+    pattern: '/app/devices/:id/restart'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['restart']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['restart']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['restart']>>>
+    }
+  }
+  'devices.logout': {
+    methods: ["POST"]
+    pattern: '/app/devices/:id/logout'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['logout']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['logout']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/devices_controller').default['logout']>>>
     }
   }
   'app.settings': {

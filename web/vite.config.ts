@@ -105,6 +105,8 @@ export default defineConfig({
   },
 
   server: {
+    // WAHA (in Docker) posts webhooks to the dev server via host.docker.internal.
+    allowedHosts: ['host.docker.internal'],
     watch: {
       ignored: ['**/storage/**', '**/tmp/**'],
     },

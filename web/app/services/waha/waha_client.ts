@@ -13,22 +13,21 @@ type EngineConfig = { url: string; apiKey: string }
 
 const DEFAULT_URLS: string = 'http://localhost:3000'
 
-/** WAHA webhook events we subscribe to per session. */
-export const WAHA_WEBHOOK_EVENTS = [
-  'message',
-  'message.any',
-  'message.ack',
-  'message.revoked',
-  'message.waiting',
-  'message.reaction',
-  'message.deleted',
-  'session.status',
-  'engine.event',
-  'presence.update',
-  'call.received',
-  'call.accepted',
-  'call.rejected',
-] as const
+/**
+ * WAHA webhook events we subscribe to per session: connection state, delivery
+ * acks (Phase 5) and inbound messages (STOP opt-out only, no inbox).
+ */
+export const WAHA_WEBHOOK_EVENTS = ['session.status', 'message', 'message.ack'] as const
+
+export type WahaSessionStatus = 'STOPPED' | 'STARTING' | 'SCAN_QR_CODE' | 'WORKING' | 'FAILED'
+
+export type WahaSession = {
+  name: string
+  status: WahaSessionStatus
+  me?: { id: string; pushName?: string } | null
+}
+
+export type WahaVersion = { version: string; engine: string; tier: string }
 
 export type WahaSendMedia = {
   type: 'image' | 'video' | 'audio' | 'document'
@@ -48,6 +47,16 @@ export type PasskeyAssertionPayload = {
     authenticatorData: string
     signature: string
     userHandle: string
+  }
+}
+
+export class WahaError extends Error {
+  constructor(
+    public status: number,
+    message: string
+  ) {
+    super(message)
+    this.name = 'WahaError'
   }
 }
 
@@ -82,7 +91,10 @@ class WahaClient {
       const text = await res.text()
       const data = text ? JSON.parse(text) : null
       if (!res.ok) {
-        throw new Error(`WAHA ${method} ${path} -> ${res.status}: ${text.slice(0, 300)}`)
+        throw new WahaError(
+          res.status,
+          `WAHA ${method} ${path} -> ${res.status}: ${text.slice(0, 300)}`
+        )
       }
       return data as T
     } finally {
@@ -90,26 +102,47 @@ class WahaClient {
     }
   }
 
+  /** Server version + tier (CORE allows a single session named "default"). */
+  async getVersion(): Promise<WahaVersion> {
+    return this.#request('GET', '/api/server/version')
+  }
+
+  #sessionConfig(webhookUrl: string, webhookSecret: string) {
+    return {
+      webhooks: [
+        {
+          url: webhookUrl,
+          events: WAHA_WEBHOOK_EVENTS,
+          hmac: { key: webhookSecret },
+          retries: { policy: 'exponential', attempts: 5, delaySeconds: 2 },
+        },
+      ],
+    }
+  }
+
   /** Create + start a session wired to our webhook receiver. */
   async createSession(name: string, webhookUrl: string, webhookSecret: string) {
-    return this.#request('POST', '/api/sessions', {
+    return this.#request<WahaSession>('POST', '/api/sessions', {
       name,
       start: true,
-      config: {
-        webhooks: [
-          {
-            url: webhookUrl,
-            events: WAHA_WEBHOOK_EVENTS,
-            hmac: { key: webhookSecret },
-            retries: { attempts: 3, delaySeconds: 2 },
-          },
-        ],
-      },
+      config: this.#sessionConfig(webhookUrl, webhookSecret),
     })
   }
 
+  /** Replace an existing session's config (webhook URL/secret). */
+  async updateSession(name: string, webhookUrl: string, webhookSecret: string) {
+    return this.#request<WahaSession>('PUT', `/api/sessions/${name}`, {
+      name,
+      config: this.#sessionConfig(webhookUrl, webhookSecret),
+    })
+  }
+
+  async restartSession(name: string) {
+    return this.#request<WahaSession>('POST', `/api/sessions/${name}/restart`)
+  }
+
   async getSession(name: string) {
-    return this.#request('GET', `/api/sessions/${name}`)
+    return this.#request<WahaSession>('GET', `/api/sessions/${name}`)
   }
 
   async startSession(name: string) {
@@ -143,7 +176,9 @@ class WahaClient {
 
   /** Request authentication code. */
   async requestCode(sessionName: string, phoneNumber: string) {
-    return this.#request('POST', `/api/${sessionName}/auth/request-code`, { phoneNumber })
+    return this.#request<{ code: string }>('POST', `/api/${sessionName}/auth/request-code`, {
+      phoneNumber,
+    })
   }
 
   /** Get the pending passkey (WebAuthn) challenge. */
