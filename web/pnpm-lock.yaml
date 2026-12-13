@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@adonisjs/ally':
         specifier: ^6.3.2
-        version: 6.3.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/inertia@5.0.6(029c45b71ce53671ad63feffb56612c6))(@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2))
+        version: 6.3.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/inertia@5.0.6(c5c682264e5e3085205477db94215d49))(@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535))
       '@adonisjs/auth':
         specifier: ^10.1.1
-        version: 10.1.1(aefcdfb491a53bfcc8f464c816c62f59)
+        version: 10.1.1(9697f74d1feddb19f094a810953029e0)
       '@adonisjs/bodyparser':
         specifier: ^11.1.0
         version: 11.1.1(@adonisjs/http-server@9.4.1(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/events@10.2.0(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1)(@adonisjs/logger@7.1.1(pino-pretty@13.2.0))(@boringnode/encryption@1.0.1)(youch@4.1.1))(supports-color@10.2.2)
@@ -26,9 +26,6 @@ importers:
       '@adonisjs/cors':
         specifier: ^3.0.1
         version: 3.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))
-      '@adonisjs/drive':
-        specifier: ^4.0.0
-        version: 4.0.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1189.0)(@aws-sdk/s3-request-presigner@3.1189.0)(edge.js@6.5.2)
       '@adonisjs/http-server':
         specifier: ^9.4.0
         version: 9.4.1(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/events@10.2.0(@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1))(@adonisjs/fold@11.1.1)(@adonisjs/logger@7.1.1(pino-pretty@13.2.0))(@boringnode/encryption@1.0.1)(youch@4.1.1)
@@ -37,13 +34,13 @@ importers:
         version: 3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2)
       '@adonisjs/inertia':
         specifier: ^5.0.6
-        version: 5.0.6(029c45b71ce53671ad63feffb56612c6)
+        version: 5.0.6(c5c682264e5e3085205477db94215d49)
       '@adonisjs/limiter':
         specifier: ^3.1.0
-        version: 3.1.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/redis@11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2))
+        version: 3.1.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/redis@11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2))
       '@adonisjs/lucid':
         specifier: ^22.5.0
-        version: 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
+        version: 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
       '@adonisjs/mail':
         specifier: ^10.4.1
         version: 10.4.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@types/luxon@3.7.6)(@types/node@26.6.12)(dayjs@1.11.23)(edge.js@6.5.2)(luxon@3.7.2)
@@ -52,22 +49,16 @@ importers:
         version: 11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2)
       '@adonisjs/session':
         specifier: ^8.4.0
-        version: 8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)
+        version: 8.4.0(6c89ec0e39116f64478eb02d2a26d535)
       '@adonisjs/shield':
         specifier: ^9.0.1
-        version: 9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)
+        version: 9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)
       '@adonisjs/static':
         specifier: ^2.0.2
         version: 2.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2)
       '@adonisjs/vite':
         specifier: ^6.0.4
-        version: 6.0.5(1667e173bd45696e139569f6314a6d03)
-      '@aws-sdk/client-s3':
-        specifier: ^3.1189.0
-        version: 3.1189.0
-      '@aws-sdk/s3-request-presigner':
-        specifier: ^3.1189.0
-        version: 3.1189.0
+        version: 6.0.5(6c8f19e0167c8c71f2934ffa95fdf998)
       '@inertiajs/core':
         specifier: ^3.11.0
         version: 3.11.0
@@ -98,9 +89,6 @@ importers:
       amqplib:
         specifier: ^2.4.3
         version: 2.4.3
-      better-sqlite3:
-        specifier: ^13.2.0
-        version: 13.2.0
       centrifuge:
         specifier: ^5.8.0
         version: 5.8.0
@@ -155,9 +143,6 @@ importers:
       vue-sonner:
         specifier: ^2.0.9
         version: 2.1.0
-      vue3-toastify:
-        specifier: ^0.2.9
-        version: 0.2.9(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@adonisjs/assembler':
         specifier: ^8.6.0
@@ -267,9 +252,6 @@ importers:
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2)))
-      '@types/amqplib':
-        specifier: ^2.2.1
-        version: 2.2.1
       '@types/luxon':
         specifier: ^3.7.6
         version: 3.7.6
@@ -456,28 +438,6 @@ packages:
       '@adonisjs/core': ^7.0.0-next.0 || ^7.0.0
     peerDependenciesMeta:
       '@adonisjs/assembler':
-        optional: true
-
-  '@adonisjs/drive@4.0.0':
-    resolution: {integrity: sha512-dJPmTKmYba05/e6x807VjL9m5JT56bZKqAgFknkS96kUSH52i9M+InsZTwUQ87cW9UQ1tED8ts++LgsyE3EkEQ==}
-    engines: {node: '>=24.0.0'}
-    peerDependencies:
-      '@adonisjs/assembler': ^8.0.0-next.7 || ^8.0.0
-      '@adonisjs/core': ^7.0.0-next.0 || ^7.0.0
-      '@aws-sdk/client-s3': ^3.884.0
-      '@aws-sdk/s3-request-presigner': ^3.884.0
-      '@google-cloud/storage': ^7.17.0
-      edge.js: ^6.4.0
-    peerDependenciesMeta:
-      '@adonisjs/assembler':
-        optional: true
-      '@aws-sdk/client-s3':
-        optional: true
-      '@aws-sdk/s3-request-presigner':
-        optional: true
-      '@google-cloud/storage':
-        optional: true
-      edge.js:
         optional: true
 
   '@adonisjs/env@7.1.1':
@@ -849,82 +809,6 @@ packages:
   '@ast-grep/napi@0.51.3':
     resolution: {integrity: sha512-C+AWyTwnOGXnZ1UnRbnLgsdcmKLTUSi2qATC8dUYQ43E0x4QGLevfpw9bwrmSUM31K3PK5bB/nII0AHj772pZA==}
     engines: {node: '>= 20.0.0'}
-
-  '@aws-sdk/checksums@3.1002.9':
-    resolution: {integrity: sha512-p6uSD4qGEqcHhe9nt9Q7j3cLD7WogBXgIN5q8y5puREscQbC182X9ls0BpHlQD0ww1K7M7lOa1N2uXqCJXrQ6A==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/client-s3@3.1189.0':
-    resolution: {integrity: sha512-0eiho1SqL66v6bTkXPr5wliyB+OYvvlXbF9/Xp9TuOPyF80UipPiU2sU4fbMkM9EIfrJyocCIfzFNMfZpod3iQ==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/core@3.981.4':
-    resolution: {integrity: sha512-lnG/BdYHz6/+tlkBsAAt7+TUiw5AtMc5MpUJovh6jIaoDmv1WYtvTM3WD5kUSAVatlYYw/q1Mj2Lp7l7noEZIQ==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-env@3.972.88':
-    resolution: {integrity: sha512-KlW36Bk6Tr/coAk9gPcuIo53k+QpHpNLKww/yVhZ9u0h3c4z9hjKpkjAJWFoyHM4VEhhAjFFXCsuMWwUCLRsWw==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-http@3.972.91':
-    resolution: {integrity: sha512-aX4yPNSZxcf1l96hf/1Js498Ed9v6oHf7S5iJz4yciNgEenocOgAxltt8msJgVQcvw+lG0TXTZWEK4lqKNoOQQ==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-ini@3.973.35':
-    resolution: {integrity: sha512-ihIi50kFDNVH+7JeI43jn7HYGFehs5flWbrotWfF2RdIyPXbcOkj2xak8xGT7gs9ncyQo/my3739ZyBmTS0Jdg==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-login@3.972.96':
-    resolution: {integrity: sha512-eh6FwSXyGOT9mA2M8XMnAmKXzYtFtqtjJ2d9mHm3lJe/6lKUphV2eYUCRDUm1uMPiuNJYGo++1E7zaJBbo3k9Q==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-node@3.972.102':
-    resolution: {integrity: sha512-3DjaZ556SIprdaZKxXgTZVjaBOZluAxdr8/IF4fq18U7bhsdKTYtKJ4hMDNljteX2LFOChcOvbU4BZSqWZYr1A==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-process@3.972.88':
-    resolution: {integrity: sha512-A9gvYy2EppJSYfS1TPSEgc4pwBSBdXB3XSUTLu0MW4zKj7A2J7MLyNyuM/Bao8Cv3dPdlbp1H7vKaXrMSw3OXg==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-sso@3.973.32':
-    resolution: {integrity: sha512-8smreX/ttW+Cs7ie7hHCGShq0rKQMgTLxQmdTHYJD3bZ4YrvE7NPZIdGHuL2UyCe9LW6ES87dBS2rlSU252GoA==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-web-identity@3.972.94':
-    resolution: {integrity: sha512-iuwN8CQOZ5NwhcY+/1kiYQc62yo6ROgLnYQIh9/fn221mXionBzDnAT67AK2F3kG4tFLxL7cvhS1OoLKUUP/8A==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/middleware-sdk-s3@3.972.95':
-    resolution: {integrity: sha512-i4UnQrMlqcYDgor/Rl0g795ONG2IbPRjH2b1g0Rr7p5WBQJ9n2tbcCRGNRk9fNqVmjk8t0uA+qW5drOP+WpNJA==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/nested-clients@3.998.7':
-    resolution: {integrity: sha512-1YANVxJzu2OZaHNf5T/BtR0daiaGpoJTmA2d0dUs6U8deiDQytUC/IlZNT8uzby9PZ4QeSY7Bnv7k8WoO8bU+g==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/s3-request-presigner@3.1189.0':
-    resolution: {integrity: sha512-a3pj9+gkAVsMK9Ybg8twwRS9TctUs18juuZ58P/sGlv/XoZOUTxqBBYYzYkz7qfk2Qvjhf8Q9IxsUtlXGg0Pzg==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/signature-v4-multi-region@3.996.53':
-    resolution: {integrity: sha512-Qsy2NibCVCoacZk3thQzWJ9OIsec64cCRhH+6vO/ugqty71Km/w+vnqX4dcJzj6ExaTmE4C1t6qei8Xg6I0W7w==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/token-providers@3.1188.0':
-    resolution: {integrity: sha512-7E9voWpeCvUhMQpXWaaiLcBBosZQ70RTfktefD0gWE1RvP7qtAMTz7oN23BMI73T7uy8n7CI61X97PNgGdlRtQ==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/types@3.975.2':
-    resolution: {integrity: sha512-i5x3rnVFwM3ILVRDwCYDEFME/ij1peaqXyS0QiQprTMlUSkjIDp/YQ54KvUkKSjowovJstHVkqafog25RzfTTg==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/xml-builder@3.972.45':
-    resolution: {integrity: sha512-sUQoJdm6x7UTNYZmHFG+gBiV7A66T+e4Olc1FupTmigT0wbARd/nmLZk0/KkC4qi9YXHE6RaALGiSZf0iETinQ==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws/lambda-invoke-store@0.3.0':
-    resolution: {integrity: sha512-sl4Bm6yiMNYrZKkqqDFWN0UfnWhlS8ivKxrYl+6t0gCLrqr8y3B2IqZZbFRkfaVVp7C/baApyh71P+LeE1A2sQ==}
-    engines: {node: '>=18.0.0'}
 
   '@babel/code-frame@7.29.17':
     resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
@@ -1561,30 +1445,6 @@ packages:
     resolution: {integrity: sha512-gVaaGtKYMYAMmI8buULVH3A2TXVJ98QiwGwI7ddrWGuGidGC2uRt4FHs22+8iROJ0QTzju9CuMjlVsrvpqsdhA==}
     engines: {node: '>=20'}
 
-  '@smithy/core@3.42.0':
-    resolution: {integrity: sha512-qyh3zXvxCWOLWa6cyQEsyEDDIwUoBExz6cp5Aj2LOwbO3mgrFB8POL0wggbCXRrUt7gRDkgmVH3w2TP/UBiuFA==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/credential-provider-imds@4.6.0':
-    resolution: {integrity: sha512-cqIzl6UkKl2O/KvGhO0Ebgq72POAsYp6n65n5Zh2CtCCcCaMsaG0D8f58j0uI/M7YlYn9Lplc6e/jtQzCc/bOA==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/fetch-http-handler@5.8.1':
-    resolution: {integrity: sha512-h8BdMUrUBhMhMaeK7QqAdINRZezCGuYOCpcOZZ1ewxbHST9rdTd09xwNpvLTYfzDRehxQiReK4SKbdYZxBA+ew==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/node-http-handler@4.14.2':
-    resolution: {integrity: sha512-i1uORV1v3qBqP43ayRKzIdm1q5x14tf8N4Dd06/QUX1Szm6VxHMrTsu20X5E63UFsaNZCRjI4SXG0jDmqYa+3w==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/signature-v4@5.7.6':
-    resolution: {integrity: sha512-pUD4rYByPT0JzealoFbIO5XkyeJxYjrXCjMAdKL16pOKH4aVIY3PnD3RUfWrHv0/NLxQDV4r/uS6RVDdB3sANw==}
-    engines: {node: '>=18.0.0'}
-
-  '@smithy/types@4.21.0':
-    resolution: {integrity: sha512-4zXqqxCPZFUQ5ByaqaCrMCiaKo2aJ7df05sVEy+hdWMtDzNXIkPoy8S0ZpgYZSrBAii/3YtLAAkfq92lNeEd0g==}
-    engines: {node: '>=18.0.0'}
-
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
@@ -1838,10 +1698,6 @@ packages:
         optional: true
       '@adonisjs/core':
         optional: true
-
-  '@types/amqplib@2.2.1':
-    resolution: {integrity: sha512-P/mqQzKg3EGkgYGlYCVxukVFbUUq9tQVMACF273hSzfdh2KLa2KswNSRz/TYUxeHUDWdXlEdImMpPEtkwbSHNQ==}
-    deprecated: This is a stub types definition. amqplib provides its own type definitions, so you do not need this installed.
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -2201,10 +2057,6 @@ packages:
     resolution: {integrity: sha512-NF+epuEdnUYVlGuhaxbbq+dvJttwLnGY+YixlXlME5KpQ5W3CnXA5cVTneY3SPbPDRkcjMbifrwmFYcClgOZeg==}
     engines: {node: '>= 0.8'}
 
-  better-sqlite3@13.2.0:
-    resolution: {integrity: sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ==}
-    engines: {node: '>=22'}
-
   birpc@2.9.0:
     resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
 
@@ -2217,9 +2069,6 @@ packages:
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
-
-  bowser@2.15.1:
-    resolution: {integrity: sha512-ma47ABeUiTsmG4McKDtGCgQSiTCatM97Mlbn13K42N1kPSFE14oN3WFMjtyL4KubhGvQTqYheKl4Qx2bJtMXLQ==}
 
   brace-expansion@1.1.22:
     resolution: {integrity: sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==}
@@ -2963,21 +2812,6 @@ packages:
     resolution: {integrity: sha512-9UbaD6XdAL97+k/n+N7JwX46K/M6Zc6KcFYskrYL8wbBV/Uyk0CTAMY0VT+qiK5PM7AIc9aTWYtq65U7T+aCNQ==}
     engines: {node: '>=8'}
 
-  flydrive@2.2.0:
-    resolution: {integrity: sha512-e4xYe+I1J0O0jufOS38jKPxdxzxcRzX+1GM4IP0xRcJtvwBizbJ3r5z1uGghfx1+FQLbQxD0LxHLQU6UbpegMg==}
-    engines: {node: '>=24.0.0'}
-    peerDependencies:
-      '@aws-sdk/client-s3': ^3.577.0 || ^3.1147.0
-      '@aws-sdk/s3-request-presigner': ^3.577.0 || ^3.1147.0
-      '@google-cloud/storage': ^7.10.2 || ^8.2.0
-    peerDependenciesMeta:
-      '@aws-sdk/client-s3':
-        optional: true
-      '@aws-sdk/s3-request-presigner':
-        optional: true
-      '@google-cloud/storage':
-        optional: true
-
   foreground-child@3.3.1:
     resolution: {integrity: sha512-gIXjKqtFuWEgzFRJA9WCQeSJLZDjgJUOMCMzxtvFq/37KojM1BFGufqsCy0r4qSQmYLsZYMeyRqzIWOMup03sw==}
     engines: {node: '>=14'}
@@ -3708,10 +3542,6 @@ packages:
   negotiator@1.1.0:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
-
-  node-addon-api@8.9.2:
-    resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
-    engines: {node: ^18 || ^20 || >= 21}
 
   node-fetch-native@1.6.7:
     resolution: {integrity: sha512-g9yhqoedzIUm0nTnTqAQvueMPVOuIY16bqgAJJC8XOOubYFNwz6IER9qs0Gq2Xd0+CecCKFjtdDTMA4u4xG06Q==}
@@ -4918,15 +4748,6 @@ packages:
     peerDependencies:
       typescript: '>=5.0.0'
 
-  vue3-toastify@0.2.9:
-    resolution: {integrity: sha512-LN2GJGKgjt+C6IIBANp9hCM2A4yc5jC2Kj4YGl1J7ptj4rhThOJOGGlkCg+IxDt7hntNw9n3MG9ifv/AymyxKQ==}
-    engines: {node: '>=20', npm: '>=9.0.0'}
-    peerDependencies:
-      vue: '>=3.2.0'
-    peerDependenciesMeta:
-      vue:
-        optional: true
-
   vue@3.5.47:
     resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
     peerDependencies:
@@ -5038,15 +4859,15 @@ snapshots:
       yargs-parser: 22.0.0
       youch: 4.1.1
 
-  '@adonisjs/ally@6.3.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/inertia@5.0.6(029c45b71ce53671ad63feffb56612c6))(@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2))':
+  '@adonisjs/ally@6.3.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/inertia@5.0.6(c5c682264e5e3085205477db94215d49))(@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535))':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       '@poppinss/oauth-client': 7.2.0
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
       '@adonisjs/i18n': 3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2)
-      '@adonisjs/inertia': 5.0.6(029c45b71ce53671ad63feffb56612c6)
-      '@adonisjs/session': 8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)
+      '@adonisjs/inertia': 5.0.6(c5c682264e5e3085205477db94215d49)
+      '@adonisjs/session': 8.4.0(6c89ec0e39116f64478eb02d2a26d535)
 
   '@adonisjs/application@9.1.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/config@6.1.0)(@adonisjs/fold@11.1.1)':
     dependencies:
@@ -5087,7 +4908,7 @@ snapshots:
     transitivePeerDependencies:
       - babel-plugin-macros
 
-  '@adonisjs/auth@10.1.1(aefcdfb491a53bfcc8f464c816c62f59)':
+  '@adonisjs/auth@10.1.1(9697f74d1feddb19f094a810953029e0)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))
@@ -5095,8 +4916,8 @@ snapshots:
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
       '@adonisjs/i18n': 3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2)
-      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
-      '@adonisjs/session': 8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)
+      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/session': 8.4.0(6c89ec0e39116f64478eb02d2a26d535)
       '@japa/browser-client': 2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0)
       '@japa/plugin-adonisjs': 5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0)
 
@@ -5168,16 +4989,6 @@ snapshots:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
-
-  '@adonisjs/drive@4.0.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@aws-sdk/client-s3@3.1189.0)(@aws-sdk/s3-request-presigner@3.1189.0)(edge.js@6.5.2)':
-    dependencies:
-      '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
-      flydrive: 2.2.0(@aws-sdk/client-s3@3.1189.0)(@aws-sdk/s3-request-presigner@3.1189.0)
-    optionalDependencies:
-      '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
-      '@aws-sdk/client-s3': 3.1189.0
-      '@aws-sdk/s3-request-presigner': 3.1189.0
-      edge.js: 6.5.2
 
   '@adonisjs/env@7.1.1':
     dependencies:
@@ -5286,11 +5097,11 @@ snapshots:
       '@vinejs/vine': 4.4.0
       edge.js: 6.5.2
 
-  '@adonisjs/inertia@5.0.6(029c45b71ce53671ad63feffb56612c6)':
+  '@adonisjs/inertia@5.0.6(c5c682264e5e3085205477db94215d49)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/session': 8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)
-      '@adonisjs/vite': 6.0.5(1667e173bd45696e139569f6314a6d03)
+      '@adonisjs/session': 8.4.0(6c89ec0e39116f64478eb02d2a26d535)
+      '@adonisjs/vite': 6.0.5(6c8f19e0167c8c71f2934ffa95fdf998)
       '@poppinss/macroable': 1.1.2
       '@poppinss/utils': 7.2.0
       edge-error: 4.0.2
@@ -5305,14 +5116,14 @@ snapshots:
       react: 19.3.1
       vue: 3.5.47(typescript@6.0.3)
 
-  '@adonisjs/limiter@3.1.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/redis@11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2))':
+  '@adonisjs/limiter@3.1.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2))(@adonisjs/redis@11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2))':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       rate-limiter-flexible: 9.1.1
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
       '@adonisjs/i18n': 3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2)
-      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
       '@adonisjs/redis': 11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2)
 
   '@adonisjs/logger@7.1.1(pino-pretty@13.2.0)':
@@ -5323,7 +5134,7 @@ snapshots:
     optionalDependencies:
       pino-pretty: 13.2.0
 
-  '@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)':
+  '@adonisjs/lucid@22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       '@adonisjs/presets': 3.0.0(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))
@@ -5336,8 +5147,8 @@ snapshots:
       fast-deep-equal: 3.1.3
       igniculus: 1.5.0
       kleur: 4.1.5
-      knex: 3.3.0(better-sqlite3@13.2.0)(pg@8.23.1)(supports-color@10.2.2)
-      knex-dynamic-connection: 5.1.1(better-sqlite3@13.2.0)(pg@8.23.1)(supports-color@10.2.2)
+      knex: 3.3.0(pg@8.23.1)(supports-color@10.2.2)
+      knex-dynamic-connection: 5.1.1(pg@8.23.1)(supports-color@10.2.2)
       pretty-hrtime: 1.0.3
       slash: 5.1.0
       tarn: 3.1.2
@@ -5406,23 +5217,23 @@ snapshots:
       '@poppinss/colors': 4.1.6
       string-width: 8.3.0
 
-  '@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)':
+  '@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       '@poppinss/macroable': 1.1.2
       '@poppinss/utils': 7.2.0
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
-      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(better-sqlite3@13.2.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
+      '@adonisjs/lucid': 22.5.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(luxon@3.7.2)(pg@8.23.1)(supports-color@10.2.2)
       '@adonisjs/redis': 11.0.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(supports-color@10.2.2)
       '@japa/browser-client': 2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0)
       '@japa/plugin-adonisjs': 5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0)
       edge.js: 6.5.2
 
-  '@adonisjs/shield@9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)':
+  '@adonisjs/shield@9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
-      '@adonisjs/session': 8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2)
+      '@adonisjs/session': 8.4.0(6c89ec0e39116f64478eb02d2a26d535)
       csrf: 3.1.0
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
@@ -5441,7 +5252,7 @@ snapshots:
 
   '@adonisjs/tsconfig@2.0.0': {}
 
-  '@adonisjs/vite@6.0.5(1667e173bd45696e139569f6314a6d03)':
+  '@adonisjs/vite@6.0.5(6c8f19e0167c8c71f2934ffa95fdf998)':
     dependencies:
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
       '@poppinss/utils': 7.2.0
@@ -5450,7 +5261,7 @@ snapshots:
       vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
-      '@adonisjs/shield': 9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(38ce63d09b4d3c7c537c96a99e7f4aa2))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)
+      '@adonisjs/shield': 9.0.1(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@adonisjs/i18n@3.0.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@vinejs/vine@4.4.0)(edge.js@6.5.2))(@adonisjs/session@8.4.0(6c89ec0e39116f64478eb02d2a26d535))(@japa/plugin-adonisjs@5.2.0(@adonisjs/core@7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1))(@japa/browser-client@2.3.0(@japa/assert@4.2.0(@japa/runner@5.4.0))(@japa/runner@5.4.0)(playwright@1.66.0))(@japa/runner@5.4.0)(playwright@1.66.0))(edge.js@6.5.2)
       edge.js: 6.5.2
 
   '@antfu/install-pkg@2.1.0':
@@ -5498,180 +5309,6 @@ snapshots:
       '@ast-grep/napi-win32-arm64-msvc': 0.51.3
       '@ast-grep/napi-win32-ia32-msvc': 0.51.3
       '@ast-grep/napi-win32-x64-msvc': 0.51.3
-
-  '@aws-sdk/checksums@3.1002.9':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/client-s3@3.1189.0':
-    dependencies:
-      '@aws-sdk/checksums': 3.1002.9
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/credential-provider-node': 3.972.102
-      '@aws-sdk/middleware-sdk-s3': 3.972.95
-      '@aws-sdk/signature-v4-multi-region': 3.996.53
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/core@3.981.4':
-    dependencies:
-      '@aws-sdk/types': 3.975.2
-      '@aws-sdk/xml-builder': 3.972.45
-      '@aws/lambda-invoke-store': 0.3.0
-      '@smithy/core': 3.42.0
-      '@smithy/signature-v4': 5.7.6
-      '@smithy/types': 4.21.0
-      bowser: 2.15.1
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-env@3.972.88':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-http@3.972.91':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-ini@3.973.35':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/credential-provider-env': 3.972.88
-      '@aws-sdk/credential-provider-http': 3.972.91
-      '@aws-sdk/credential-provider-login': 3.972.96
-      '@aws-sdk/credential-provider-process': 3.972.88
-      '@aws-sdk/credential-provider-sso': 3.973.32
-      '@aws-sdk/credential-provider-web-identity': 3.972.94
-      '@aws-sdk/nested-clients': 3.998.7
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/credential-provider-imds': 4.6.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-login@3.972.96':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/nested-clients': 3.998.7
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-node@3.972.102':
-    dependencies:
-      '@aws-sdk/credential-provider-env': 3.972.88
-      '@aws-sdk/credential-provider-http': 3.972.91
-      '@aws-sdk/credential-provider-ini': 3.973.35
-      '@aws-sdk/credential-provider-process': 3.972.88
-      '@aws-sdk/credential-provider-sso': 3.973.32
-      '@aws-sdk/credential-provider-web-identity': 3.972.94
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/credential-provider-imds': 4.6.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-process@3.972.88':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-sso@3.973.32':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/nested-clients': 3.998.7
-      '@aws-sdk/token-providers': 3.1188.0
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/credential-provider-web-identity@3.972.94':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/nested-clients': 3.998.7
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/middleware-sdk-s3@3.972.95':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.53
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/nested-clients@3.998.7':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.53
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/s3-request-presigner@3.1189.0':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/signature-v4-multi-region': 3.996.53
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/signature-v4-multi-region@3.996.53':
-    dependencies:
-      '@aws-sdk/types': 3.975.2
-      '@smithy/signature-v4': 5.7.6
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/token-providers@3.1188.0':
-    dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/nested-clients': 3.998.7
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/types@3.975.2':
-    dependencies:
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws-sdk/xml-builder@3.972.45':
-    dependencies:
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@aws/lambda-invoke-store@0.3.0': {}
 
   '@babel/code-frame@7.29.17':
     dependencies:
@@ -6302,39 +5939,6 @@ snapshots:
 
   '@sindresorhus/transliterate@2.3.1': {}
 
-  '@smithy/core@3.42.0':
-    dependencies:
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/credential-provider-imds@4.6.0':
-    dependencies:
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/fetch-http-handler@5.8.1':
-    dependencies:
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/node-http-handler@4.14.2':
-    dependencies:
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/signature-v4@5.7.6':
-    dependencies:
-      '@smithy/core': 3.42.0
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
-  '@smithy/types@4.21.0':
-    dependencies:
-      tslib: 2.9.1
-
   '@speed-highlight/core@1.2.24': {}
 
   '@standard-schema/spec@1.1.0': {}
@@ -6537,10 +6141,6 @@ snapshots:
     optionalDependencies:
       '@adonisjs/assembler': 8.6.2(typescript@6.0.3)
       '@adonisjs/core': 7.7.2(@adonisjs/assembler@8.6.2(typescript@6.0.3))(@vinejs/vine@4.4.0)(edge.js@6.5.2)(pino-pretty@13.2.0)(supports-color@10.2.2)(youch@4.1.1)
-
-  '@types/amqplib@2.2.1':
-    dependencies:
-      amqplib: 2.4.3
 
   '@types/chai@5.2.3':
     dependencies:
@@ -6955,10 +6555,6 @@ snapshots:
     dependencies:
       safe-buffer: 5.1.2
 
-  better-sqlite3@13.2.0:
-    dependencies:
-      node-addon-api: 8.9.2
-
   birpc@2.9.0: {}
 
   block-stream2@2.1.0:
@@ -6980,8 +6576,6 @@ snapshots:
       - supports-color
 
   boolbase@1.0.0: {}
-
-  bowser@2.15.1: {}
 
   brace-expansion@1.1.22:
     dependencies:
@@ -7703,16 +7297,6 @@ snapshots:
 
   flattie@1.1.1: {}
 
-  flydrive@2.2.0(@aws-sdk/client-s3@3.1189.0)(@aws-sdk/s3-request-presigner@3.1189.0):
-    dependencies:
-      '@humanwhocodes/retry': 0.4.3
-      '@poppinss/utils': 7.2.0
-      etag: 1.8.1
-      mime-types: 3.0.2
-    optionalDependencies:
-      '@aws-sdk/client-s3': 3.1189.0
-      '@aws-sdk/s3-request-presigner': 3.1189.0
-
   foreground-child@3.3.1:
     dependencies:
       cross-spawn: 7.1.2
@@ -8057,10 +7641,10 @@ snapshots:
 
   kleur@4.1.5: {}
 
-  knex-dynamic-connection@5.1.1(better-sqlite3@13.2.0)(pg@8.23.1)(supports-color@10.2.2):
+  knex-dynamic-connection@5.1.1(pg@8.23.1)(supports-color@10.2.2):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
-      knex: 3.3.0(better-sqlite3@13.2.0)(pg@8.23.1)(supports-color@10.2.2)
+      knex: 3.3.0(pg@8.23.1)(supports-color@10.2.2)
     transitivePeerDependencies:
       - better-sqlite3
       - mariadb
@@ -8073,7 +7657,7 @@ snapshots:
       - supports-color
       - tedious
 
-  knex@3.3.0(better-sqlite3@13.2.0)(pg@8.23.1)(supports-color@10.2.2):
+  knex@3.3.0(pg@8.23.1)(supports-color@10.2.2):
     dependencies:
       colorette: 2.0.19
       commander: 10.0.1
@@ -8090,7 +7674,6 @@ snapshots:
       tarn: 3.1.2
       tildify: 2.0.0
     optionalDependencies:
-      better-sqlite3: 13.2.0
       pg: 8.23.1
     transitivePeerDependencies:
       - supports-color
@@ -8327,8 +7910,6 @@ snapshots:
   negotiator@1.1.0:
     dependencies:
       content-type: 2.1.0
-
-  node-addon-api@8.9.2: {}
 
   node-fetch-native@1.6.7: {}
 
@@ -9604,10 +9185,6 @@ snapshots:
       '@volar/typescript': 2.4.33(typescript@6.0.3)
       '@vue/language-core': 3.4.1
       typescript: 6.0.3
-
-  vue3-toastify@0.2.9(vue@3.5.47(typescript@6.0.3)):
-    optionalDependencies:
-      vue: 3.5.47(typescript@6.0.3)
 
   vue@3.5.47(typescript@5.9.3):
     dependencies:

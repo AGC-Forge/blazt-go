@@ -3,31 +3,29 @@ import { createHmac } from 'node:crypto'
 import logger from '@adonisjs/core/services/logger'
 
 /**
- * Centrifugo integration (ARCHITECTURE.md §10).
+ * Centrifugo integration.
  *
- * - Connection tokens authenticate a websocket connection (claim: sub).
- * - Subscription tokens authorize one channel at a time; the backend issues them
- *   only after checking tenant + role, which keeps conversation channels private
- *   without a subscribe-proxy.
- * - `publish()` is a server-to-server HTTP call used by workers to fan out
- *   messages/status to subscribed clients.
+ * - Connection tokens authenticate a websocket connection (claim `sub` = user id).
+ *   Centrifugo then auto-subscribes the user to their personal channel `user:#{id}`.
+ * - Every other channel needs a subscription token, which `canSubscribe()` only
+ *   allows for channels scoped to the requesting user (or `admin:*` for admins).
+ * - `publish()` is a server-to-server HTTP call used by web and workers.
  *
- * Channel scheme (namespace `chat`):
- *   chat:tenant.{tid}.conversation.{cid}   — one conversation's messages/status
- *   chat:tenant.{tid}.inbox                — conversation-list updates (badges)
- *   chat:tenant.{tid}.agent.{uid}          — personal notifications
+ * Channel scheme (namespaces in docker/centrifugo/config.json):
+ *   user:#{userId}                       personal notifications
+ *   device:{userId}.{channelId}          device status, QR, pairing code
+ *   campaign:{userId}.{campaignId}       sender progress
+ *   validation:{userId}.{runId}          number validation progress
+ *   admin:system                         system events for admins
  */
 const TOKEN_TTL_SECONDS = 60 * 60 * 8 // 8h connection token
 const SUB_TTL_SECONDS = 60 * 60 // 1h subscription token
 
-function base64url(input: string): string {
-  return Buffer.from(input).toString('base64url')
-}
+const USER_SCOPED_NAMESPACES = ['device', 'campaign', 'validation'] as const
 
 function signJwt(payload: Record<string, unknown>, secret: string): string {
-  const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
-  const body = base64url(JSON.stringify(payload))
-  const data = `${header}.${body}`
+  const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
+  const data = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(payload)}`
   const signature = createHmac('sha256', secret).update(data).digest('base64url')
   return `${data}.${signature}`
 }
@@ -38,28 +36,40 @@ class CentrifugoService {
   }
 
   #apiUrl() {
-    return env.get('CENTRIFUGO_URL', 'http://localhost:8000')
+    return env.get('CENTRIFUGO_URL').replace(/\/+$/, '')
   }
 
-  // --- channel name helpers -------------------------------------------------
-  conversationChannel(tenantId: string, conversationId: string) {
-    return `chat:tenant.${tenantId}.conversation.${conversationId}`
+  // --- channel names ------------------------------------------------------
+  userChannel(userId: string) {
+    return `user:#${userId}`
   }
 
-  inboxChannel(tenantId: string) {
-    return `chat:tenant.${tenantId}.inbox`
+  deviceChannel(userId: string, channelId: string) {
+    return `device:${userId}.${channelId}`
   }
 
-  agentChannel(tenantId: string, userId: string) {
-    return `chat:tenant.${tenantId}.agent.${userId}`
+  campaignChannel(userId: string, campaignId: string) {
+    return `campaign:${userId}.${campaignId}`
   }
 
-  /** Invoice status updates for the checkout/invoice page. */
-  billingInvoiceChannel(tenantId: string, invoiceId: string) {
-    return `billing:tenant.${tenantId}.invoice.${invoiceId}`
+  validationChannel(userId: string, runId: string) {
+    return `validation:${userId}.${runId}`
   }
 
-  // --- tokens ---------------------------------------------------------------
+  adminChannel() {
+    return 'admin:system'
+  }
+
+  /** Whether a user may receive a subscription token for this channel. */
+  canSubscribe(channel: string, user: { id: string; isAdmin: boolean }): boolean {
+    const [namespace, rest] = channel.split(':', 2)
+    if (!rest) return false
+    if (namespace === 'admin') return user.isAdmin
+    if (!(USER_SCOPED_NAMESPACES as readonly string[]).includes(namespace)) return false
+    return rest.startsWith(`${user.id}.`)
+  }
+
+  // --- tokens -------------------------------------------------------------
   connectionToken(userId: string): string {
     const now = Math.floor(Date.now() / 1000)
     return signJwt({ sub: userId, iat: now, exp: now + TOKEN_TTL_SECONDS }, this.#secret())
@@ -70,7 +80,7 @@ class CentrifugoService {
     return signJwt({ sub: userId, channel, iat: now, exp: now + SUB_TTL_SECONDS }, this.#secret())
   }
 
-  // --- publish --------------------------------------------------------------
+  // --- publish ------------------------------------------------------------
   async publish(channel: string, data: unknown): Promise<void> {
     try {
       const res = await fetch(`${this.#apiUrl()}/api/publish`, {
@@ -85,7 +95,7 @@ class CentrifugoService {
         logger.error({ channel, status: res.status }, 'centrifugo publish failed')
       }
     } catch (error) {
-      // Realtime is best-effort — never let a broadcast failure break the pipeline.
+      // Realtime is best-effort: a broadcast failure must never break the pipeline.
       logger.error({ err: error, channel }, 'centrifugo publish error')
     }
   }

@@ -28,5 +28,13 @@
   "field.business_name": "Nama Bisnis",
   "field.phone": "Nomor Telepon",
   "alert.failed": "Gagal!",
-  "alert.success": "Berhasil!"
+  "alert.success": "Berhasil!",
+  "errors.admin_only": "Halaman ini khusus admin.",
+  "admin.title": "Admin",
+  "admin.description": "Kelola user, audit log, setting global, dan kesehatan sistem.",
+  "admin.users": "User",
+  "admin.audit_logs": "Audit log",
+  "admin.settings": "Setting global",
+  "admin.system": "Kesehatan sistem",
+  "common.coming_soon": "Segera hadir"
 }

@@ -8,15 +8,49 @@ x-logging: &logging
       max-size: "10m"
       max-file: "3"
 
-# Rewrites the app's localhost-based connection targets to in-network service
-# names. The rest of the config is loaded from .env via env_file.
+# App containers read web/.env, then these overrides point them at the
+# in-network service names instead of the localhost values used on the host.
 x-app-env: &app-env
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: "3333"
   DB_HOST: postgres
+  DB_PORT: "5432"
   REDIS_HOST: redis
+  REDIS_PORT: "6379"
   RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
   TYPESENSE_HOST: typesense
-  MINIO_ENDPOINT: minio:9000
+  TYPESENSE_PORT: "8108"
+  MINIO_SERVER_URL: http://minio:9000
+  MINIO_INTERNAL_URL: http://minio:9000
   CENTRIFUGO_URL: http://centrifugo:8000
+  WAHA_HOST: http://waha-gows:3000
+  WAHA_WEBHOOK_BASE_URL: http://web:3333
+
+# Shared definition of the app image. Run with: docker compose --profile app up -d
+x-app: &app
+  build:
+    context: ./web
+    target: production
+  image: blazt-go-app:latest
+  profiles: [app]
+  env_file: ./web/.env
+  environment: *app-env
+  networks: [blazt-go]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
 
 networks:
   blazt-go:
@@ -28,11 +62,6 @@ volumes:
   rabbitmq-data:
   minio-data:
   typesense-data:
-  prometheus-data:
-  grafana-data:
-  loki-data:
-  go-mod-cache:
-  web-node-modules:
 
 services:
   postgres:
@@ -101,6 +130,15 @@ services:
     container_name: blazt-go-centrifugo
     <<: [*restart, *logging]
     command: ["centrifugo", "--config=/centrifugo/config.json"]
+    # Secrets come from .env, never from the committed config.json.
+    environment:
+      CENTRIFUGO_TOKEN_HMAC_SECRET_KEY: ${CENTRIFUGO_TOKEN_SECRET:?set CENTRIFUGO_TOKEN_SECRET in .env}
+      CENTRIFUGO_API_KEY: ${CENTRIFUGO_API_KEY:?set CENTRIFUGO_API_KEY in .env}
+      CENTRIFUGO_ADMIN_PASSWORD: ${CENTRIFUGO_ADMIN_PASSWORD:?set CENTRIFUGO_ADMIN_PASSWORD in .env}
+      CENTRIFUGO_ADMIN_SECRET: ${CENTRIFUGO_ADMIN_SECRET:?set CENTRIFUGO_ADMIN_SECRET in .env}
+      CENTRIFUGO_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      # Space-separated list of origins allowed to open a websocket.
+      CENTRIFUGO_ALLOWED_ORIGINS: ${CENTRIFUGO_ALLOWED_ORIGINS:-http://localhost:3333}
     volumes:
       - ./docker/centrifugo/config.json:/centrifugo/config.json:ro
     ports:
@@ -171,7 +209,7 @@ services:
       WAHA_GOWS_DEVICE_HISTORY_SYNC_THUMBNAIL_SYNC_DAYS_LIMIT: ${WAHA_GOWS_DEVICE_HISTORY_SYNC_THUMBNAIL_SYNC_DAYS_LIMIT:-90}
       WAHA_MEDIA_STORAGE: S3
       WAHA_S3_REGION: ${MINIO_REGION:-eu-west-1}
-      WAHA_S3_BUCKET: ${MINIO_BUCKET:-waha}
+      WAHA_S3_BUCKET: ${WAHA_S3_BUCKET:-waha}
       WAHA_S3_ACCESS_KEY_ID: ${MINIO_ACCESS_KEY:-waha}
       WAHA_S3_SECRET_ACCESS_KEY: ${MINIO_SECRET_KEY:-waha}
       WAHA_S3_ENDPOINT: http://minio:9000
@@ -248,23 +286,48 @@ services:
           cpus: "0.5"
           memory: 512M
 
-  postgres-exporter:
-    profiles: [monitoring]
-    image: prometheuscommunity/postgres-exporter:latest
-    container_name: blazt-go-postgres-exporter
-    restart: unless-stopped
-    environment:
-      DATA_SOURCE_NAME: "postgresql://${DB_USER:-postgres}:${DB_PASSWORD}@postgres:5432/postgres?sslmode=disable"
-    depends_on: [postgres]
-    networks: [blazt-go]
+  # --- App processes (same image, different command) ---------------------------
+  migrate:
+    <<: *app
+    container_name: blazt-go-migrate
+    restart: "no"
+    command: ["node", "ace", "migration:run", "--force"]
 
-  redis-exporter:
-    profiles: [monitoring]
-    image: oliver006/redis_exporter:latest
-    container_name: blazt-go-redis-exporter
-    restart: unless-stopped
-    environment:
-      REDIS_ADDR: "redis://redis:6379"
-      REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
-    depends_on: [redis]
-    networks: [blazt-go]
+  web:
+    <<: *app
+    container_name: blazt-go-web
+    ports:
+      - "127.0.0.1:${APP_PORT:-3333}:3333"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  scheduler:
+    <<: *app
+    container_name: blazt-go-scheduler
+    command: ["node", "ace", "scheduler:run"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker-sender:
+    <<: *app
+    container_name: blazt-go-worker-sender
+    command: ["node", "ace", "worker:run", "--queues=campaign.tick"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker-default:
+    <<: *app
+    container_name: blazt-go-worker-default
+    command:
+      [
+        "node",
+        "ace",
+        "worker:run",
+        "--queues=contact.validate,webhook.inbound,search.index,media.cleanup",
+      ]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

@@ -7,8 +7,6 @@ import { TuyauProvider } from '@adonisjs/inertia/vue'
 import { renderToString } from '@vue/server-renderer'
 import { createSSRApp, h, type DefineComponent } from 'vue'
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
-import Vue3Toastify, { type ToastContainerOptions } from 'vue3-toastify'
-import 'vue3-toastify/dist/index.css'
 
 const appName = 'Blazt Go'
 
@@ -33,20 +31,7 @@ export default function render(page: any) {
         render: () => h(TuyauProvider, { client }, { default: () => h(App, props) }),
       })
 
-      const isBrowser = typeof window !== 'undefined'
-
-      return app
-        .use(plugin)
-        .use(createPinia())
-        .use(Vue3Toastify, {
-          autoClose: 3000,
-          theme: 'auto',
-          transition: 'slide',
-          position: 'top-right',
-          newestOnTop: true,
-          multiple: true,
-          disabled: !isBrowser,
-        } as ToastContainerOptions)
+      return app.use(plugin).use(createPinia())
     },
   })
 }

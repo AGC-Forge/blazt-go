@@ -10,13 +10,18 @@ const isTest = process.env.NODE_ENV === 'test'
 
 export default defineConfig({
   publicDir: 'public',
+  // Adonis serves public/ itself; copying it into public/assets (the build
+  // output, which lives inside public/) would nest it into itself.
+  build: { copyPublicDir: false },
   define: {
     __VUE_PROD_DEVTOOLS__: false,
     __VUE_OPTIONS_API__: true,
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
   },
   ssr: {
-    noExternal: ['pinia'],
+    // Bundled into the SSR build: @iconify/vue is a devDependency aliased to
+    // inertia/lib/iconify-offline.ts, so it must not stay an external import.
+    noExternal: ['pinia', '@iconify/vue'],
   },
   optimizeDeps: isTest ? { noDiscovery: true, include: [] } : {},
   plugins: [
@@ -72,6 +77,8 @@ export default defineConfig({
     tailwindcss(),
     adonisjs({
       entryPoints: ['inertia/app.ts', 'inertia/css/app.css'],
+      // SSR bundle for production builds (dev SSR goes through the Vite server).
+      serverEntryPoints: ['inertia/ssr.ts'],
       reload: ['resources/views/**/*.edge', 'inertia/pages/**/*.vue'],
     }),
   ],

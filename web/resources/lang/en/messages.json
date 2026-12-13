@@ -28,5 +28,13 @@
   "field.business_name": "Business Name",
   "field.phone": "Phone Number",
   "alert.failed": "Failed!",
-  "alert.success": "Success!"
+  "alert.success": "Success!",
+  "errors.admin_only": "Admin access only.",
+  "admin.title": "Admin",
+  "admin.description": "Manage users, audit logs, global settings and system health.",
+  "admin.users": "Users",
+  "admin.audit_logs": "Audit logs",
+  "admin.settings": "Global settings",
+  "admin.system": "System health",
+  "common.coming_soon": "Coming soon"
 }

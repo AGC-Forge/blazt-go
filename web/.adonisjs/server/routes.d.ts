@@ -4,7 +4,6 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
-    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
@@ -26,9 +25,11 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'realtime.token': { paramsTuple?: []; params?: {} }
+    'realtime.subscribe': { paramsTuple?: []; params?: {} }
+    'admin.index': { paramsTuple?: []; params?: {} }
   }
   GET: {
-    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -44,9 +45,10 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'realtime.token': { paramsTuple?: []; params?: {} }
+    'admin.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
-    'drive.fs.serve': { paramsTuple: [...ParamValue[]]; params: {'*': ParamValue[]} }
     'home': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -62,6 +64,8 @@ export type ScannedRoutes = {
     'app.profile': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'app.tools': { paramsTuple?: []; params?: {} }
+    'realtime.token': { paramsTuple?: []; params?: {} }
+    'admin.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.store': { paramsTuple?: []; params?: {} }
@@ -70,6 +74,7 @@ export type ScannedRoutes = {
     'password.update': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
     'email.resend': { paramsTuple?: []; params?: {} }
+    'realtime.subscribe': { paramsTuple?: []; params?: {} }
   }
 }
 declare module '@adonisjs/core/types/http' {

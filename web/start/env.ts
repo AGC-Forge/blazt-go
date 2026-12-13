@@ -7,6 +7,8 @@
 | service validates the environment variables and also cast values
 | to JavaScript data types.
 |
+| Keep this file, `.env.example` and the compose `x-app-env` block in sync.
+|
 */
 
 import { Env } from '@adonisjs/core/env'
@@ -19,10 +21,11 @@ export default await Env.create(new URL('../', import.meta.url), {
   LOG_LEVEL: Env.schema.string(),
 
   // App
+  APP_NAME: Env.schema.string.optional(),
   APP_KEY: Env.schema.secret(),
   APP_URL: Env.schema.string(),
 
-  // Session
+  // Session + rate limiter
   SESSION_DRIVER: Env.schema.enum(['cookie', 'memory', 'database'] as const),
   LIMITER_STORE: Env.schema.enum(['redis', 'memory'] as const),
 
@@ -30,7 +33,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   MAIL_MAILER: Env.schema.enum(['smtp', 'resend'] as const),
   MAIL_FROM_NAME: Env.schema.string(),
   MAIL_FROM_ADDRESS: Env.schema.string(),
-  RESEND_API_KEY: Env.schema.string(),
+  RESEND_API_KEY: Env.schema.string.optional(),
   SMTP_HOST: Env.schema.string.optional(),
   SMTP_PORT: Env.schema.number.optional(),
   SMTP_USER: Env.schema.string.optional(),
@@ -49,34 +52,31 @@ export default await Env.create(new URL('../', import.meta.url), {
   REDIS_HOST: Env.schema.string({ format: 'host' }),
   REDIS_PORT: Env.schema.number(),
   REDIS_PASSWORD: Env.schema.string.optional(),
-  REDIS_DB: Env.schema.number(),
-  REDIS_INSTANCE: Env.schema.string(),
-  REDIS_POOL_SIZE: Env.schema.number(),
-  REDIS_URL: Env.schema.string.optional(),
 
-  // RabbitMQ
-  RABBITMQ_URL: Env.schema.string.optional(),
-  RABBITMQ_HOST: Env.schema.string.optional(),
-  RABBITMQ_PORT: Env.schema.number.optional(),
-  RABBITMQ_USER: Env.schema.string.optional(),
-  RABBITMQ_PASSWORD: Env.schema.string.optional(),
-  RABBITMQ_VHOST: Env.schema.string.optional(),
+  // RabbitMQ (job queue)
+  RABBITMQ_HOST: Env.schema.string({ format: 'host' }),
+  RABBITMQ_PORT: Env.schema.number(),
+  RABBITMQ_USER: Env.schema.string(),
+  RABBITMQ_PASSWORD: Env.schema.string(),
+  RABBITMQ_VHOST: Env.schema.string(),
 
-  // Minio
+  // MinIO (S3-compatible storage)
+  // SERVER_URL: how this process reaches MinIO. INTERNAL_URL: how WAHA (inside
+  // docker) reaches it. PUBLIC_URL: how the browser reaches it. Presigned URLs
+  // are signed for one host, so each audience gets its own.
+  MINIO_SERVER_URL: Env.schema.string(),
+  MINIO_INTERNAL_URL: Env.schema.string.optional(),
+  MINIO_PUBLIC_URL: Env.schema.string.optional(),
   MINIO_ACCESS_KEY: Env.schema.string(),
   MINIO_SECRET_KEY: Env.schema.string(),
   MINIO_REGION: Env.schema.string(),
-  MINIO_BUCKET_NAME: Env.schema.string(),
-  MINIO_BROWSER_REDIRECT_URL: Env.schema.string(),
-  MINIO_SERVER_URL: Env.schema.string(),
+  MINIO_BUCKET: Env.schema.string(),
 
-  // Centrifugo
-  CENTRIFUGO_URL: Env.schema.string.optional(),
-  CENTRIFUGO_WS_URL: Env.schema.string.optional(),
+  // Centrifugo (realtime)
+  CENTRIFUGO_URL: Env.schema.string(),
+  CENTRIFUGO_WS_URL: Env.schema.string(),
   CENTRIFUGO_TOKEN_SECRET: Env.schema.string(),
   CENTRIFUGO_API_KEY: Env.schema.string(),
-  CENTRIFUGO_ADMIN_PASSWORD: Env.schema.string(),
-  CENTRIFUGO_ADMIN_SECRET: Env.schema.string(),
 
   // Typesense (search)
   TYPESENSE_API_KEY: Env.schema.string.optional(),
@@ -84,36 +84,26 @@ export default await Env.create(new URL('../', import.meta.url), {
   TYPESENSE_PORT: Env.schema.number.optional(),
   TYPESENSE_PROTOCOL: Env.schema.enum.optional(['http', 'https'] as const),
 
-  // Other
+  // Accounts
   ENABLE_REGISTRATION: Env.schema.boolean.optional(),
   DEFAULT_ADMIN_EMAIL: Env.schema.string.optional(),
   DEFAULT_ADMIN_PASSWORD: Env.schema.string.optional(),
 
-  // Drive Storage
-  DRIVE_DISK: Env.schema.enum(['fs', 's3'] as const),
-  AWS_ACCESS_KEY_ID: Env.schema.string(),
-  AWS_SECRET_ACCESS_KEY: Env.schema.string(),
-  AWS_REGION: Env.schema.string(),
-  S3_BUCKET: Env.schema.string(),
-
-  /*
-  |----------------------------------------------------------
-  | Variables for configuring ally package
-  |----------------------------------------------------------
-  */
+  // OAuth (ally)
   GOOGLE_CLIENT_ID: Env.schema.string(),
   GOOGLE_CLIENT_SECRET: Env.schema.string(),
   GOOGLE_CALLBACK_URL: Env.schema.string.optional(),
 
-  /*
-  |--------------------------------------------------------------------------
-  | WAHA (WhatsApp API)
-  |--------------------------------------------------------------------------
-  */
-  WAHA_GOWS_PORT: Env.schema.number(),
-  WAHA_GOWS_WORKER_ID: Env.schema.string(),
-  WAHA_GOWS_API_KEY: Env.schema.string(),
+  // WAHA (WhatsApp HTTP API, GOWS engine)
   WAHA_HOST: Env.schema.string(),
+  WAHA_GOWS_API_KEY: Env.schema.string(),
   WAHA_WEBHOOK_SECRET: Env.schema.string(),
-  WHATSAPP_SESSIONS_POSTGRESQL_URL: Env.schema.string(),
+  // Base URL WAHA posts webhooks to. WAHA runs in docker, so when the app runs
+  // on the host this is http://host.docker.internal:3333, not localhost.
+  WAHA_WEBHOOK_BASE_URL: Env.schema.string.optional(),
+
+  // Meta WhatsApp Cloud API (WABA)
+  META_APP_SECRET: Env.schema.string.optional(),
+  META_WEBHOOK_VERIFY_TOKEN: Env.schema.string.optional(),
+  META_GRAPH_API_VERSION: Env.schema.string.optional(),
 })

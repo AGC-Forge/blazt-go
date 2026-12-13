@@ -1,26 +1,13 @@
-# Build context = repo root (used by the web image). Keep it lean.
-.git
-.github
-.gitignore
-.trae
-.vscode
-.idea
-**/node_modules
-**/tmp
-**/*.exe
-**/*.log
-**/build
-**/coverage
-**/.cache
-**/.turbo
-apps/web/.env
-apps/web/.env.*
-apps/web/storage
-apps/web/tests
-apps/web/test-results
-# Sibling apps build in their own contexts — not needed for the web image
-apps/mobile
-docs
-*.md
+# Build context = web/. Keep it lean; secrets stay out of the image.
+node_modules
+build
+tmp
+storage
+coverage
+*.log
 .env
 .env.*
+!.env.example
+.vscode
+.idea
+public/assets

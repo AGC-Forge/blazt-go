@@ -11,6 +11,7 @@ export const controllers = {
     Dashboard: () => import('#controllers/app/dashboard_controller'),
     Devices: () => import('#controllers/app/devices_controller'),
     Profile: () => import('#controllers/app/profile_controller'),
+    Realtime: () => import('#controllers/app/realtime_controller'),
     Senders: () => import('#controllers/app/senders_controller'),
     Settings: () => import('#controllers/app/settings_controller'),
     Tools: () => import('#controllers/app/tools_controller'),

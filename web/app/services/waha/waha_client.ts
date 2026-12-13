@@ -173,7 +173,7 @@ class WahaClient {
 
   /** Confirm passkey pairing (only needed for the manual code case). */
   async requestPasskeyConfirmation(sessionName: string) {
-    return this.#request('POST ', `/api/${sessionName}/auth/passkey/confirm`)
+    return this.#request('POST', `/api/${sessionName}/auth/passkey/confirm`)
   }
 
   async sendText(session: string, chatId: string, text: string, replyTo?: string) {

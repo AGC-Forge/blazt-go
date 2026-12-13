@@ -8,19 +8,6 @@ import type { routes } from './index.ts'
 export type ParamValue = string | number | bigint | boolean
 
 export interface Registry {
-  'drive.fs.serve': {
-    methods: ["GET","HEAD"]
-    pattern: '/uploads/*'
-    types: {
-      body: {}
-      paramsTuple: [ParamValue]
-      params: { '*': ParamValue[] }
-      query: {}
-      response: unknown
-      errorResponse: unknown
-      rawResponse: ExtractRawResponse<unknown>
-    }
-  }
   'home': {
     methods: ["GET","HEAD"]
     pattern: '/'
@@ -292,6 +279,45 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/tools_controller').default['index']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/tools_controller').default['index']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/tools_controller').default['index']>>>
+    }
+  }
+  'realtime.token': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/realtime/token'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['token']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['token']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['token']>>>
+    }
+  }
+  'realtime.subscribe': {
+    methods: ["POST"]
+    pattern: '/app/realtime/subscribe'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['subscribe']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['subscribe']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/realtime_controller').default['subscribe']>>>
+    }
+  }
+  'admin.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/admin'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/admin/admin_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/admin/admin_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/admin/admin_controller').default['index']>>>
     }
   }
 }

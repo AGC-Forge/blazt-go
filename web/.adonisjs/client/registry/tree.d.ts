@@ -2,11 +2,6 @@
 import type { routes } from './index.ts'
 
 export interface ApiDefinition {
-  drive: {
-    fs: {
-      serve: typeof routes['drive.fs.serve']
-    }
-  }
   home: typeof routes['home']
   newAccount: {
     create: typeof routes['new_account.create']
@@ -39,5 +34,12 @@ export interface ApiDefinition {
     profile: typeof routes['app.profile']
     sender: typeof routes['app.sender']
     tools: typeof routes['app.tools']
+  }
+  realtime: {
+    token: typeof routes['realtime.token']
+    subscribe: typeof routes['realtime.subscribe']
+  }
+  admin: {
+    index: typeof routes['admin.index']
   }
 }

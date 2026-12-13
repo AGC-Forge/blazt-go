@@ -8,12 +8,6 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
-  'drive.fs.serve': {
-    methods: ["GET","HEAD"],
-    pattern: '/uploads/*',
-    tokens: [[0,"uploads"],[2,"*"]],
-    types: placeholder as Registry['drive.fs.serve']['types'],
-  },
   'home': {
     methods: ["GET","HEAD"],
     pattern: '/',
@@ -139,6 +133,24 @@ const routes = {
     pattern: '/app/tools',
     tokens: [[0,"app"],[0,"tools"]],
     types: placeholder as Registry['app.tools']['types'],
+  },
+  'realtime.token': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/realtime/token',
+    tokens: [[0,"app"],[0,"realtime"],[0,"token"]],
+    types: placeholder as Registry['realtime.token']['types'],
+  },
+  'realtime.subscribe': {
+    methods: ["POST"],
+    pattern: '/app/realtime/subscribe',
+    tokens: [[0,"app"],[0,"realtime"],[0,"subscribe"]],
+    types: placeholder as Registry['realtime.subscribe']['types'],
+  },
+  'admin.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/admin',
+    tokens: [[0,"app"],[0,"admin"]],
+    types: placeholder as Registry['admin.index']['types'],
   },
 } as const satisfies Record<string, AdonisEndpoint>
 

@@ -24,7 +24,8 @@ export const WAHA_STATUS_MAP: Record<string, string> = {
 export default class WahaSessionService {
   /** URL WAHA should POST inbound events to for this channel. */
   static webhookUrl(channel: Channel): string {
-    const base = env.get(env.get('APP_URL', 'http://localhost:3333'))
+    // WAHA runs inside docker, so it needs an address it can reach (not localhost).
+    const base = (env.get('WAHA_WEBHOOK_BASE_URL') ?? env.get('APP_URL')).replace(/\/+$/, '')
     return `${base}/webhooks/waha/${channel.id}`
   }
 

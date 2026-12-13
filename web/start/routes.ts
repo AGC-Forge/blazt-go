@@ -61,5 +61,17 @@ router
     router.get('app/profile', [controllers.app.Profile, 'index']).as('app.profile')
     router.get('app/sender', [controllers.app.Senders, 'index']).as('app.sender')
     router.get('app/tools', [controllers.app.Tools, 'index']).as('app.tools')
+
+    router.get('app/realtime/token', [controllers.app.Realtime, 'token']).as('realtime.token')
+    router
+      .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])
+      .as('realtime.subscribe')
   })
   .use([middleware.auth(), middleware.verified()])
+
+router
+  .group(() => {
+    router.get('/', [controllers.admin.Admin, 'index']).as('admin.index')
+  })
+  .prefix('app/admin')
+  .use([middleware.auth(), middleware.verified(), middleware.admin()])

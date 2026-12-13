@@ -30,9 +30,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
       flash: ctx.inertia.always({ error, success }),
       user: ctx.inertia.always(user ? UserTransformer.transform(user) : undefined),
       isAdmin: ctx.inertia.always(user?.isAdmin ?? false),
-      centrifugoUrl: ctx.inertia.always(
-        env.get('CENTRIGUGO_WS_URL', 'ws://localhost:8000/connection/websocket')
-      ),
+      centrifugoUrl: ctx.inertia.always(env.get('CENTRIFUGO_WS_URL')),
       locale: ctx.inertia.always(locale),
       translations: ctx.inertia.always(translations),
       preferences: ctx.inertia.always({ theme }),
