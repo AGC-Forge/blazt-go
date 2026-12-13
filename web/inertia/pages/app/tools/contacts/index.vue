@@ -19,7 +19,9 @@ import GroupDialog from '~/components/contacts/GroupDialog.vue'
 import ImportDialog from '~/components/contacts/ImportDialog.vue'
 import ImportProgress from '~/components/contacts/ImportProgress.vue'
 import WaStatusBadge from '~/components/contacts/WaStatusBadge.vue'
-import { countryName, countryOptions, flag } from '~/components/contacts/countries'
+import { countryName, countryOptions } from '~/components/contacts/countries'
+import CountryFlag from '~/components/CountryFlag.vue'
+import CountrySelect from '~/components/CountrySelect.vue'
 import type {
   ContactFilters,
   ContactGroup,
@@ -414,18 +416,13 @@ function groupName(id: string) {
                 {{ t(`contacts.status.${s}`) }}
               </NativeSelectOption>
             </NativeSelect>
-            <NativeSelect
+            <CountrySelect
               :model-value="filters.country ?? ''"
               class="w-44"
-              @update:model-value="(v) => reload({ country: (v as string) || undefined })"
-            >
-              <NativeSelectOption value="">{{
-                t('contacts.filter.all_countries')
-              }}</NativeSelectOption>
-              <NativeSelectOption v-for="o in usedCountries" :key="o.code" :value="o.code">
-                {{ o.label }}
-              </NativeSelectOption>
-            </NativeSelect>
+              :options="usedCountries"
+              :empty-label="t('contacts.filter.all_countries')"
+              @update:model-value="(v) => reload({ country: v || undefined })"
+            />
             <NativeSelect
               :model-value="filters.optedOut ?? ''"
               class="w-40"
@@ -543,8 +540,12 @@ function groupName(id: string) {
                   </TableCell>
                   <TableCell class="font-mono text-sm tabular-nums">{{ c.phone }}</TableCell>
                   <TableCell class="hidden md:table-cell">
-                    <span v-if="c.country" :title="countryName(c.country, currentLocale)">
-                      {{ flag(c.country) }} {{ c.country }}
+                    <span
+                      v-if="c.country"
+                      class="inline-flex items-center gap-1.5"
+                      :title="countryName(c.country, currentLocale)"
+                    >
+                      <CountryFlag :code="c.country" /> {{ c.country }}
                     </span>
                   </TableCell>
                   <TableCell

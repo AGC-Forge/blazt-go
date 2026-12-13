@@ -2,6 +2,7 @@
 import { api, type ApiError } from '~/composables/useApi'
 import type { ContactGroup, ContactRow } from './types'
 import { countryOptions } from './countries'
+import CountrySelect from '~/components/CountrySelect.vue'
 
 const props = defineProps<{
   contact?: ContactRow | null
@@ -78,11 +79,7 @@ async function submit() {
           <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
             <Field>
               <FieldLabel for="contact-country">{{ t('contacts.field.country') }}</FieldLabel>
-              <NativeSelect id="contact-country" v-model="form.country">
-                <NativeSelectOption v-for="o in options" :key="o.code" :value="o.code">
-                  {{ o.label }}
-                </NativeSelectOption>
-              </NativeSelect>
+              <CountrySelect id="contact-country" v-model="form.country" :options="options" />
             </Field>
             <Field>
               <FieldLabel for="contact-phone">{{ t('contacts.field.phone') }}</FieldLabel>

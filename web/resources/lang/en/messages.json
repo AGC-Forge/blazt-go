@@ -684,5 +684,7 @@
   "home.step.import.desc": "Upload a file and check which numbers are active.",
   "home.step.send.title": "Run a campaign",
   "home.step.send.desc": "Pick a template group and watch the progress live.",
-  "home.footer": "WhatsApp bulk sender for internal teams"
+  "home.footer": "WhatsApp bulk sender for internal teams",
+  "common.select_country": "Choose a country",
+  "common.search_country": "Search country…"
 }

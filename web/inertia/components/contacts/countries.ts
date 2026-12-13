@@ -1,4 +1,4 @@
-/** Flag emoji for an ISO 3166-1 alpha-2 code ("ID" -> 🇮🇩). */
+/** Flag emoji for an ISO 3166-1 alpha-2 code ("ID" -> 🇮🇩). Pages show <CountryFlag> instead. */
 export function flag(code: string | null | undefined): string {
   if (!code || code.length !== 2) return ''
   return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)))
@@ -24,7 +24,7 @@ export function countryName(code: string | null | undefined, locale = 'en'): str
 /** Countries sorted by name for a select, with the most common first. */
 export function countryOptions(codes: string[], locale = 'en', pinned = ['ID']) {
   const all = codes
-    .map((code) => ({ code, label: `${flag(code)} ${countryName(code, locale)}` }))
+    .map((code) => ({ code, label: countryName(code, locale) }))
     .sort((a, b) => a.label.localeCompare(b.label, locale))
   const top = pinned.flatMap((c) => all.filter((o) => o.code === c))
   return [...top, ...all.filter((o) => !pinned.includes(o.code))]

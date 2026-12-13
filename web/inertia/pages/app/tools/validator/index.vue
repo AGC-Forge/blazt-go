@@ -7,6 +7,7 @@ import RunCard from '~/components/validator/RunCard.vue'
 import ResultsDialog from '~/components/validator/ResultsDialog.vue'
 import type { ValidationRun, ValidatorDevice } from '~/components/validator/types'
 import { countryOptions } from '~/components/contacts/countries'
+import CountrySelect from '~/components/CountrySelect.vue'
 import { api, type ApiError } from '~/composables/useApi'
 import { useAlert } from '~/composables/useAlert'
 import { useRealtime } from '~/composables/useRealtime'
@@ -300,11 +301,7 @@ const statCards = computed(() => [
                   <FieldLabel for="v-country">{{
                     t('contacts.import.default_country')
                   }}</FieldLabel>
-                  <NativeSelect id="v-country" v-model="country">
-                    <NativeSelectOption v-for="o in countryList" :key="o.code" :value="o.code">{{
-                      o.label
-                    }}</NativeSelectOption>
-                  </NativeSelect>
+                  <CountrySelect id="v-country" v-model="country" :options="countryList" />
                 </Field>
               </TabsContent>
             </Tabs>

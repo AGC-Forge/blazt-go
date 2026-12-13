@@ -684,5 +684,7 @@
   "home.step.import.desc": "Upload file dan cek nomor yang aktif.",
   "home.step.send.title": "Jalankan campaign",
   "home.step.send.desc": "Pilih grup template dan pantau progresnya secara langsung.",
-  "home.footer": "WhatsApp bulk sender untuk tim internal"
+  "home.footer": "WhatsApp bulk sender untuk tim internal",
+  "common.select_country": "Pilih negara",
+  "common.search_country": "Cari negara…"
 }
