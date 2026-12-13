@@ -684,6 +684,149 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/validator_controller').default['destroy']>>>
     }
   }
+  'templates.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/templates'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['index']>>>
+    }
+  }
+  'templates.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').templateValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').templateValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.uploads.create': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates/uploads'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').uploadValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').uploadValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['createUpload']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['createUpload']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['createUpload']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.uploads.complete': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates/uploads/:id/complete'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['completeUpload']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['completeUpload']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['completeUpload']>>>
+    }
+  }
+  'templates.waba.sync': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates/waba/sync'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').syncWabaValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').syncWabaValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['syncWaba']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['syncWaba']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['syncWaba']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.groups.store': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates/groups'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').templateGroupValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').templateGroupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['storeGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['storeGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['storeGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.groups.update': {
+    methods: ["PATCH"]
+    pattern: '/app/tools/templates/groups/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').templateGroupValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').templateGroupValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['updateGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['updateGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['updateGroup']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.groups.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/tools/templates/groups/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroyGroup']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroyGroup']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroyGroup']>>>
+    }
+  }
+  'templates.duplicate': {
+    methods: ["POST"]
+    pattern: '/app/tools/templates/:id/duplicate'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['duplicate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['duplicate']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['duplicate']>>>
+    }
+  }
+  'templates.update': {
+    methods: ["PATCH"]
+    pattern: '/app/tools/templates/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/template').templateValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/template').templateValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'templates.destroy': {
+    methods: ["DELETE"]
+    pattern: '/app/tools/templates/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroy']>>>
+    }
+  }
   'realtime.token': {
     methods: ["GET","HEAD"]
     pattern: '/app/realtime/token'

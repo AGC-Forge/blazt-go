@@ -53,6 +53,16 @@ export default class MinioService {
     await minioClient.removeObject(MINIO_BUCKET, key)
   }
 
+  /** Size and type of an object, or null when it does not exist. */
+  static async stat(key: string): Promise<{ size: number; contentType: string | null } | null> {
+    try {
+      const stat = await minioClient.statObject(MINIO_BUCKET, key)
+      return { size: stat.size, contentType: stat.metaData?.['content-type'] ?? null }
+    } catch {
+      return null
+    }
+  }
+
   static async objectExists(key: string): Promise<boolean> {
     try {
       await minioClient.statObject(MINIO_BUCKET, key)

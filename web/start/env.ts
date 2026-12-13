@@ -106,4 +106,6 @@ export default await Env.create(new URL('../', import.meta.url), {
   META_APP_SECRET: Env.schema.string.optional(),
   META_WEBHOOK_VERIFY_TOKEN: Env.schema.string.optional(),
   META_GRAPH_API_VERSION: Env.schema.string.optional(),
+  // Graph API origin; only changed to point tests at a mock.
+  META_GRAPH_URL: Env.schema.string.optional({ format: 'url', tld: false }),
 })

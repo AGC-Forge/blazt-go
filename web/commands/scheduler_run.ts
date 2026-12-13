@@ -20,6 +20,7 @@ export default class SchedulerRun extends BaseCommand {
     const { QUEUES } = await import('#services/queue/queues')
     const { default: DeviceService } = await import('#services/devices/device_service')
     const { default: ValidationService } = await import('#services/validator/validation_service')
+    const { default: MediaService } = await import('#services/templates/media_service')
 
     await rabbitmq.ready()
     let stopped = false
@@ -48,10 +49,11 @@ export default class SchedulerRun extends BaseCommand {
         lastHeartbeat = Date.now()
         DeviceService.syncAllWaha().catch(() => {})
       }
-      // Hourly: drop validation results older than 7 days.
+      // Hourly: drop old validation results, sweep unused/undeleted media.
       if (Date.now() - lastCleanup > CLEANUP_MS) {
         lastCleanup = Date.now()
         ValidationService.cleanup().catch(() => {})
+        MediaService.sweep().catch(() => {})
       }
       timer = setTimeout(loop, TICK_MS)
     }

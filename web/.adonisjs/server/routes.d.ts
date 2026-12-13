@@ -56,6 +56,17 @@ export type ScannedRoutes = {
     'validator.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.saveActive': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.index': { paramsTuple?: []; params?: {} }
+    'templates.store': { paramsTuple?: []; params?: {} }
+    'templates.uploads.create': { paramsTuple?: []; params?: {} }
+    'templates.uploads.complete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.waba.sync': { paramsTuple?: []; params?: {} }
+    'templates.groups.store': { paramsTuple?: []; params?: {} }
+    'templates.groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.duplicate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
@@ -83,6 +94,7 @@ export type ScannedRoutes = {
     'validator.index': { paramsTuple?: []; params?: {} }
     'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.index': { paramsTuple?: []; params?: {} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -109,6 +121,7 @@ export type ScannedRoutes = {
     'validator.index': { paramsTuple?: []; params?: {} }
     'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.index': { paramsTuple?: []; params?: {} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
   }
@@ -136,18 +149,28 @@ export type ScannedRoutes = {
     'validator.cancel': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.resume': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.saveActive': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.store': { paramsTuple?: []; params?: {} }
+    'templates.uploads.create': { paramsTuple?: []; params?: {} }
+    'templates.uploads.complete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.waba.sync': { paramsTuple?: []; params?: {} }
+    'templates.groups.store': { paramsTuple?: []; params?: {} }
+    'templates.duplicate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'devices.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.groups.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'devices.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'contacts.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.groups.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'templates.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

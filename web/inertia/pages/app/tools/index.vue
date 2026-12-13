@@ -9,7 +9,7 @@ const { t } = useTrans()
 const tools = [
   { key: 'contacts', href: '/app/tools/contacts', icon: BookUser, ready: true },
   { key: 'validator', href: '/app/tools/validator', icon: ShieldCheck, ready: true },
-  { key: 'templates', href: null, icon: LayoutTemplate, ready: false },
+  { key: 'templates', href: '/app/tools/templates', icon: LayoutTemplate, ready: true },
 ]
 </script>
 

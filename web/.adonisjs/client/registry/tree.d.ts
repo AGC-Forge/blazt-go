@@ -79,6 +79,25 @@ export interface ApiDefinition {
     saveActive: typeof routes['validator.saveActive']
     destroy: typeof routes['validator.destroy']
   }
+  templates: {
+    index: typeof routes['templates.index']
+    store: typeof routes['templates.store']
+    uploads: {
+      create: typeof routes['templates.uploads.create']
+      complete: typeof routes['templates.uploads.complete']
+    }
+    waba: {
+      sync: typeof routes['templates.waba.sync']
+    }
+    groups: {
+      store: typeof routes['templates.groups.store']
+      update: typeof routes['templates.groups.update']
+      destroy: typeof routes['templates.groups.destroy']
+    }
+    duplicate: typeof routes['templates.duplicate']
+    update: typeof routes['templates.update']
+    destroy: typeof routes['templates.destroy']
+  }
   realtime: {
     token: typeof routes['realtime.token']
     subscribe: typeof routes['realtime.subscribe']

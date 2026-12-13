@@ -129,6 +129,23 @@ router
       })
       .prefix('app/tools/validator')
 
+    router
+      .group(() => {
+        const T = controllers.app.Templates
+        router.get('/', [T, 'index']).as('templates.index')
+        router.post('/', [T, 'store']).as('templates.store')
+        router.post('uploads', [T, 'createUpload']).as('templates.uploads.create')
+        router.post('uploads/:id/complete', [T, 'completeUpload']).as('templates.uploads.complete')
+        router.post('waba/sync', [T, 'syncWaba']).as('templates.waba.sync')
+        router.post('groups', [T, 'storeGroup']).as('templates.groups.store')
+        router.patch('groups/:id', [T, 'updateGroup']).as('templates.groups.update')
+        router.delete('groups/:id', [T, 'destroyGroup']).as('templates.groups.destroy')
+        router.post(':id/duplicate', [T, 'duplicate']).as('templates.duplicate')
+        router.patch(':id', [T, 'update']).as('templates.update')
+        router.delete(':id', [T, 'destroy']).as('templates.destroy')
+      })
+      .prefix('app/tools/templates')
+
     router.get('app/realtime/token', [controllers.app.Realtime, 'token']).as('realtime.token')
     router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])

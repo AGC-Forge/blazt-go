@@ -150,6 +150,62 @@ export class ContactSchema extends BaseModel {
   declare waStatus: string
 }
 
+export class MediaFileSchema extends BaseModel {
+  static $columns = ['bucket', 'createdAt', 'id', 'kind', 'mime', 'objectKey', 'originalName', 'size', 'status', 'updatedAt', 'userId'] as const
+  $columns = MediaFileSchema.$columns
+  @column()
+  declare bucket: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare kind: string
+  @column()
+  declare mime: string
+  @column()
+  declare objectKey: string
+  @column()
+  declare originalName: string | null
+  @column()
+  declare size: bigint | number
+  @column()
+  declare status: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class MessageTemplateSchema extends BaseModel {
+  static $columns = ['body', 'createdAt', 'groupId', 'id', 'mediaFileId', 'name', 'poll', 'type', 'updatedAt', 'userId', 'wabaParams', 'wabaTemplateId'] as const
+  $columns = MessageTemplateSchema.$columns
+  @column()
+  declare body: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare groupId: string
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare mediaFileId: string | null
+  @column()
+  declare name: string
+  @column()
+  declare poll: any | null
+  @column()
+  declare type: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+  @column()
+  declare wabaParams: any | null
+  @column()
+  declare wabaTemplateId: string | null
+}
+
 export class OauthProviderSchema extends BaseModel {
   static $columns = ['accessToken', 'createdAt', 'id', 'providerId', 'providerName', 'updatedAt', 'userId'] as const
   $columns = OauthProviderSchema.$columns
@@ -184,6 +240,23 @@ export class RoleSchema extends BaseModel {
   declare name: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class TemplateGroupSchema extends BaseModel {
+  static $columns = ['createdAt', 'description', 'id', 'name', 'updatedAt', 'userId'] as const
+  $columns = TemplateGroupSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare description: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
 }
 
 export class UserSchema extends BaseModel {
@@ -271,4 +344,31 @@ export class ValidationRunSchema extends BaseModel {
   declare updatedAt: DateTime | null
   @column()
   declare userId: string
+}
+
+export class WabaTemplateSchema extends BaseModel {
+  static $columns = ['category', 'channelId', 'components', 'createdAt', 'id', 'language', 'metaId', 'name', 'status', 'syncedAt', 'updatedAt'] as const
+  $columns = WabaTemplateSchema.$columns
+  @column()
+  declare category: string | null
+  @column()
+  declare channelId: string
+  @column()
+  declare components: any
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare language: string
+  @column()
+  declare metaId: string
+  @column()
+  declare name: string
+  @column()
+  declare status: string
+  @column.dateTime()
+  declare syncedAt: DateTime
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 }

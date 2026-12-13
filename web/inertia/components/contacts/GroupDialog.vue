@@ -2,7 +2,10 @@
 import { api, type ApiError } from '~/composables/useApi'
 import type { ContactGroup } from './types'
 
-const props = defineProps<{ group?: ContactGroup | null }>()
+const props = withDefaults(defineProps<{ group?: ContactGroup | null; endpoint?: string }>(), {
+  group: null,
+  endpoint: '/app/tools/contacts/groups',
+})
 const open = defineModel<boolean>('open', { default: false })
 const emit = defineEmits<{ saved: [group: ContactGroup] }>()
 const { t } = useTrans()
@@ -27,11 +30,8 @@ async function submit() {
   try {
     const body = { name: form.name, description: form.description || undefined }
     const res = props.group
-      ? await api.patch<{ group: ContactGroup }>(
-          `/app/tools/contacts/groups/${props.group.id}`,
-          body
-        )
-      : await api.post<{ group: ContactGroup }>('/app/tools/contacts/groups', body)
+      ? await api.patch<{ group: ContactGroup }>(`${props.endpoint}/${props.group.id}`, body)
+      : await api.post<{ group: ContactGroup }>(props.endpoint, body)
     open.value = false
     emit('saved', { ...res.group, count: res.group.count ?? props.group?.count ?? 0 })
   } catch (e) {

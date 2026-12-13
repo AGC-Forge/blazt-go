@@ -15,6 +15,7 @@ export const controllers = {
     Realtime: () => import('#controllers/app/realtime_controller'),
     Senders: () => import('#controllers/app/senders_controller'),
     Settings: () => import('#controllers/app/settings_controller'),
+    Templates: () => import('#controllers/app/templates_controller'),
     Tools: () => import('#controllers/app/tools_controller'),
     Validator: () => import('#controllers/app/validator_controller'),
   },

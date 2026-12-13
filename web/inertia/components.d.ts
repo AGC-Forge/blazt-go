@@ -236,6 +236,7 @@ declare module 'vue' {
     Marker: typeof import('./components/ui/marker/Marker.vue')['default']
     MarkerContent: typeof import('./components/ui/marker/MarkerContent.vue')['default']
     MarkerIcon: typeof import('./components/ui/marker/MarkerIcon.vue')['default']
+    MediaUpload: typeof import('./components/templates/MediaUpload.vue')['default']
     Menubar: typeof import('./components/ui/menubar/Menubar.vue')['default']
     MenubarCheckboxItem: typeof import('./components/ui/menubar/MenubarCheckboxItem.vue')['default']
     MenubarContent: typeof import('./components/ui/menubar/MenubarContent.vue')['default']
@@ -412,6 +413,7 @@ declare module 'vue' {
     TagsInputItem: typeof import('./components/ui/tags-input/TagsInputItem.vue')['default']
     TagsInputItemDelete: typeof import('./components/ui/tags-input/TagsInputItemDelete.vue')['default']
     TagsInputItemText: typeof import('./components/ui/tags-input/TagsInputItemText.vue')['default']
+    TemplateDialog: typeof import('./components/templates/TemplateDialog.vue')['default']
     Textarea: typeof import('./components/ui/textarea/Textarea.vue')['default']
     ThemeToggle: typeof import('./components/ThemeToggle.vue')['default']
     Toggle: typeof import('./components/ui/toggle/Toggle.vue')['default']
@@ -431,5 +433,6 @@ declare module 'vue' {
     TraceTitle: typeof import('./components/ui/trace/TraceTitle.vue')['default']
     VisuallyHidden: typeof import('./components/VisuallyHidden.vue')['default']
     WaStatusBadge: typeof import('./components/contacts/WaStatusBadge.vue')['default']
+    WhatsAppPreview: typeof import('./components/templates/WhatsAppPreview.vue')['default']
   }
 }
