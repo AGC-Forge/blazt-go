@@ -486,5 +486,9 @@
   "settings.failures.pause_offline": "Pause when every device is offline",
   "settings.failures.resume_online": "Resume automatically when a device is back",
   "settings.optout.enabled": "Opt out contacts who reply with",
-  "settings.optout.help": "Comma separated. The reply must be exactly one of these words."
+  "settings.optout.help": "Comma separated. The reply must be exactly one of these words.",
+  "sender.run.outside_hours": "Outside sending hours ({start}–{end}, {timezone}). The campaign starts now but the first message goes out {when}.",
+  "sender.run.today_at": "today at {time}",
+  "sender.run.tomorrow_at": "on {date} at {time}",
+  "sender.recipients.resumes_at": "Sending starts at {time}."
 }

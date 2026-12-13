@@ -24,6 +24,8 @@ const props = defineProps<{
     hoursEnabled: boolean
     hoursStart: string
     hoursEnd: string
+    timezone: string
+    nextStartAt: string | null
   }
 }>()
 

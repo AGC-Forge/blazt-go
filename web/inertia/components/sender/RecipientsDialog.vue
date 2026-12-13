@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Search } from '@lucide/vue'
+import { Clock, Search } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import { api, type ApiError } from '~/composables/useApi'
 import type { Campaign, Recipient } from './types'
@@ -69,8 +69,6 @@ watch(
   }
 )
 
-const tabs = ['', 'pending', 'sent', 'delivered', 'read', 'failed', 'skipped']
-const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b, 0))
 const time = (v: string | null) =>
   v
     ? new Date(v).toLocaleString([], {
@@ -80,6 +78,17 @@ const time = (v: string | null) =>
         minute: '2-digit',
       })
     : '-'
+
+const waiting = computed(() => {
+  const c = props.campaign
+  if (!c?.pauseReason || !['running', 'paused'].includes(c.status)) return null
+  const reason = t(`sender.reason.${c.pauseReason}`)
+  if (c.status !== 'running' || !c.nextSendAt) return reason
+  return `${reason} ${t('sender.recipients.resumes_at', { time: time(c.nextSendAt) })}`
+})
+
+const tabs = ['', 'pending', 'sent', 'delivered', 'read', 'failed', 'skipped']
+const total = computed(() => Object.values(counts.value).reduce((a, b) => a + b, 0))
 </script>
 
 <template>
@@ -90,6 +99,17 @@ const time = (v: string | null) =>
         <DialogDescription>{{ t('sender.recipients.desc') }}</DialogDescription>
       </DialogHeader>
 
+      <p
+        v-if="waiting"
+        class="flex items-start gap-1.5 rounded-md p-2 text-sm"
+        :class="
+          campaign?.status === 'paused'
+            ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
+            : 'bg-muted text-muted-foreground'
+        "
+      >
+        <Clock class="mt-0.5 h-4 w-4 shrink-0" /> {{ waiting }}
+      </p>
       <div class="flex flex-wrap items-center gap-1">
         <Button
           v-for="tab in tabs"

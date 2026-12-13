@@ -486,5 +486,9 @@
   "settings.failures.pause_offline": "Jeda saat semua device offline",
   "settings.failures.resume_online": "Lanjut otomatis saat device online lagi",
   "settings.optout.enabled": "Opt-out kontak yang membalas dengan",
-  "settings.optout.help": "Pisahkan dengan koma. Balasan harus persis salah satu kata ini."
+  "settings.optout.help": "Pisahkan dengan koma. Balasan harus persis salah satu kata ini.",
+  "sender.run.outside_hours": "Di luar jam kirim ({start}–{end}, {timezone}). Campaign tetap dibuat sekarang, tapi pesan pertama baru dikirim {when}.",
+  "sender.run.today_at": "hari ini jam {time}",
+  "sender.run.tomorrow_at": "tanggal {date} jam {time}",
+  "sender.recipients.resumes_at": "Pengiriman mulai {time}."
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Rocket, TriangleAlert } from '@lucide/vue'
+import { Clock, Rocket, TriangleAlert } from '@lucide/vue'
 import { Link } from '@adonisjs/inertia/vue'
 import { api, type ApiError } from '~/composables/useApi'
 import type { Campaign, Option, SenderDevice, TemplateGroupOption } from './types'
@@ -17,6 +17,8 @@ const props = defineProps<{
     hoursEnabled: boolean
     hoursStart: string
     hoursEnd: string
+    timezone: string
+    nextStartAt: string | null
   }
 }>()
 const open = defineModel<boolean>('open', { default: false })
@@ -39,6 +41,7 @@ const audience = ref<{
   notActive: number
   recent: number
   sendable: number
+  nextStartAt?: string | null
 } | null>(null)
 const errors = ref<Record<string, string>>({})
 const error = ref<string | null>(null)
@@ -118,6 +121,18 @@ const estimate = computed(() => {
     : hours < 1
       ? t('sender.run.eta_minutes', { count: Math.max(1, Math.round(hours * 60)) })
       : t('sender.run.eta_hours', { count: Math.round(hours * 10) / 10 })
+})
+
+/** When sending hours are on and it is outside them now: the time sending starts, in the viewer's clock. */
+const waitUntil = computed(() => {
+  const iso = audience.value ? audience.value.nextStartAt : props.defaults.nextStartAt
+  if (!iso) return null
+  const at = new Date(iso)
+  const sameDay = at.toDateString() === new Date().toDateString()
+  const time = at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return sameDay
+    ? t('sender.run.today_at', { time })
+    : t('sender.run.tomorrow_at', { time, date: at.toLocaleDateString() })
 })
 
 const canRun = computed(
@@ -290,7 +305,26 @@ async function submit() {
           <p>
             {{ t('sender.run.summary', { count: recipients.toLocaleString() }) }} {{ estimate }}
           </p>
-          <p v-if="defaults.hoursEnabled" class="text-xs">
+          <p
+            v-if="waitUntil"
+            class="mt-2 flex items-start gap-1.5 rounded-md bg-amber-500/10 p-2 text-xs text-amber-700 dark:text-amber-400"
+          >
+            <Clock class="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              {{
+                t('sender.run.outside_hours', {
+                  start: defaults.hoursStart,
+                  end: defaults.hoursEnd,
+                  timezone: defaults.timezone,
+                  when: waitUntil,
+                })
+              }}
+              <Link href="/app/settings" class="underline">{{
+                t('sender.run.change_settings')
+              }}</Link>
+            </span>
+          </p>
+          <p v-else-if="defaults.hoursEnabled" class="text-xs">
             {{ t('sender.run.hours', { start: defaults.hoursStart, end: defaults.hoursEnd }) }}
             <Link href="/app/settings" class="underline">{{
               t('sender.run.change_settings')

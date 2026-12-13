@@ -96,6 +96,7 @@ const n = (v: number) => (v ?? 0).toLocaleString()
         "
       >
         {{ t(`sender.reason.${campaign.pauseReason}`) }}
+        <template v-if="nextIn"> {{ t('sender.next_in', { time: nextIn }) }}</template>
       </p>
       <p v-else-if="nextIn" class="text-xs text-muted-foreground">
         {{ t('sender.next_in', { time: nextIn }) }}

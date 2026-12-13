@@ -3,7 +3,7 @@ import db from '@adonisjs/lucid/services/db'
 import { errors as lucidErrors } from '@adonisjs/lucid'
 import Campaign from '#models/campaign'
 import Channel from '#models/channel'
-import CampaignService, { CampaignError } from '#services/sender/campaign_service'
+import CampaignService, { CampaignError, nextAllowedTime } from '#services/sender/campaign_service'
 import SenderSettingsService from '#services/sender/sender_settings'
 import { audienceValidator, recipientsValidator, runCampaignValidator } from '#validators/campaign'
 
@@ -73,6 +73,8 @@ export default class SendersController {
         hoursEnabled: settings.hoursEnabled,
         hoursStart: settings.hoursStart,
         hoursEnd: settings.hoursEnd,
+        timezone: settings.timezone,
+        nextStartAt: nextAllowedTime(settings)?.toISO() ?? null,
       },
     })
   }
@@ -81,7 +83,8 @@ export default class SendersController {
     const user = auth.getUserOrFail()
     const { contactGroupIds } = await request.validateUsing(audienceValidator)
     const settings = await SenderSettingsService.get(user.id)
-    return CampaignService.audience(user.id, contactGroupIds, settings)
+    const audience = await CampaignService.audience(user.id, contactGroupIds, settings)
+    return { ...audience, nextStartAt: nextAllowedTime(settings)?.toISO() ?? null }
   }
 
   async store({ request, auth, response, i18n }: HttpContext) {
