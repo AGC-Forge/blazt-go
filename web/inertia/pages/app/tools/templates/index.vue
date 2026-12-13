@@ -324,21 +324,36 @@ const typeClass: Record<string, string> = {
                   <div class="max-h-80 overflow-hidden">
                     <WhatsAppPreview v-bind="cardPreview(tpl)" />
                   </div>
-                  <div class="flex gap-2">
-                    <Button size="sm" variant="outline" @click="openTemplate(tpl)"
-                      ><Pencil class="h-4 w-4" /> {{ t('common.edit') }}</Button
-                    >
-                    <Button size="sm" variant="ghost" @click="duplicate(tpl)"
-                      ><Copy class="h-4 w-4" /> {{ t('templates.duplicate') }}</Button
-                    >
+                  <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
                     <Button
-                      size="icon"
-                      variant="ghost"
-                      class="ml-auto h-8 w-8"
+                      size="xs"
+                      variant="default"
+                      class="flex-1 rounded-e-none focus:z-10"
+                      @click="openTemplate(tpl)"
+                    >
+                      <Pencil class="h-3.5 w-3.5 shrink-0" />
+                      <span class="truncate">{{ t('common.edit') }}</span>
+                    </Button>
+
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      class="flex-1 rounded-none focus:z-10"
+                      @click="duplicate(tpl)"
+                    >
+                      <Copy class="h-3.5 w-3.5 shrink-0" />
+                      <span class="truncate">{{ t('templates.duplicate') }}</span>
+                    </Button>
+
+                    <Button
+                      size="xs"
+                      variant="destructive"
+                      class="shrink-0 rounded-s-none focus:z-10"
                       :aria-label="t('common.delete')"
                       @click="remove(tpl)"
                     >
                       <Trash2 class="h-4 w-4" />
+                      <span class="truncate">{{ t('common.delete') }}</span>
                     </Button>
                   </div>
                 </CardContent>

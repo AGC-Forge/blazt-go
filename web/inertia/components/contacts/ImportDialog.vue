@@ -119,8 +119,8 @@ async function submit() {
           <TabsContent value="text" class="pt-2">
             <Textarea
               v-model="text"
-              rows="8"
-              class="font-mono text-sm"
+              :rows="8"
+              class="font-mono text-sm max-h-37.5 overflow-y-auto resize-none"
               :placeholder="t('contacts.import.text_placeholder')"
             />
             <p class="mt-1 text-xs text-muted-foreground">

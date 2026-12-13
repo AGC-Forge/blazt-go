@@ -54,6 +54,7 @@ const rightItems = navItems.slice(3, 5)
           </Link>
 
           <div class="flex items-center gap-4">
+            <LanguageSwitcher />
             <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
@@ -119,7 +120,7 @@ const rightItems = navItems.slice(3, 5)
     </header>
 
     <main class="container mx-auto flex-1 px-4 pt-20 pb-24 md:pt-32 md:pb-10 overflow-y-auto">
-      <div class="w-full max-w-2xl mx-auto flex flex-col gap-4">
+      <div class="w-full max-w-4xl mx-auto flex flex-col gap-4">
         <slot />
       </div>
     </main>
