@@ -80,6 +80,8 @@ export type ScannedRoutes = {
     'templates.duplicate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'number-generator.index': { paramsTuple?: []; params?: {} }
+    'number-generator.generate': { paramsTuple?: []; params?: {} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
@@ -123,6 +125,7 @@ export type ScannedRoutes = {
     'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.index': { paramsTuple?: []; params?: {} }
+    'number-generator.index': { paramsTuple?: []; params?: {} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
     'admin.users': { paramsTuple?: []; params?: {} }
@@ -162,6 +165,7 @@ export type ScannedRoutes = {
     'validator.results': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'validator.export': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'templates.index': { paramsTuple?: []; params?: {} }
+    'number-generator.index': { paramsTuple?: []; params?: {} }
     'realtime.token': { paramsTuple?: []; params?: {} }
     'admin.index': { paramsTuple?: []; params?: {} }
     'admin.users': { paramsTuple?: []; params?: {} }
@@ -208,6 +212,7 @@ export type ScannedRoutes = {
     'templates.waba.sync': { paramsTuple?: []; params?: {} }
     'templates.groups.store': { paramsTuple?: []; params?: {} }
     'templates.duplicate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'number-generator.generate': { paramsTuple?: []; params?: {} }
     'realtime.subscribe': { paramsTuple?: []; params?: {} }
     'admin.users.impersonate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }

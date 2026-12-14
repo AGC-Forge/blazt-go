@@ -209,6 +209,15 @@ router
       })
       .prefix('app/tools/templates')
 
+    router
+      .group(() => {
+        router.get('/', [controllers.app.NumberGenerators, 'index']).as('number-generator.index')
+        router
+          .post('/', [controllers.app.NumberGenerators, 'generate'])
+          .as('number-generator.generate')
+      })
+      .prefix('app/tools/number-generator')
+
     router.get('app/realtime/token', [controllers.app.Realtime, 'token']).as('realtime.token')
     router
       .post('app/realtime/subscribe', [controllers.app.Realtime, 'subscribe'])

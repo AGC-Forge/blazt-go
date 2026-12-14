@@ -16,6 +16,7 @@ export const controllers = {
     Dashboard: () => import('#controllers/app/dashboard_controller'),
     Devices: () => import('#controllers/app/devices_controller'),
     History: () => import('#controllers/app/history_controller'),
+    NumberGenerators: () => import('#controllers/app/number_generators_controller'),
     Profile: () => import('#controllers/app/profile_controller'),
     Realtime: () => import('#controllers/app/realtime_controller'),
     Senders: () => import('#controllers/app/senders_controller'),

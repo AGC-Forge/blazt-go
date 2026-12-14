@@ -996,6 +996,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/templates_controller').default['destroy']>>>
     }
   }
+  'number-generator.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/app/tools/number-generator'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['index']>>>
+    }
+  }
+  'number-generator.generate': {
+    methods: ["POST"]
+    pattern: '/app/tools/number-generator'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/number_generator').generateNumbersValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/number_generator').generateNumbersValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['generate']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['generate']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/app/number_generators_controller').default['generate']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'realtime.token': {
     methods: ["GET","HEAD"]
     pattern: '/app/realtime/token'

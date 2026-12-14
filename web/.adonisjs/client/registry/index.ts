@@ -464,6 +464,18 @@ const routes = {
     tokens: [[0,"app"],[0,"tools"],[0,"templates"],[1,"id"]],
     types: placeholder as Registry['templates.destroy']['types'],
   },
+  'number-generator.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/app/tools/number-generator',
+    tokens: [[0,"app"],[0,"tools"],[0,"number-generator"]],
+    types: placeholder as Registry['number-generator.index']['types'],
+  },
+  'number-generator.generate': {
+    methods: ["POST"],
+    pattern: '/app/tools/number-generator',
+    tokens: [[0,"app"],[0,"tools"],[0,"number-generator"]],
+    types: placeholder as Registry['number-generator.generate']['types'],
+  },
   'realtime.token': {
     methods: ["GET","HEAD"],
     pattern: '/app/realtime/token',

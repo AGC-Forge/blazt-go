@@ -92,6 +92,9 @@ importers:
       centrifuge:
         specifier: ^5.8.0
         version: 5.8.0
+      class-validator:
+        specifier: ^0.15.1
+        version: 0.15.1
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -101,6 +104,12 @@ importers:
       cn:
         specifier: ^0.5.2
         version: 0.5.2
+      countries-list:
+        specifier: ^3.4.1
+        version: 3.4.1
+      country-code-kit:
+        specifier: ^1.0.5
+        version: 1.0.5
       edge.js:
         specifier: ^6.5.1
         version: 6.5.2
@@ -2187,6 +2196,9 @@ packages:
   citty@0.2.2:
     resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
 
+  class-validator@0.15.1:
+    resolution: {integrity: sha512-LqoS80HBBSCVhz/3KloUly0ovokxpdOLR++Al3J3+dHXWt9sTKlKd4eYtoxhxyUjoe5+UcIM+5k9MIxyBWnRTw==}
+
   class-variance-authority@0.7.1:
     resolution: {integrity: sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==}
 
@@ -2315,6 +2327,12 @@ packages:
   cors@2.8.6:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
+
+  countries-list@3.4.1:
+    resolution: {integrity: sha512-sKLGAZD5EAdzQwQ19vOp/9u33MTjmZ0CkdXPYtp/An6cyIlJ/E8TwGf2FcPe1AnzHO+h7nbTfoHyXIi58Hpa+Q==}
+
+  country-code-kit@1.0.5:
+    resolution: {integrity: sha512-DSnvm8fszL2xFBboEKvG83+NNWZHbhCcldW/TD1z02efH72KmA3VWTJCxv8zqTbBfSaJo+3izsJmxzZGbMdGBQ==}
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -6702,6 +6720,12 @@ snapshots:
 
   citty@0.2.2: {}
 
+  class-validator@0.15.1:
+    dependencies:
+      '@types/validator': 13.15.11
+      libphonenumber-js: 1.13.18
+      validator: 13.15.35
+
   class-variance-authority@0.7.1:
     dependencies:
       clsx: 2.1.1
@@ -6793,6 +6817,10 @@ snapshots:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
+
+  countries-list@3.4.1: {}
+
+  country-code-kit@1.0.5: {}
 
   cross-spawn@7.1.2:
     dependencies:

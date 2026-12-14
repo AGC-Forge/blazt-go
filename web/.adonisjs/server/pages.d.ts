@@ -22,6 +22,7 @@ declare module '@adonisjs/inertia/types' {
     'app/settings/index': ExtractProps<(typeof import('../../inertia/pages/app/settings/index.vue'))['default']>
     'app/tools/contacts/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/contacts/index.vue'))['default']>
     'app/tools/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/index.vue'))['default']>
+    'app/tools/number-generator/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/number-generator/index.vue'))['default']>
     'app/tools/templates/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/templates/index.vue'))['default']>
     'app/tools/validator/index': ExtractProps<(typeof import('../../inertia/pages/app/tools/validator/index.vue'))['default']>
     'auth/forgot-password': ExtractProps<(typeof import('../../inertia/pages/auth/forgot-password.vue'))['default']>

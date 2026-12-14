@@ -119,6 +119,10 @@ export interface ApiDefinition {
     update: typeof routes['templates.update']
     destroy: typeof routes['templates.destroy']
   }
+  numberGenerator: {
+    index: typeof routes['number-generator.index']
+    generate: typeof routes['number-generator.generate']
+  }
   realtime: {
     token: typeof routes['realtime.token']
     subscribe: typeof routes['realtime.subscribe']
