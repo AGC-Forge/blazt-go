@@ -24,6 +24,8 @@
   "field.full_name": "Full Name",
   "field.email": "Email",
   "field.password": "Password",
+  "field.current_password": "Current Password",
+  "field.new_password": "New Password",
   "field.confirm_password": "Confirm Password",
   "field.business_name": "Business Name",
   "field.phone": "Phone Number",
@@ -111,6 +113,7 @@
   "common.error": "Something went wrong",
   "common.copy_all": "Copy all",
   "common.copied": "Copied",
+  "common.change": "Change",
   "tools.title": "Tools",
   "tools.description": "Contacts, number validation and message templates.",
   "tools.contacts.title": "Contacts",
@@ -702,5 +705,11 @@
   "home.step.send.desc": "Pick a template group and watch the progress live.",
   "home.footer": "WhatsApp bulk sender for internal teams",
   "common.select_country": "Choose a country",
-  "common.search_country": "Search country…"
+  "common.search_country": "Search country…",
+  "profile.title": "Profile",
+  "profile.description": "Manage your profile information and preferences.",
+  "profile.update.profile.title": "Update Profile",
+  "profile.update.profile.description": "Update the section of your account profile",
+  "profile.update.password.title": "Change Password",
+  "profile.update.password.description": "Change your Account password"
 }

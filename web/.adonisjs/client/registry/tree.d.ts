@@ -64,6 +64,10 @@ export interface ApiDefinition {
   settings: {
     sender: typeof routes['settings.sender']
   }
+  profile: {
+    update: typeof routes['profile.update']
+    password: typeof routes['profile.password']
+  }
   sender: {
     audience: typeof routes['sender.audience']
     store: typeof routes['sender.store']

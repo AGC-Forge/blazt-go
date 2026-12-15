@@ -230,6 +230,18 @@ const routes = {
     tokens: [[0,"app"],[0,"profile"]],
     types: placeholder as Registry['app.profile']['types'],
   },
+  'profile.update': {
+    methods: ["PUT"],
+    pattern: '/profile',
+    tokens: [[0,"profile"]],
+    types: placeholder as Registry['profile.update']['types'],
+  },
+  'profile.password': {
+    methods: ["PUT"],
+    pattern: '/profile/password',
+    tokens: [[0,"profile"],[0,"password"]],
+    types: placeholder as Registry['profile.password']['types'],
+  },
   'app.sender': {
     methods: ["GET","HEAD"],
     pattern: '/app/sender',

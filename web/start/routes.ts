@@ -126,6 +126,11 @@ router
       .put('app/settings/sender', [controllers.app.Settings, 'updateSender'])
       .as('settings.sender')
     router.get('app/profile', [controllers.app.Profile, 'index']).as('app.profile')
+    router.put('/profile', [controllers.app.Profile, 'updateProfile']).as('profile.update')
+    router
+      .put('/profile/password', [controllers.app.Profile, 'updatePassword'])
+      .as('profile.password')
+
     router.get('app/sender', [controllers.app.Senders, 'index']).as('app.sender')
     router
       .group(() => {

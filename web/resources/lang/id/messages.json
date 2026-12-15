@@ -24,6 +24,8 @@
   "field.full_name": "Nama Lengkap",
   "field.email": "Email",
   "field.password": "Kata Sandi",
+  "field.current_password": "Kata Sandi Saat Ini",
+  "field.new_password": "Kata Sandi Baru",
   "field.confirm_password": "Konfirmasi Kata Sandi",
   "field.business_name": "Nama Bisnis",
   "field.phone": "Nomor Telepon",
@@ -111,6 +113,7 @@
   "common.error": "Terjadi kesalahan",
   "common.copy_all": "Salin Semua",
   "common.copied": "Disalin",
+  "common.change": "Ubah",
   "tools.title": "Tools",
   "tools.description": "Kontak, validasi nomor, dan template pesan.",
   "tools.contacts.title": "Kontak",
@@ -702,5 +705,11 @@
   "home.step.send.desc": "Pilih grup template dan pantau progresnya secara langsung.",
   "home.footer": "WhatsApp bulk sender untuk tim internal",
   "common.select_country": "Pilih negara",
-  "common.search_country": "Cari negara…"
+  "common.search_country": "Cari negara…",
+  "profile.title": "Profil",
+  "profile.description": "Kelola informasi profil dan preferensi Anda.",
+  "profile.update.profile.title": "Perbarui Profil",
+  "profile.update.profile.description": "Perbarui bagian dari profil akun Anda",
+  "profile.update.password.title": "Ubah Kata Sandi",
+  "profile.update.password.description": "Ubah kata sandi akun Anda"
 }

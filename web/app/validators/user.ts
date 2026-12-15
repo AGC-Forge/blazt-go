@@ -46,7 +46,7 @@ export const deleteUsersValidator = vine.create({
   ids: vine.array(vine.number().positive()).minLength(1),
 })
 
-export const updateOwnProfiileValidator = (userId: number) =>
+export const updateOwnProfiileValidator = (userId: string) =>
   vine.create({
     fullName: vine.string().trim().nullable(),
     email: email().unique({
@@ -58,6 +58,13 @@ export const updateOwnProfiileValidator = (userId: number) =>
       },
     }),
   })
+
+export const updatePasswordValidator = vine.create({
+  currentPassword: vine.string(),
+  password: vine.string().minLength(8).maxLength(32).confirmed({
+    confirmationField: 'passwordConfirmation',
+  }),
+})
 
 export const updateProfilePasswordValidator = vine.create({
   password: password().confirmed({ confirmationField: 'passwordConfirmation' }),

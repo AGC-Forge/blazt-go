@@ -5,6 +5,9 @@ import { toast, Toaster } from 'vue-sonner'
 import { CircleAlert, CircleCheck } from '@lucide/vue'
 
 const page = usePage()
+const mode = useColorMode()
+
+const currentTheme = computed(() => mode.state.value)
 
 watch(
   () => page.url,
@@ -22,12 +25,18 @@ watch(
 </script>
 
 <template>
-  <Toaster position="top-center" :toast-options="{ unstyled: true }">
+  <Toaster
+    rich-colors
+    position="top-center"
+    :toast-options="{ unstyled: false }"
+    :theme="currentTheme"
+  />
+  <!-- <Toaster position="top-center" :toast-options="{ unstyled: true }">
     <template #success-icon>
       <CircleCheck :size="18" :stroke-width="1.8" />
     </template>
     <template #error-icon>
       <CircleAlert :size="18" :stroke-width="1.8" />
     </template>
-  </Toaster>
+  </Toaster> -->
 </template>

@@ -41,6 +41,8 @@ export type ScannedRoutes = {
     'app.settings': { paramsTuple?: []; params?: {} }
     'settings.sender': { paramsTuple?: []; params?: {} }
     'app.profile': { paramsTuple?: []; params?: {} }
+    'profile.update': { paramsTuple?: []; params?: {} }
+    'profile.password': { paramsTuple?: []; params?: {} }
     'app.sender': { paramsTuple?: []; params?: {} }
     'sender.audience': { paramsTuple?: []; params?: {} }
     'sender.store': { paramsTuple?: []; params?: {} }
@@ -235,6 +237,8 @@ export type ScannedRoutes = {
   }
   PUT: {
     'settings.sender': { paramsTuple?: []; params?: {} }
+    'profile.update': { paramsTuple?: []; params?: {} }
+    'profile.password': { paramsTuple?: []; params?: {} }
     'admin.settings.update': { paramsTuple?: []; params?: {} }
   }
 }
