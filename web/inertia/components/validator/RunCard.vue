@@ -49,7 +49,10 @@ const statusClass = computed(
       <div class="flex flex-col gap-1">
         <Progress :model-value="percent" />
         <div class="flex justify-between text-xs text-muted-foreground tabular-nums">
-          <span>{{ (run.processed ?? 0).toLocaleString() }} / {{ (run.total ?? 0).toLocaleString() }}</span>
+          <span
+            >{{ (run.processed ?? 0).toLocaleString() }} /
+            {{ (run.total ?? 0).toLocaleString() }}</span
+          >
           <span>{{ percent }}%</span>
         </div>
       </div>
@@ -59,7 +62,8 @@ const statusClass = computed(
           >{{ t('validator.result.active') }}: {{ (run.activeCount ?? 0).toLocaleString() }}</span
         >
         <span class="text-red-600 dark:text-red-400"
-          >{{ t('validator.result.inactive') }}: {{ (run.inactiveCount ?? 0).toLocaleString() }}</span
+          >{{ t('validator.result.inactive') }}:
+          {{ (run.inactiveCount ?? 0).toLocaleString() }}</span
         >
         <span v-if="run.errorCount" class="text-amber-600 dark:text-amber-400"
           >{{ t('validator.result.error') }}: {{ run.errorCount }}</span

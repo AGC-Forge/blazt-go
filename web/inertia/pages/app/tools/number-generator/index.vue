@@ -10,22 +10,57 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Spinner } from '~/components/ui/spinner'
 import CountrySelect from '~/components/CountrySelect.vue'
 import CountryFlag from '~/components/CountryFlag.vue'
 
-const props = defineProps<{ countries: string[] }>()
+interface ProviderOption {
+  key: string
+  label: string
+}
+
+const props = defineProps<{
+  countries: string[]
+  providersByCountry: Record<string, ProviderOption[]>
+}>()
 
 const { t, currentLocale } = useTrans()
 
-const form = reactive({ country: 'ID', count: 10 })
+const form = reactive({
+  country: 'ID',
+  count: 10,
+  provider: '' as string,
+})
 
 const generatedNumbers = ref<string[]>([])
 const activeCountry = ref<string>('ID')
+const activeProvider = ref<string | null>(null)
 const isLoading = ref(false)
 const errors = ref<Record<string, string>>({})
 const copied = ref<string | null>(null) // nomor yang baru dicopy (untuk feedback tombol)
 
+const availableProviders = computed<ProviderOption[]>(() => {
+  return props.providersByCountry?.[form.country] ?? []
+})
+
+const hasProviders = computed(() => availableProviders.value.length > 0)
+
 const options = computed(() => countryOptions(props.countries, currentLocale.value))
+
+watch(
+  () => form.country,
+  () => {
+    form.provider = ''
+  }
+)
 
 const submit = async () => {
   isLoading.value = true
@@ -33,12 +68,21 @@ const submit = async () => {
   errors.value = {}
 
   try {
-    const data = await api.post<{ numbers: string[]; country: string }>(
-      '/app/tools/number-generator',
-      { country: form.country, count: form.count }
-    )
+    const body: Record<string, unknown> = {
+      country: form.country,
+      count: form.count,
+    }
+    if (form.provider) body.provider = form.provider
+
+    const data = await api.post<{
+      numbers: string[]
+      country: string
+      provider?: string
+    }>('/app/tools/number-generator', body)
+
     generatedNumbers.value = data.numbers
     activeCountry.value = data.country
+    activeProvider.value = data.provider ?? null
     toast.success(`Generated ${data.numbers.length} numbers`)
   } catch (error) {
     if (error instanceof ApiError) {
@@ -113,6 +157,42 @@ const copyAll = async () => {
                 </p>
               </Field>
 
+              <Field v-if="hasProviders">
+                <FieldLabel for="provider">
+                  {{ t('contacts.field.provider') }} ({{ t('field.optional') }})
+                </FieldLabel>
+                <Select
+                  id="provider"
+                  v-model="form.provider"
+                  :disabled="isLoading"
+                  @update:model-value="
+                    (val) => {
+                      if (val === 'none') {
+                        form.provider = ''
+                      }
+                      form.provider = val as string
+                    }
+                  "
+                >
+                  <SelectTrigger class="w-full rounded-md border px-3 py-2 text-sm">
+                    <SelectValue :placeholder="t('contacts.field.select_provider')" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="none">
+                        — {{ t('contacts.field.any_provider') }} —
+                      </SelectItem>
+                      <SelectItem v-for="p in availableProviders" :key="p.key" :value="p.key">
+                        {{ p.label }}
+                      </SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                <p v-if="errors.provider" class="text-sm text-destructive">
+                  {{ errors.provider }}
+                </p>
+              </Field>
+
               <Field>
                 <FieldLabel for="count">
                   {{ t('tools.numbergenerator.field.count') }}
@@ -133,6 +213,7 @@ const copyAll = async () => {
             </FieldGroup>
 
             <Button type="submit" :disabled="isLoading" class="w-full">
+              <Spinner v-if="isLoading" />
               {{
                 isLoading
                   ? t('tools.numbergenerator.button.generating')

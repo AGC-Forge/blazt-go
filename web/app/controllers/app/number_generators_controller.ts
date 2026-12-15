@@ -2,7 +2,12 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { errors } from '@vinejs/vine'
 import { getCountries } from 'libphonenumber-js/max'
 import { generateNumbersValidator } from '#validators/number_generator'
-import { PhoneGeneratorService, PhoneGeneratorError } from '#services/phone-generator/index'
+import {
+  PhoneGeneratorService,
+  PhoneGeneratorError,
+  PhoneGeneratorErrorCode,
+  getProvidersForCountry,
+} from '#services/phone-generator/index'
 import { countries } from 'countries-list'
 
 export default class NumberGeneratorsController {
@@ -11,7 +16,17 @@ export default class NumberGeneratorsController {
   async index({ inertia }: HttpContext) {
     return inertia.render('app/tools/number-generator/index', {
       countries: inertia.once(() => getCountries() as string[]),
-    })
+      providersByCountry: inertia.once(() => {
+        const map: Record<string, { key: string; label: string }[]> = {}
+        for (const code of getCountries()) {
+          const list = getProvidersForCountry(code)
+          if (list.length > 0) {
+            map[code] = list.map((p) => ({ key: p.key, label: p.label }))
+          }
+        }
+        return map
+      }),
+    } as never)
   }
 
   async generate({ request, response, i18n }: HttpContext) {
@@ -25,7 +40,7 @@ export default class NumberGeneratorsController {
     const countryName = getCountryName(payload.country)
     if (!countryName) {
       return this.handleError(
-        new PhoneGeneratorError('country_not_supported', 400, {
+        new PhoneGeneratorError(PhoneGeneratorErrorCode.COUNTRY_NOT_SUPPORTED, 400, {
           country: payload.country,
         }),
         response,
@@ -34,14 +49,26 @@ export default class NumberGeneratorsController {
     }
 
     try {
+      // Jika provider dipilih → mode by provider
+      if (payload.provider) {
+        const numbers = this.phoneGenerator.generateByProvider(payload.count, {
+          countryCode: payload.country,
+          providerKey: payload.provider,
+          international: true,
+        })
+        return response.ok({
+          numbers,
+          country: payload.country,
+          provider: payload.provider,
+        })
+      }
+
+      // Default: mode umum
       const numbers = this.phoneGenerator.generatePhoneNumbers(payload.count, {
-        countryName: countryName,
+        countryName,
         withoutCountryCode: false,
       })
-
-      // const cleanedNumbers = numbers.map((n) => n.replace(/^\+/, ''))
-
-      return response.ok({ numbers: numbers, country: payload.country })
+      return response.ok({ numbers, country: payload.country })
     } catch (error) {
       return this.handleError(error, response, i18n)
     }
@@ -58,7 +85,6 @@ export default class NumberGeneratorsController {
         message: i18n.t(`messages.phone_generator.errors.${error.code}`, error.params, error.code),
       })
     }
-
     if (error instanceof errors.E_VALIDATION_ERROR) {
       return response.unprocessableEntity({
         code: error.code,

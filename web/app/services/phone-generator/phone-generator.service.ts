@@ -1,13 +1,21 @@
-// app/services/phone-generator/phone-generator.service.ts
-
 import { isValidNumberForRegion, isValidPhoneNumber } from 'libphonenumber-js'
 import { isPhoneNumber } from 'class-validator'
 import { type CountryPhoneData, countryPhoneDataArray } from './country-phone-data.js'
 import { PhoneGeneratorError, PhoneGeneratorErrorCode } from './errors.js'
+import { type ProviderConfig, findProvider, getProvidersForCountry } from './provider-data.js'
 
 export interface GenerateConfig {
   countryName?: string
   withoutCountryCode?: boolean
+}
+
+export interface GenerateByProviderConfig {
+  /** Kode ISO alpha-2, mis. 'ID' */
+  countryCode: string
+  /** Key provider, mis. 'telkomsel' */
+  providerKey: string
+  /** Apakah pakai format internasional (+62...) */
+  international?: boolean
 }
 
 export class PhoneGeneratorService {
@@ -136,5 +144,80 @@ export class PhoneGeneratorService {
       })
     }
     return match
+  }
+
+  /**
+   * Daftar provider yang tersedia untuk suatu negara.
+   */
+  public getProviders(countryCode: string): ProviderConfig[] {
+    return getProvidersForCountry(countryCode)
+  }
+
+  /**
+   * Generate nomor berdasarkan negara + provider.
+   * Mengonversi logika Python `generate_id_numbers`.
+   */
+  public generateByProvider(count: number, config: GenerateByProviderConfig): string[] {
+    if (count <= 0) {
+      throw new PhoneGeneratorError(PhoneGeneratorErrorCode.COUNT_INVALID, 400, { count })
+    }
+    if (count > 1000) {
+      throw new PhoneGeneratorError(PhoneGeneratorErrorCode.COUNT_TOO_LARGE, 400, {
+        max: 1000,
+        count,
+      })
+    }
+
+    const provider = findProvider(config.countryCode, config.providerKey)
+    if (!provider) {
+      const available = getProvidersForCountry(config.countryCode)
+      if (available.length === 0) {
+        throw new PhoneGeneratorError(PhoneGeneratorErrorCode.COUNTRY_NOT_SUPPORTED, 400, {
+          country: config.countryCode,
+        })
+      }
+      throw new PhoneGeneratorError(PhoneGeneratorErrorCode.PROVIDER_NOT_SUPPORTED, 400, {
+        provider: config.providerKey,
+        country: config.countryCode,
+      })
+    }
+
+    // Dapatkan kode negara panggilan dari data negara (mis. ID -> '62')
+    const countryData = countryPhoneDataArray.find(
+      (c) => c.alpha2 === config.countryCode.toUpperCase()
+    )
+    if (!countryData) {
+      throw new PhoneGeneratorError(PhoneGeneratorErrorCode.COUNTRY_NOT_SUPPORTED, 400, {
+        country: config.countryCode,
+      })
+    }
+
+    const international = config.international ?? true
+    const results: string[] = []
+
+    for (let i = 0; i < count; i++) {
+      const prefix = this.pickRandom(provider.prefixes)
+      const subLength = this.pickRandom(provider.subscriberLengths)
+
+      // Generate subscriber digits
+      let subscriber = ''
+      for (let j = 0; j < subLength; j++) {
+        subscriber += Math.floor(Math.random() * 10)
+      }
+
+      // Local number: 08xx + subscriber (tanpa 0 di depan untuk format internasional)
+      const local = `${prefix}${subscriber}`
+
+      // Format internasional: +62 + local tanpa leading 0
+      const formatted = international ? `+${countryData.country_code}${local.slice(1)}` : local
+
+      results.push(formatted)
+    }
+
+    return results
+  }
+
+  private pickRandom<T>(arr: T[]): T {
+    return arr[Math.floor(Math.random() * arr.length)]
   }
 }

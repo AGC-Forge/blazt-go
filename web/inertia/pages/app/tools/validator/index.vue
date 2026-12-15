@@ -5,6 +5,7 @@ import { Link } from '@adonisjs/inertia/vue'
 import MetaHead from '@/components/MetaHead.vue'
 import RunCard from '~/components/validator/RunCard.vue'
 import ResultsDialog from '~/components/validator/ResultsDialog.vue'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import type { ValidationRun, ValidatorDevice } from '~/components/validator/types'
 import { countryOptions } from '~/components/contacts/countries'
 import CountrySelect from '~/components/CountrySelect.vue'
@@ -326,17 +327,19 @@ const statCards = computed(() => [
         <!-- Runs -->
         <section class="flex flex-col gap-3">
           <h3 class="text-sm font-semibold">{{ t('validator.history') }}</h3>
-          <RunCard
-            v-for="run in runs"
-            :key="run.id"
-            :run="run"
-            :devices="devices"
-            :busy="busy[run.id]"
-            @open="openResults(run)"
-            @cancel="act(run, 'cancel')"
-            @resume="act(run, 'resume')"
-            @remove="remove(run)"
-          />
+          <ScrollArea class="max-h-170 rounded-md border p-1">
+            <RunCard
+              v-for="run in runs"
+              :key="run.id"
+              :run="run"
+              :devices="devices"
+              :busy="busy[run.id]"
+              @open="openResults(run)"
+              @cancel="act(run, 'cancel')"
+              @resume="act(run, 'resume')"
+              @remove="remove(run)"
+            />
+          </ScrollArea>
           <Empty v-if="!runs.length" class="border border-dashed">
             <EmptyHeader>
               <EmptyMedia variant="icon"><ShieldCheck /></EmptyMedia>
